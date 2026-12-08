@@ -17,4 +17,34 @@ Read `elec-256-final-practice-1.html` there as the reference implementation.
 
 ## INST-202 specifics
 
-TBD: fill in once the practical's tasks, equipment, and marking scheme are known.
+**The final practical:** calibrate a Rosemount 3051CD (range 2, ±250 inH2O) on a 5-valve manifold for a
+**dry-leg level** application in 1.5 h. Students calculate LRV/URV/span in "W.C. as `h × RD` (H leg = transmitter-
+below-tap + tap-below-LRV), convert the level tolerance (inches) to "W.C. and % of span, configure the 3051 with a
+HART 475 (tag, inH2O, LRV, URV, damping, **linear**), take As Found at 0/25/50/75/100 % up then down, calibrate if any
+point is out (zero trim → lower/upper sensor trim → analog output trim), take As Left down then up, and fill the
+SAIT `Cal_Sheet-rev.2` (everything except As Found trial #2 and the supervisor signature).
+
+**Bench equipment:** 2× 0–30 psi + 2× 0–15 psi regulators, 2 digital (Crystal XP2i) + 2 analog (0–30 psi) test gauges,
+Fluke 754 DPC (loop power via SETUP, 250 Ω HART resistor), Fluke 700P04 (0–15 psig, ±0.05 % FS → ±0.2 "W.C.),
+2 red + 2 black banana leads, 1 two-ended + 2 three-ended quick-connect hoses. Real 3051 saturates at 3.9 / 20.8 mA.
+
+**Instructor's sig-fig rule:** be consistent. "W.C. values (inputs, tolerance, P04 accuracy) take **one decimal**;
+mA values take **three decimals**. The grader enforces this.
+
+**Worked practice example (student's own):** LIT-638, 18.5" + 10.8" leg, 142.7" level span, RD 1.16, ±1.0" level,
+damping 0.4 s → 34.0–199.5 "W.C., span 165.5, ±1.2 "W.C. = 0.70 % = ±0.112 mA.
+
+### `inst-202-final-practice-1.html` architecture (deviations from ELEC-256)
+
+- No nodal solver: the loop is a single series circuit, so `evalElec()` uses union-find nets over leads
+  (754 `f_ma` → `tx_p`, `tx_n` → `f_mcom`; 475 `h_p`/`h_n` across). `solvePneu()` uses union-find over pneumatic
+  nodes (ports, hoses, manifold chambers `HC`/`LC`, `ATM`). Trapped volumes keep their pressure. Unplugged gauge,
+  P04 and manifold ports vent; regulator outlets self-seal.
+- Pneumatic ports: `addPort()` / `PORTS` / `PMAP`, hoses in `S.hoses` (`h2`, `h3a`, `h3b`), `clickPort()`.
+- 3051 model: `makeTx()` gives sensor gain/offset (`sg`, `so`), trim (`tk`, `tc`), D/A (`a`, `b`, `dg`, `dof`), damping
+  filter in `txTick()`. As Found errors are designed to be out of tolerance. `S.txAF` snapshot grades As Found.
+- 754: `S.f`, `f754Key()`, `draw754()` (DOM canvas `#c754` doubles as the 3D screen texture). 475: `S.h`, `MENUS`
+  (Device Dashboard tree), `METHODS` (zero/lower/upper/atrim/loopTest/rangeApply dialog sequences), `draw475()`
+  on `#c475`. Config edits are staged in `S.h.pending` until SEND.
+- Grading (/50): `gradeSetup` 12, `gradeConfig` 8, `gradeCal` 10, `gradeSheet` 20. Exam = random scenario
+  (`randomSc`), 90 min, 2 instructor calls.

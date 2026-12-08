@@ -1,0 +1,2932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>INST-202 Final Practice 1 · 3051 Level Calibration Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bench:#c3ccd1;
+  --paper:#f6f7f5;
+  --paper-2:#eceeeb;
+  --ink:#1b2127;
+  --muted:#5b6670;
+  --line:#cdd3d7;
+  --jack:#c42f27;
+  --lead-blue:#2c63c9;
+  --ok:#287a4b;
+  --warn:#a8691a;
+  --bad:#b8322a;
+  --live:#d9481e;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;padding:0}
+body{background:var(--bench);color:var(--ink);font-family:var(--f-body);font-size:14px;overflow:hidden}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lead-blue);outline-offset:2px}
+
+.app{position:relative;height:100%;width:100%}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+
+/* top bar */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 12px 3px;border-radius:3px;text-decoration:none;display:inline-flex;align-items:baseline;gap:6px}
+.brand small{font-weight:500;opacity:.75;font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-family:var(--f-display);font-weight:600;font-size:14.5px;letter-spacing:.04em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.pill b{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:0}
+.pill.cur{border-color:var(--ink);color:var(--ink)}
+.pill.done{color:var(--ok);border-color:var(--ok)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.spacer{flex:1}
+.chip{font-family:var(--f-mono);font-size:13px;background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:4px;font-variant-numeric:tabular-nums}
+.chip.low{border-color:var(--bad);color:var(--bad)}
+.btn{background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--paper-2)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:#333c45}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.sm{padding:3px 8px;font-size:13px}
+.btn.on{background:var(--ink);color:var(--paper)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* panels */
+.panel{position:absolute;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(20,30,40,.14);overflow:auto}
+.panel.left{left:16px;top:60px;width:352px;max-height:calc(100% - 76px)}
+.panel.right{right:16px;top:60px;width:318px;max-height:calc(100% - 76px)}
+.sec{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sec:last-child{border-bottom:0}
+.lbl{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lbl .r{font-family:var(--f-mono);font-size:11px;letter-spacing:0;text-transform:none}
+h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;line-height:1.5}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:var(--paper-2)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:4px 8px;cursor:pointer;font-weight:500;font-size:12.5px;border-right:1px solid var(--line);flex:1}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px 8px;cursor:pointer;text-align:left;font-size:12.5px;display:flex;gap:6px;align-items:center;line-height:1.2}
+.tool small{display:block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.tool.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.tool.on small{color:#c9d0d6}
+.tool.used{border-style:dashed}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.hosedot{width:18px;height:8px;border-radius:4px;display:inline-block;flex:none}
+
+.readout{font-family:var(--f-mono);font-variant-numeric:tabular-nums;background:#1d1414;color:#ff6a4f;border-radius:4px;padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.readout .big{font-size:21px;font-weight:500;letter-spacing:.02em}
+.readout .unit{font-size:12px;opacity:.85}
+
+/* regulators */
+.regchips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.regchip{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:4px 7px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;font-size:12px}
+.regchip b{font-family:var(--f-mono);font-weight:500;font-size:11.5px}
+.regchip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nudge button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:4px 0;cursor:pointer;font-family:var(--f-mono);font-size:11.5px}
+.nudge button:hover{border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.gaugerow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.gaugerow div{background:var(--paper-2);border-radius:3px;padding:3px 5px;font-family:var(--f-mono);font-size:10.5px;line-height:1.25;text-align:center}
+.gaugerow b{display:block;font-weight:600;font-size:12px}
+
+/* manifold */
+.valves{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.valve{border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:4px 2px;cursor:pointer;text-align:center;font-size:10.5px;line-height:1.2;display:flex;flex-direction:column;gap:2px;align-items:center}
+.valve b{font-family:var(--f-mono);font-size:11px}
+.valve .st{font-family:var(--f-mono);font-size:10px;font-weight:600;color:var(--bad)}
+.valve.open{border-color:var(--ok);background:#e9f6ee}
+.valve.open .st{color:var(--ok)}
+
+/* fluke keypad */
+.flukebox{background:#f1c12e;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 2px #d9a90f}
+.flukebox canvas{width:100%;height:auto;border-radius:4px;display:block;background:#97b3c4}
+.fkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fk{border:0;border-radius:4px;background:#3b4148;color:#eef1f3;font-size:11px;font-weight:600;padding:5px 2px;cursor:pointer;line-height:1.1;box-shadow:0 2px 0 #1e2226}
+.fk:active{transform:translateY(1px);box-shadow:none}
+.fk.soft{background:#8da7b8;color:#102030}
+.fk.pwr{background:#2b9a4a}
+.fk.orange{background:#e97b18}
+.fk.lt{background:#d9dde0;color:#1b2127}
+.fk.dim{opacity:.5}
+
+/* guide */
+.stepcard{display:flex;flex-direction:column;gap:8px}
+.stepno{font-family:var(--f-mono);font-size:12px;color:var(--jack)}
+.spec{font-size:12.5px;line-height:1.5;background:var(--paper-2);border-radius:4px;padding:8px 10px}
+.spec b{font-family:var(--f-mono);font-weight:600}
+.spec ol,.spec ul{margin:4px 0 0;padding-left:18px}
+.spec li+li{margin-top:3px}
+.fb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fb li{display:grid;grid-template-columns:18px 1fr auto;gap:6px;font-size:12.5px;line-height:1.4;align-items:start}
+.fb .ic{font-weight:700}
+.fb .ok .ic{color:var(--ok)} .fb .no .ic{color:var(--bad)} .fb .part .ic{color:var(--warn)} .fb .info .ic{color:var(--lead-blue)}
+.fb .pts{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:8px}
+.tank{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){font-family:var(--f-mono)}
+.calcgrid{display:grid;grid-template-columns:1fr 92px;gap:5px 8px;align-items:center;font-size:12.5px}
+.calcgrid input{font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--ink);border-radius:3px;padding:3px 5px;width:100%;background:#fff}
+.calcgrid input.good{border-color:var(--ok);background:#e8f7ee}
+.calcgrid input.badv{border-color:var(--bad);background:#fdeceb}
+.chklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.chklist li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35;padding:4px 7px;border-radius:4px;background:var(--paper-2)}
+.chklist li.done{background:#e6f6ec;color:#175933}
+.chklist .box{font-family:var(--f-mono);font-weight:700;width:16px;flex:none;text-align:center}
+.stepstate{font-family:var(--f-mono);font-size:12px;padding:5px 8px;border-radius:4px;background:var(--paper-2);color:var(--muted)}
+.stepstate.ok{background:#e6f6ec;color:#175933;font-weight:600}
+
+/* dock (practice recording helper) */
+.dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 720px));min-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(20,30,40,.16);max-height:46%;overflow:auto}
+.dock:empty{display:none}
+.rectbl{width:100%;border-collapse:collapse;font-size:12px}
+.rectbl th,.rectbl td{border-bottom:1px solid var(--line);padding:3px 5px;text-align:center}
+.rectbl th{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-size:12px}
+.rectbl td{font-family:var(--f-mono)}
+.rectbl tr.cur td{background:#eef4ff}
+.rectbl tr.got td{color:var(--ok)}
+
+/* 475 communicator dock */
+.hartdock{position:absolute;z-index:6;left:384px;top:60px;width:340px;background:#2a5db0;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(10,20,40,.35);display:flex;flex-direction:column;gap:7px;color:#fff}
+.hartdock .hhead{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;cursor:move;user-select:none}
+.hartdock .hhead button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:0 7px;cursor:pointer}
+.hartdock canvas{width:100%;height:auto;display:block;border-radius:4px;background:#cfe0d0;cursor:pointer}
+.hkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.hk{border:0;border-radius:4px;background:#14213a;color:#fff;font-size:12px;font-weight:600;padding:6px 2px;cursor:pointer;box-shadow:0 2px 0 #08101e}
+.hk:active{transform:translateY(1px);box-shadow:none}
+.hk.pwr{background:#2b9a4a}
+.hk.nav{background:#1f6fd1}
+.hedit{display:flex;gap:5px}
+.hedit input{flex:1;font-family:var(--f-mono);font-size:14px;padding:4px 6px;border-radius:3px;border:2px solid #ffd84a}
+
+/* calibration sheet */
+.sheetpanel{left:16px;top:60px;width:min(1010px,calc(100% - 368px));max-height:calc(100% - 76px);z-index:5;padding:12px 14px;background:#fff}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.calhead h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px}
+.cal{border-collapse:collapse;width:100%;font-size:11.5px}
+.cal td,.cal th{border:1px solid #2a2f35;padding:2px 3px;vertical-align:middle}
+.cal th{background:#eceeef;font-weight:600;font-size:11px;line-height:1.15;text-align:center}
+.cal td.h{background:#eceeef;font-weight:600;text-align:right;white-space:nowrap}
+.cal input[type=text]{width:100%;border:0;background:#fffbe6;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-mono);font-size:12.5px;padding:2px 3px;color:#1a2a6c;min-width:0}
+.cal input[type=text]:focus{outline:2px solid #2c63c9;background:#fff}
+.cal input.flag{background:#fde3e0}
+.cal input.okc{background:#e5f6ea}
+.cal .num{width:30px;text-align:center;font-weight:600;background:#f6f7f5}
+.cal .side{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;background:#eceeef;width:26px;font-size:12px}
+.cal .na{background:repeating-linear-gradient(135deg,#f3f3f3 0 6px,#fafafa 6px 12px)}
+.calgrid{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:10px;margin-bottom:10px}
+.calsub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cal .cb{display:flex;justify-content:center}
+.cal .cb input{width:16px;height:16px}
+.sheetnote{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* tooltip / toast */
+.tip{position:absolute;z-index:8;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;padding:4px 8px;border-radius:3px;white-space:nowrap;transform:translate(12px,12px)}
+.toast{position:absolute;z-index:9;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;font-size:13.5px;max-width:min(560px,calc(100% - 32px));box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .25s}
+.toast.bad{background:var(--bad)}
+.toast.good{background:var(--ok)}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:10;background:rgba(195,204,209,.75);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px 16px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 60px rgba(20,30,40,.25);width:min(860px,100%);padding:24px 28px;display:flex;flex-direction:column;gap:16px;margin:auto}
+.sheet h1{font-family:var(--f-display);font-size:42px;line-height:.96;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.sheet h1 span{color:var(--jack)}
+.navtabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.navtabs a{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:5px 12px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.navtabs a.cur{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.navtabs a.home{margin-left:auto;font-family:var(--f-body);font-size:12.5px;letter-spacing:0;text-transform:none}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{border:1.5px solid var(--ink);border-radius:6px;padding:15px;text-align:left;background:var(--paper);cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.choice:hover{background:var(--paper-2)}
+.choice .t{font-family:var(--f-display);font-weight:700;font-size:25px;text-transform:uppercase}
+.choice ul{margin:0;padding-left:18px;line-height:1.48;font-size:12.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top;font-size:13px}
+.tbl th{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{font-family:var(--f-display);font-weight:700;font-size:60px;line-height:1}
+.total small{font-size:26px;color:var(--muted)}
+details.sect{border:1px solid var(--line);border-radius:4px;padding:6px 10px;background:#fff}
+details.sect summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between}
+details.sect summary span{font-family:var(--f-mono)}
+details.sect .fb{margin-top:8px}
+
+@media (max-width: 1180px){
+  .dock{width:min(520px,calc(100% - 32px));min-width:0}
+  .panel.left{width:300px}
+  .panel.right{width:290px}
+  .hartdock{left:16px}
+  .sheetpanel{width:calc(100% - 32px)}
+}
+@media (max-width: 920px){
+  body{overflow:auto}
+  .app{height:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:16px}
+  .topbar{position:relative;order:0}
+  #stage{position:relative;order:1;height:56vh;min-height:320px;inset:auto}
+  .dock{position:relative;order:2;transform:none;left:auto;bottom:auto;width:auto;margin-inline:16px;max-height:none}
+  .panel{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important;max-height:none;margin-inline:16px}
+  .panel.right{order:3}.panel.left{order:4}
+  .sheetpanel{order:1}
+  .hartdock{position:fixed;left:16px!important;right:16px;width:auto;bottom:16px;top:auto!important}
+  .toast{position:fixed}.tip{display:none}
+  .choices{grid-template-columns:1fr}
+  .sheet h1{font-size:32px}
+  .calgrid,.calsub{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="index.html" title="Back to INST-202 pages">INST-202<small>Final Practice 1</small></a>
+    <div class="pills" id="pills"></div>
+    <div class="spacer"></div>
+    <div class="seg" id="camSeg" aria-label="Camera views">
+      <button data-v="bench" class="on">Bench</button>
+      <button data-v="panel">Regulators</button>
+      <button data-v="tx">3051</button>
+      <button data-v="f754">754</button>
+      <button data-v="h475">475</button>
+    </div>
+    <button class="btn sm" id="sheetBtn">Cal sheet</button>
+    <button class="btn sm" id="hartBtn">475</button>
+    <button class="btn sm primary" id="callBtn" hidden>Call instructor</button>
+    <div class="chip" id="modeChip">—</div>
+    <div class="chip" id="timer" hidden>90:00</div>
+    <button class="btn sm" id="menuBtn">Change mode</button>
+  </header>
+
+  <div id="stage"></div>
+  <aside class="panel left" id="guide"></aside>
+  <section class="panel sheetpanel" id="sheetPanel" hidden></section>
+
+  <aside class="panel right" id="inst">
+    <div class="sec">
+      <div class="lbl">Leads &amp; Hoses <span class="r" id="invCount"></span></div>
+      <div class="tools">
+        <button class="tool" data-tool="lead" data-c="red"><span class="dot" style="background:#c92f27"></span><span>Red lead<small id="cntred">2 left</small></span></button>
+        <button class="tool" data-tool="lead" data-c="black"><span class="dot" style="background:#24272b"></span><span>Black lead<small id="cntblack">2 left</small></span></button>
+        <button class="tool" data-tool="hose" data-h="h2"><span class="hosedot" style="background:#2f6fd6"></span><span>2-ended hose<small id="st_h2">coiled</small></span></button>
+        <button class="tool" data-tool="hose" data-h="h3a"><span class="hosedot" style="background:#e2c21f"></span><span>3-ended hose<small id="st_h3a">coiled</small></span></button>
+        <button class="tool" data-tool="hose" data-h="h3b"><span class="hosedot" style="background:#2f9a4f"></span><span>3-ended hose<small id="st_h3b">coiled</small></span></button>
+        <button class="tool" data-tool="remove"><span>✕</span><span>Remove / unplug<small>click lead, hose or port</small></span></button>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+        <button class="btn sm" id="redoBtn" title="Redo (Ctrl+Y)">Redo</button>
+        <button class="btn sm danger" id="clearAll">Clear all</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">Bench Regulators <span class="r">scroll on knob · or below</span></div>
+      <div class="regchips" id="regChips"></div>
+      <div class="readout"><span class="unit" id="regName">Reg 2 · 0–15 psi</span><span><span class="big" id="regVal">0.000</span> <span class="unit">psi</span></span></div>
+      <div class="readout" style="background:#13202c;color:#cfe1ec" title="Mirror of the Fluke 754 display"><span class="unit">754 shows</span><span><span class="big" id="lrMA" style="font-size:17px">—</span> <span class="unit">mA</span>&nbsp;&nbsp;<span class="big" id="lrP" style="font-size:17px">—</span> <span class="unit" id="lrU">psi</span></span></div>
+      <input type="range" id="regSlider" min="0" max="15" step="0.001" value="0" aria-label="Regulator setpoint">
+      <div class="nudge" id="regNudge"></div>
+      <div class="gaugerow" id="gaugeRow"></div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">5-Valve Manifold <span class="r">click handle in 3D or here</span></div>
+      <div class="valves" id="valveGrid"></div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">Fluke 754 DPC <span class="r" id="p04State">P04 not connected</span></div>
+      <div class="flukebox">
+        <canvas id="c754" width="560" height="400"></canvas>
+        <div class="fkeys">
+          <button class="fk soft" data-k="F1">F1</button><button class="fk soft" data-k="F2">F2</button><button class="fk soft" data-k="F3">F3</button><button class="fk soft" data-k="F4">F4</button>
+        </div>
+        <div class="fkeys">
+          <button class="fk pwr" data-k="PWR" title="Power">⏻</button>
+          <button class="fk" data-k="MA">mA</button>
+          <button class="fk" data-k="VDC">VDC</button>
+          <button class="fk lt" data-k="PRES" title="Pressure (module)">◎ P</button>
+          <button class="fk lt" data-k="MS" style="grid-column:span 2">MEAS / SOURCE</button>
+          <button class="fk orange" data-k="HART">HART</button>
+          <button class="fk" data-k="SETUP">SETUP</button>
+          <button class="fk" data-k="UP">▲</button>
+          <button class="fk" data-k="DOWN">▼</button>
+          <button class="fk" data-k="ENTER">ENTER</button>
+          <button class="fk lt" data-k="ZERO">CLEAR (ZERO)</button>
+        </div>
+      </div>
+      <div class="row"><button class="btn sm" id="p04Btn">Connect P04 cable to 754</button></div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">HART 475 Communicator <span class="r" id="hartState">off</span></div>
+      <button class="btn" id="hartOpen">Open 475 communicator</button>
+    </div>
+  </aside>
+
+  <div class="dock" id="dock"></div>
+
+  <div class="hartdock" id="hartDock" hidden>
+    <div class="hhead" id="hartHead"><span>Emerson 475 · HART</span><button id="hartClose" title="Hide 475">✕</button></div>
+    <canvas id="c475" width="480" height="372"></canvas>
+    <div class="hedit" id="hEditRow" hidden><input id="hEdit" autocomplete="off" spellcheck="false"><button class="hk nav" id="hEditOk">ENTER</button></div>
+    <div class="hkeys">
+      <button class="hk pwr" data-hk="PWR">⏻</button>
+      <button class="hk nav" data-hk="LEFT" title="Back">◀</button>
+      <button class="hk nav" data-hk="UP">▲</button>
+      <button class="hk nav" data-hk="DOWN">▼</button>
+      <button class="hk nav" data-hk="RIGHT" title="Select">▶</button>
+      <button class="hk" data-hk="1">1</button><button class="hk" data-hk="2">2</button><button class="hk" data-hk="3">3</button><button class="hk" data-hk="4">4</button><button class="hk" data-hk="5">5</button>
+      <button class="hk" data-hk="6">6</button><button class="hk" data-hk="7">7</button><button class="hk" data-hk="8">8</button><button class="hk" data-hk="9">9</button><button class="hk nav" data-hk="ENTER">ENTER</button>
+    </div>
+  </div>
+
+  <div class="tip" id="tip" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="overlay" id="startOv">
+    <div class="sheet">
+      <nav class="navtabs" aria-label="Switch problem">
+        <a href="inst-202-final-practice-1.html" class="cur" aria-current="page">Practice 1 · 3051 Dry-Leg Level</a>
+        <a href="index.html" class="home">All Pages ↗</a>
+      </nav>
+      <div class="lbl">SAIT · INST-202 · Final Practical · Practice 1</div>
+      <h1>Calibrate a <span>3051CD</span> for a dry-leg level application.</h1>
+      <p class="muted">A 3D model of the SAIT pressure bench. It has four regulators (two 0–30 psi, two 0–15 psi), digital and analog test gauges, a Rosemount 3051CD on a 5-valve manifold, a Fluke 754 with a 700P04 module, a HART 475, banana leads and quick-connect hoses. Drag to orbit, scroll to zoom and use WASD to fly. Click jacks to run leads and click ports to place hoses.</p>
+      <div class="spec">
+        <b>The task (1.5 hours):</b>
+        <ol>
+          <li>Calculate the transmitter's <b>LRV, URV and span</b> in "W.C. from the tank drawing (h × RD). Convert the level tolerance to "W.C. and % of span.</li>
+          <li>Hook up the loop: 754 loop power, 475 in parallel, P04 module, and a regulator → P04 → 3051 high side.</li>
+          <li>Configure the 3051 with the 475: tag, units, LRV, URV, damping and a <b>linear</b> transfer function.</li>
+          <li>Record <b>As Found</b> values at 0, 25, 50, 75 and 100 % (up and down), then work out the errors.</li>
+          <li>If any point is out of tolerance, calibrate: <b>zero trim → lower/upper sensor trim → analog output trim</b>.</li>
+          <li>Record <b>As Left</b> values (down and up), complete the calibration sheet (leave the signature blank) and call the instructor.</li>
+        </ol>
+      </div>
+      <div class="choices">
+        <button class="choice" id="goPractice">
+          <span class="t">Practice</span>
+          <ul>
+            <li>Uses your worked example: LIT-638, RD 1.16, 34.0–199.5 "W.C.</li>
+            <li>20 guided steps, each with a live check</li>
+            <li>A recording helper for the As Found and As Left points</li>
+          </ul>
+        </button>
+        <button class="choice" id="goExam">
+          <span class="t">Exam</span>
+          <ul>
+            <li>New tank, RD, tolerance and damping every time</li>
+            <li>90-minute timer, no hints</li>
+            <li>Instructor marks setup, configuration, calibration and the sheet (/50), with 2 calls</li>
+          </ul>
+        </button>
+        <button class="choice" id="goSandbox">
+          <span class="t">Sandbox</span>
+          <ul>
+            <li>Whole bench unlocked, no timer</li>
+            <li>Practice or random scenario</li>
+            <li>Run the instructor check whenever you like</li>
+          </ul>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="resultOv" hidden><div class="sheet" id="resultSheet"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(()=>{
+"use strict";
+
+// ================= constants =================
+const $ = id => document.getElementById(id);
+const r1 = x => Math.round(x*10)/10;
+const fmtPts = n => (Math.round(n*100)/100).toString();
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const PSI = 27.7076;   // inH2O (68 °F) per psi
+const UNITS = {inH2O:1, psi:27.7076, kPa:4.01865, mbar:0.401865, bar:401.865, mmH2O:0.0393701, inHg:13.6087, Pa:0.00401865};
+const UNIT_LIST = Object.keys(UNITS);
+const F_UNITS = ['psi','kPa','inH2O','mbar','bar','mmH2O'];
+const DG_UNITS = ['psi','kPa','inH2O','bar'];
+const LEAD_COLORS = {red:'#c92f27', black:'#24272b'};
+const LEAD_MAX = {red:2, black:2};
+const HOSES = {
+  h2:  {name:'2-ended hose',          ends:2, color:'#2f6fd6', coil:[2.6,-4.6]},
+  h3a: {name:'3-ended hose (yellow)', ends:3, color:'#e2c21f', coil:[5.2,-4.6]},
+  h3b: {name:'3-ended hose (green)',  ends:3, color:'#2f9a4f', coil:[7.8,-4.6]}
+};
+const REGS = {
+  R1:{name:'Reg 1 · 0–30 psi', short:'R1 · 0–30', max:30},
+  R2:{name:'Reg 2 · 0–15 psi', short:'R2 · 0–15', max:15},
+  R3:{name:'Reg 3 · 0–15 psi', short:'R3 · 0–15', max:15},
+  R4:{name:'Reg 4 · 0–30 psi', short:'R4 · 0–30', max:30}
+};
+const GAUGES = {
+  G1:{kind:'analog',  name:'Analog test gauge 1 (0–30 psi)'},
+  G2:{kind:'digital', name:'Digital test gauge 1'},
+  G3:{kind:'digital', name:'Digital test gauge 2'},
+  G4:{kind:'analog',  name:'Analog test gauge 2 (0–30 psi)'}
+};
+const VALVES = {HB:{n:'H block', s:'H BLK'}, HV:{n:'H vent', s:'H VENT'}, EQ:{n:'Equalizer', s:'EQUAL'}, LV:{n:'L vent', s:'L VENT'}, LB:{n:'L block', s:'L BLK'}};
+const VALVE_ORDER = ['HB','HV','EQ','LV','LB'];
+const EXAM_MS = 90*60*1000;
+const TX_URL = 250;      // 3051CD range 2 → −250 to 250 inH2O
+const P04_MAX = 15;      // psig
+
+// ================= scenario =================
+const PRACTICE_SC = {tag:'LIT-638', d1:18.5, d2:10.8, lvl:142.7, rd:1.16, tolIn:1.0, damp:0.4};
+function deriveSc(b){
+  const lrv = r1((b.d1 + b.d2) * b.rd);
+  const urv = r1((b.d1 + b.d2 + b.lvl) * b.rd);
+  const span = r1(urv - lrv);
+  const tolWC = b.tolIn * b.rd;
+  return Object.assign({}, b, {
+    lrv, urv, span, tolWC, tolWC1: r1(tolWC),
+    tolPct: tolWC / span * 100,
+    allow: tolWC / span * 16,
+    pts: [0,25,50,75,100].map(p => r1(lrv + span*p/100))
+  });
+}
+const rnd = (a, b, d) => { const f = Math.pow(10, d); return Math.round((a + Math.random()*(b-a))*f)/f; };
+const pickOne = a => a[Math.floor(Math.random()*a.length)];
+const rndSerial = n => String(Math.floor(Math.pow(10,n-1) + Math.random()*9*Math.pow(10,n-1)));
+function randomSc(){
+  for(let i = 0; i < 800; i++){
+    const b = {
+      tag: 'LIT-' + Math.floor(100 + Math.random()*899),
+      d1: rnd(8, 26, 1), d2: rnd(3, 15, 1), lvl: rnd(85, 165, 1), rd: rnd(0.78, 1.32, 2),
+      tolIn: pickOne([0.5, 0.75, 1.0, 1.25, 1.5]),
+      damp: pickOne([0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0])
+    };
+    const D = deriveSc(b);
+    if(D.urv <= 235 && D.span >= 80 && D.allow >= 0.06 && D.allow <= 0.25 && D.lrv >= 8) return D;
+  }
+  return deriveSc(PRACTICE_SC);
+}
+
+// ================= state =================
+const S = {
+  mode: null, sc: deriveSc(PRACTICE_SC),
+  leads: [], nid: 1,
+  hoses: {h2:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
+  undoStack: [], redoStack: [],
+  tool: 'lead', color: 'red', hoseSel: 'h3a', pending: null,
+  reg: {R1:0, R2:0, R3:0, R4:0}, regSel: 'R2',
+  valves: {HB:false, HV:false, EQ:true, LV:false, LB:false},
+  P: {}, venting: false, dualReg: false,
+  dg: {G2:'psi', G3:'psi'},
+  p04: {cable:false, drift:0.018, zc:0, zeroed:false, zeroBad:false, over:false},
+  f: null, h: null, tx: null, txAF: null,
+  sheet: null,
+  elec: {powered:false, short:false, rev:false, hart:false, I:0},
+  ids: {tx:'', p04:'', f754:'', model:''},
+  log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
+  step: 0, calc: {}, calcOK: false,
+  attempts: 0, lastFb: null, fbTitle: '', result: null,
+  t0: 0, examEnd: 0, sheetOpen: false
+};
+
+// ================= three.js scene =================
+const host = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc3ccd1);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 220);
+camera.position.set(0, 19, 31);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 4.5, -1.5);
+controls.enableDamping = true;
+controls.maxPolarAngle = 1.48;
+controls.minDistance = 3;
+controls.maxDistance = 52;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7e8a92, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75);
+sun.position.set(-10, 26, 18);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-26, right:26, top:20, bottom:-20, near:1, far:80});
+scene.add(sun);
+
+function resize(){
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+const UP = new THREE.Vector3(0, 1, 0);
+const mat = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.08}, o));
+function box(w, h, d, c, o){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, o)); m.castShadow = true; m.receiveShadow = true; return m; }
+function cyl(rt, rb, h, c, seg=24, o){ const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat(c, o)); m.castShadow = true; return m; }
+function put(m, parent, x, y, z){ m.position.set(x, y, z); parent.add(m); return m; }
+function canvasTex(w, h){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  return {c, ctx: c.getContext('2d'), t};
+}
+function texPlane(w, h, tex, o={}){
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial(Object.assign({map:tex, roughness:.65, metalness:0}, o)));
+}
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+
+// bench top
+const desk = box(48, 1, 22, 0xd3d6d2, {roughness:.9});
+desk.position.set(0, -0.5, 0);
+scene.add(desk);
+const deskEdge = box(48, 1.2, 0.5, 0x8e989e, {roughness:.7});
+deskEdge.position.set(0, -0.6, 11.1);
+scene.add(deskEdge);
+
+// ================= registries =================
+const JACKS = [], JIDX = {}, JMAP = {}, pickJacks = [];
+const PORTS = [], PMAP = {}, pickPorts = [];
+const pickControls = [];
+const valveVis = {}, knobVis = {}, needleVis = {}, dgVis = {}, coilMeshes = {};
+
+function worldOf(parent, localPos, localNormal){
+  parent.updateWorldMatrix(true, false);
+  const pos = localPos.clone().applyMatrix4(parent.matrixWorld);
+  const normal = localNormal.clone().normalize().transformDirection(parent.matrixWorld).normalize();
+  return {pos, normal};
+}
+function addJack(id, label, parent, localPos, localNormal, colorHex){
+  const g = new THREE.Group();
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.22, 20), mat(colorHex, {roughness:.35}));
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.24, 12), mat(0x111111));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.045, 8, 28), new THREE.MeshBasicMaterial({color:0x2c63c9}));
+  ring.rotation.x = Math.PI/2; ring.position.y = 0.09; ring.visible = false;
+  g.add(outer, inner, ring);
+  outer.castShadow = true;
+  const nrm = localNormal.clone().normalize();
+  g.quaternion.setFromUnitVectors(UP, nrm);
+  g.position.copy(localPos).addScaledVector(nrm, 0.11);
+  parent.add(g);
+  outer.userData.jack = id; inner.userData.jack = id;
+  pickJacks.push(outer, inner);
+  const w = worldOf(parent, localPos, localNormal);
+  const j = {id, label, pos:w.pos, normal:w.normal, tip:w.pos.clone().addScaledVector(w.normal, 0.22), ring};
+  JIDX[id] = JACKS.length; JACKS.push(j); JMAP[id] = j;
+  return j;
+}
+function addPort(id, label, parent, localPos, localNormal){
+  const g = new THREE.Group();
+  g.quaternion.setFromUnitVectors(UP, localNormal.clone().normalize());
+  g.position.copy(localPos);
+  parent.add(g);
+  const hex = cyl(0.3, 0.3, 0.28, 0xc79a3a, 6, {metalness:.65, roughness:.32}); hex.position.y = 0.14;
+  const nip = cyl(0.2, 0.2, 0.36, 0xd8dadc, 16, {metalness:.7, roughness:.25}); nip.position.y = 0.44;
+  const hole = cyl(0.09, 0.09, 0.02, 0x111111, 10); hole.position.y = 0.63;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.05, 8, 28), new THREE.MeshBasicMaterial({color:0x2c63c9}));
+  ring.rotation.x = Math.PI/2; ring.position.y = 0.42; ring.visible = false;
+  g.add(hex, nip, hole, ring);
+  [hex, nip, hole].forEach(m => { m.userData.port = id; pickPorts.push(m); });
+  const w = worldOf(parent, localPos, localNormal);
+  const p = {id, label, pos:w.pos, normal:w.normal, tip:w.pos.clone().addScaledVector(w.normal, 0.62), ring};
+  PORTS.push(p); PMAP[id] = p;
+  return p;
+}
+function addValve(id, parent, pos, nrm, ringColor, small){
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.quaternion.setFromUnitVectors(UP, nrm.clone().normalize());
+  parent.add(g);
+  const bon = cyl(0.3, 0.3, 0.42, 0xb9bec4, 6, {metalness:.6, roughness:.3}); bon.position.y = 0.21;
+  const band = cyl(0.29, 0.29, 0.13, ringColor, 20); band.position.y = 0.48;
+  const stemG = new THREE.Group();
+  const sl = small ? 0.45 : 0.7;
+  const stem = cyl(0.11, 0.11, sl, 0xd6d9dc, 12, {metalness:.7, roughness:.25}); stem.position.y = 0.55 + sl/2;
+  const bar = cyl(0.13, 0.13, small ? 0.95 : 1.55, 0xc4c8cc, 12, {metalness:.7, roughness:.25});
+  bar.rotation.z = Math.PI/2; bar.position.y = 0.55 + sl;
+  stemG.add(stem, bar);
+  g.add(bon, band, stemG);
+  [bon, band, stem, bar].forEach(m => { m.userData.valve = id; pickControls.push(m); });
+  valveVis[id] = {stemG};
+}
+
+// ================= back panels (regulators & gauges) =================
+const PANEL_BLUE = 0x3e79c2;
+function drawPanelFace(ctx, W, H, side){
+  ctx.fillStyle = '#3f7bc4'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.10)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const X = x => (x + 7.5) * 80, Y = y => (3.5 - y) * 80;
+  // bench number tag
+  ctx.fillStyle = '#f4f4f0'; ctx.fillRect(X(-0.8), Y(3.35), 128, 44);
+  ctx.fillStyle = '#1b2127'; ctx.font = '600 34px "IBM Plex Mono",monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(side === 'A' ? '16' : '15', X(0), Y(3.07));
+  const defs = side === 'A'
+    ? [{x:-5.0, t:'GAUGE 1'}, {x:-1.6, t:'REG 1', r:'0-30 PSI'}, {x:1.2, t:'REG 2', r:'0-15 PSI'}, {x:4.6, t:'GAUGE 2'}]
+    : [{x:-4.6, t:'GAUGE 3'}, {x:-1.2, t:'REG 3', r:'0-15 PSI'}, {x:1.6, t:'REG 4', r:'0-30 PSI'}, {x:5.0, t:'GAUGE 4'}];
+  ctx.fillStyle = '#ffffff';
+  for(const d of defs){
+    if(d.r){
+      ctx.font = '600 22px "IBM Plex Sans",sans-serif';
+      ctx.fillText(d.r, X(d.x), Y(2.45));
+    }
+    ctx.font = '700 19px "IBM Plex Mono",monospace';
+    ctx.fillText(d.t + (d.r ? ' OUT' : ' IN'), X(d.x), Y(-3.2));
+  }
+  // screw heads
+  ctx.fillStyle = '#c9d3dc';
+  for(const [x, y] of [[-7.1,3.1],[7.1,3.1],[-7.1,-3.1],[7.1,-3.1]]){ ctx.beginPath(); ctx.arc(X(x), Y(y), 9, 0, 7); ctx.fill(); }
+}
+function drawAnalogFace(ctx, W){
+  const c = W/2;
+  ctx.fillStyle = '#f7f6f1'; ctx.beginPath(); ctx.arc(c, c, c, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#1b2127'; ctx.lineCap = 'butt';
+  const a0 = Math.PI*0.75, sweep = Math.PI*1.5;
+  for(let i = 0; i <= 150; i++){
+    const a = a0 + sweep*i/150, major = i % 25 === 0, mid = i % 5 === 0;
+    const r0 = c*0.86, r1_ = c*(major ? 0.70 : mid ? 0.76 : 0.80);
+    ctx.lineWidth = major ? 4 : mid ? 2.4 : 1.2;
+    ctx.beginPath(); ctx.moveTo(c + Math.cos(a)*r0, c + Math.sin(a)*r0); ctx.lineTo(c + Math.cos(a)*r1_, c + Math.sin(a)*r1_); ctx.stroke();
+    if(major){
+      ctx.fillStyle = '#1b2127'; ctx.font = '600 30px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(i/5), c + Math.cos(a)*c*0.57, c + Math.sin(a)*c*0.57);
+    }
+  }
+  ctx.fillStyle = '#c42f27'; ctx.font = '700 26px "IBM Plex Sans",sans-serif'; ctx.fillText('psi', c, c*1.38);
+  ctx.fillStyle = '#1b2127'; ctx.font = '600 20px "IBM Plex Sans",sans-serif';
+  ctx.fillText('TEST GAUGE', c, c*0.66);
+  ctx.font = '500 15px "IBM Plex Mono",monospace'; ctx.fillText('ACCURACY ±0.25% F.S.', c, c*1.62);
+  ctx.font = '700 16px "IBM Plex Sans",sans-serif'; ctx.fillText('WIKA', c, c*1.78);
+}
+function drawDigitalFace(ctx, W, val, unit){
+  const c = W/2;
+  ctx.fillStyle = '#2e3338'; ctx.beginPath(); ctx.arc(c, c, c, 0, 7); ctx.fill();
+  ctx.fillStyle = '#e9eef2'; ctx.font = '700 22px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('CRYSTAL', c, c*0.42);
+  ctx.font = '500 15px "IBM Plex Sans",sans-serif'; ctx.fillText('DIGITAL TEST GAUGE  XP2i', c, c*0.56);
+  ctx.fillStyle = '#9fb59a'; rrect(ctx, c*0.36, c*0.7, c*1.28, c*0.56, 10); ctx.fill();
+  ctx.fillStyle = '#18230f'; ctx.font = '600 58px "IBM Plex Mono",monospace'; ctx.textAlign = 'right';
+  ctx.fillText(val, c*1.56, c*0.99);
+  ctx.font = '600 20px "IBM Plex Mono",monospace'; ctx.fillText(unit, c*1.56, c*1.18);
+  ctx.fillStyle = '#2f6fd6';
+  for(const dx of [-0.42, 0, 0.42]){ ctx.beginPath(); ctx.arc(c + dx*c, c*1.5, c*0.11, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#e9eef2'; ctx.font = '500 14px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('click to change units', c, c*1.75);
+}
+
+const panelTex = {};
+function buildPanel(side, cx){
+  const G = new THREE.Group();
+  G.position.set(cx, 9, -8.6);
+  scene.add(G);
+  const board = box(15, 7, 0.4, PANEL_BLUE, {roughness:.5}); board.position.z = -0.2; G.add(board);
+  const T = canvasTex(1200, 560); panelTex[side] = T;
+  drawPanelFace(T.ctx, 1200, 560, side);
+  const face = texPlane(15, 7, T.t); face.position.z = 0.003; G.add(face);
+  const layout = side === 'A'
+    ? [['G1', -5.0], ['R1', -1.6], ['R2', 1.2], ['G2', 4.6]]
+    : [['G3', -4.6], ['R3', -1.2], ['R4', 1.6], ['G4', 5.0]];
+  for(const [id, x] of layout){
+    if(id[0] === 'R'){
+      const plate = cyl(0.95, 0.95, 0.12, 0x2a2e33, 32); plate.rotation.x = Math.PI/2; put(plate, G, x, 1.0, 0.06);
+      const kg = new THREE.Group(); kg.position.set(x, 1.0, 0.12); G.add(kg);
+      const hub = cyl(0.62, 0.66, 0.62, 0x1d2024, 28, {roughness:.5}); hub.rotation.x = Math.PI/2; hub.position.z = 0.31; kg.add(hub);
+      const lobes = [];
+      for(let i = 0; i < 5; i++){
+        const a = i/5*Math.PI*2;
+        const l = cyl(0.24, 0.26, 0.58, 0x1d2024, 14, {roughness:.5}); l.rotation.x = Math.PI/2;
+        l.position.set(Math.cos(a)*0.62, Math.sin(a)*0.62, 0.3); kg.add(l); lobes.push(l);
+      }
+      const mark = box(0.08, 0.36, 0.02, 0xf2f2f2); mark.position.set(0, 0.36, 0.63); kg.add(mark);
+      [hub, ...lobes, mark].forEach(m => { m.userData.reg = id; pickControls.push(m); });
+      knobVis[id] = kg;
+      addPort(id, `${REGS[id].name} supply outlet`, G, new THREE.Vector3(x, -2.6, 0), new THREE.Vector3(0, 0, 1));
+    } else {
+      const kind = GAUGES[id].kind;
+      const r = kind === 'analog' ? 2.05 : 1.6;
+      const bez = cyl(r, r, 0.7, kind === 'analog' ? 0xc5c9cc : 0xb8bdc1, 48, {metalness:.55, roughness:.3});
+      bez.rotation.x = Math.PI/2; put(bez, G, x, 0.7, 0.35);
+      const FT = canvasTex(512, 512);
+      if(kind === 'analog') drawAnalogFace(FT.ctx, 512); else drawDigitalFace(FT.ctx, 512, '0.000', 'psi');
+      const faceM = new THREE.Mesh(new THREE.CircleGeometry(r*0.88, 48), new THREE.MeshStandardMaterial({map:FT.t, roughness:.5}));
+      put(faceM, G, x, 0.7, 0.705);
+      faceM.userData.gauge = id; bez.userData.gauge = id;
+      pickControls.push(faceM, bez);
+      if(kind === 'analog'){
+        const ng = new THREE.Group(); ng.position.set(x, 0.7, 0.74); G.add(ng);
+        const geo = new THREE.BoxGeometry(0.07, 1.55, 0.03); geo.translate(0, 0.62, 0);
+        const needle = new THREE.Mesh(geo, mat(0x111111)); ng.add(needle);
+        const hubn = cyl(0.12, 0.12, 0.06, 0x111111, 16); hubn.rotation.x = Math.PI/2; ng.add(hubn);
+        needleVis[id] = ng;
+      } else {
+        dgVis[id] = {T:FT, last:''};
+      }
+      // stem down to port
+      const stemP = cyl(0.12, 0.12, 1.6, 0xb9bec4, 10, {metalness:.6}); put(stemP, G, x, -1.75, 0.25);
+      addPort(id, `${GAUGES[id].name} inlet`, G, new THREE.Vector3(x, -2.6, 0), new THREE.Vector3(0, 0, 1));
+    }
+  }
+}
+buildPanel('A', -7.8);
+buildPanel('B', 7.8);
+// frame posts, rail and outlet strip
+for(const x of [-15.6, 0, 15.6]){ const p = box(0.6, 14, 0.6, 0x356bb0); p.position.set(x, 7, -9.0); scene.add(p); }
+{ const rail = box(32, 0.5, 0.7, 0x356bb0); rail.position.set(0, 12.75, -8.95); scene.add(rail); }
+{
+  const strip = box(32, 1.3, 1.0, 0x3f7bc4); strip.position.set(0, 0.65, -9.3); scene.add(strip);
+  const OT = canvasTex(2048, 84);
+  const c = OT.ctx; c.fillStyle = '#3f7bc4'; c.fillRect(0, 0, 2048, 84);
+  for(let i = 0; i < 10; i++){
+    const x = 100 + i*190;
+    c.fillStyle = '#efeee6'; rrect(c, x, 10, 66, 64, 8); c.fill();
+    c.fillStyle = '#333'; c.fillRect(x+18, 24, 6, 16); c.fillRect(x+42, 24, 6, 16); c.beginPath(); c.arc(x+33, 56, 6, 0, 7); c.fill();
+  }
+  const op = texPlane(32, 1.3, OT.t); op.position.set(0, 0.65, -8.795); scene.add(op);
+}
+
+// ================= Rosemount 3051CD + 5-valve manifold =================
+const TX = new THREE.Group();
+TX.position.set(-7.2, 0, 1.4);
+TX.rotation.y = 0.12;
+scene.add(TX);
+{
+  const base = box(6.2, 0.5, 4.0, 0x2b2e31, {roughness:.7}); base.position.set(0, 0.25, 0.1); TX.add(base);
+  base.userData.dev = 'tx'; pickControls.push(base);
+  const mani = box(5.0, 1.6, 2.0, 0xc9cdd1, {metalness:.55, roughness:.32}); mani.position.set(0, 1.3, -0.4); TX.add(mani);
+  mani.userData.dev = 'tx'; pickControls.push(mani);
+  for(const x of [-1.6, 1.6]) for(const z of [-1.0, 0.2]){ const b = cyl(0.18, 0.18, 0.3, 0xb39025, 6, {metalness:.6}); b.position.set(x, 2.2, z); TX.add(b); }
+  const flange = box(3.2, 0.5, 1.8, 0xaeb3b8, {metalness:.5, roughness:.35}); flange.position.set(0, 2.35, -0.4); TX.add(flange);
+  const neck = cyl(0.95, 1.05, 1.1, 0x6b8fae, 28); neck.position.set(0, 3.15, -0.4); TX.add(neck);
+  const housing = cyl(1.45, 1.45, 3.6, 0x6d9cc6, 36, {roughness:.45}); housing.rotation.z = Math.PI/2; housing.position.set(0, 4.55, -0.4); TX.add(housing);
+  for(const x of [-1.95, 1.95]){ const cap = cyl(1.56, 1.56, 0.42, 0x5b88b2, 36, {roughness:.45}); cap.rotation.z = Math.PI/2; cap.position.set(x, 4.55, -0.4); TX.add(cap); }
+  const boss = cyl(0.42, 0.42, 0.6, 0x5b88b2, 18); boss.position.set(-0.9, 6.05, -0.4); TX.add(boss);
+  const plug = cyl(0.3, 0.3, 0.16, 0xc9a43a, 6, {metalness:.6}); plug.position.set(-0.9, 6.4, -0.4); TX.add(plug);
+  [neck, housing].forEach(m => { m.userData.dev = 'tx'; pickControls.push(m); });
+  // nameplate
+  const NT = canvasTex(512, 300); S._nameTex = NT;
+  const np = texPlane(1.75, 1.03, NT.t, {metalness:.4, roughness:.35}); np.position.set(0.15, 4.55, 1.06); TX.add(np);
+  np.userData.dev = 'nameplate'; pickControls.push(np);
+  // manifold labels
+  const LT = canvasTex(512, 96); const lc = LT.ctx;
+  lc.fillStyle = '#c9cdd1'; lc.fillRect(0, 0, 512, 96); lc.fillStyle = '#1b2127'; lc.font = '700 56px "IBM Plex Mono",monospace'; lc.textAlign = 'center'; lc.textBaseline = 'middle';
+  lc.fillText('H', 92, 52); lc.fillText('L', 420, 52); lc.font = '600 26px "IBM Plex Mono",monospace'; lc.fillText('EQUAL', 256, 22);
+  const lp = texPlane(5.0, 0.94, LT.t, {metalness:.4, roughness:.4}); lp.position.set(0, 1.62, 0.605); TX.add(lp);
+  // valves
+  addValve('HB', TX, new THREE.Vector3(-2.5, 1.65, -0.2), new THREE.Vector3(-1, 0, 0), 0x2f6fd6, false);
+  addValve('HV', TX, new THREE.Vector3(-2.5, 0.95, -1.0), new THREE.Vector3(-1, 0, 0), 0xc42f27, true);
+  addValve('LB', TX, new THREE.Vector3(2.5, 1.65, -0.2), new THREE.Vector3(1, 0, 0), 0x2f6fd6, false);
+  addValve('LV', TX, new THREE.Vector3(2.5, 0.95, -1.0), new THREE.Vector3(1, 0, 0), 0xc42f27, true);
+  addValve('EQ', TX, new THREE.Vector3(0, 1.45, 0.6), new THREE.Vector3(0, 0.25, 1), 0x2f9a4f, false);
+  // process inlets (quick-connects, open to atmosphere when no hose)
+  addPort('MH', '3051 manifold HIGH (H) process inlet', TX, new THREE.Vector3(-1.55, 0.9, 0.6), new THREE.Vector3(0, 0, 1));
+  addPort('ML', '3051 manifold LOW (L) process inlet', TX, new THREE.Vector3(1.55, 0.9, 0.6), new THREE.Vector3(0, 0, 1));
+  // loop terminals on the stand
+  addJack('tx_p', '3051 PWR/COMM + (red)', TX, new THREE.Vector3(-0.45, 0.5, 1.55), UP.clone(), 0xc42f27);
+  addJack('tx_n', '3051 PWR/COMM − (black)', TX, new THREE.Vector3(0.45, 0.5, 1.55), UP.clone(), 0x222222);
+  const TT = canvasTex(256, 64); const tc = TT.ctx;
+  tc.fillStyle = '#2b2e31'; tc.fillRect(0, 0, 256, 64); tc.fillStyle = '#fff'; tc.font = '700 40px "IBM Plex Mono",monospace'; tc.textAlign = 'center'; tc.textBaseline = 'middle';
+  tc.fillText('+', 82, 34); tc.fillText('−', 174, 34);
+  const tp = texPlane(1.6, 0.4, TT.t); tp.rotation.x = -Math.PI/2; tp.position.set(0, 0.505, 1.0); TX.add(tp);
+}
+function drawNameplate(){
+  const {ctx, t} = S._nameTex;
+  ctx.fillStyle = '#cfd3d6'; ctx.fillRect(0, 0, 512, 300);
+  ctx.strokeStyle = '#7a8086'; ctx.lineWidth = 6; ctx.strokeRect(6, 6, 500, 288);
+  ctx.fillStyle = '#1b2127'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.font = '700 40px "IBM Plex Sans",sans-serif'; ctx.fillText('ROSEMOUNT', 24, 18);
+  ctx.font = '500 25px "IBM Plex Mono",monospace';
+  ctx.fillText('MODEL ' + S.ids.model, 24, 76);
+  ctx.fillText('S/N   ' + S.ids.tx, 24, 112);
+  ctx.fillText('CAL   −250 to 250 inH2O', 24, 148);
+  ctx.fillText('OUT   4–20 mA  HART', 24, 184);
+  ctx.fillText('SUPPLY 10.5–42.4 V DC', 24, 220);
+  ctx.font = '500 20px "IBM Plex Sans",sans-serif'; ctx.fillText('MADE IN U.S.A.  · EMERSON', 24, 258);
+  t.needsUpdate = true;
+}
+
+// ================= Fluke 754 DPC =================
+const F754 = new THREE.Group();
+F754.position.set(1.2, 0, 3.0);
+F754.rotation.y = -0.06;
+scene.add(F754);
+const F754T = new THREE.Group();
+F754T.rotation.x = -0.3;
+F754T.position.z = -0.4;
+F754.add(F754T);
+const tex754 = new THREE.CanvasTexture($('c754')); tex754.anisotropy = 4;
+{
+  const body = box(4.6, 8.6, 1.7, 0xf1c12e, {roughness:.6}); body.position.set(0, 4.3, 0); F754T.add(body);
+  body.userData.dev = 'f754'; pickControls.push(body);
+  const stand = box(3.4, 6.2, 0.2, 0x2a2e33); stand.position.set(0, 3.0, -1.5); stand.rotation.x = 0.55; F754T.add(stand);
+  const FT = canvasTex(410, 655);
+  const c = FT.ctx;
+  c.fillStyle = '#2f353b'; rrect(c, 0, 0, 410, 655, 26); c.fill();
+  c.fillStyle = '#f1a81e'; c.fillRect(18, 16, 110, 30); c.fillStyle = '#1b2127'; c.font = '800 24px "IBM Plex Sans",sans-serif'; c.textBaseline = 'middle'; c.fillText('FLUKE', 26, 32);
+  c.fillStyle = '#fff'; c.font = '600 16px "IBM Plex Sans",sans-serif'; c.fillText('754 DOCUMENTING PROCESS CALIBRATOR', 136, 32);
+  const key = (x, y, w, h, col, txt, tc='#1b2127') => { c.fillStyle = col; rrect(c, x, y, w, h, 9); c.fill(); c.fillStyle = tc; c.font = '600 15px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText(txt, x+w/2, y+h/2+1); c.textAlign = 'left'; };
+  for(let i = 0; i < 4; i++) key(22 + i*96, 300, 80, 24, '#8da7b8', 'F' + (i+1));
+  key(26, 352, 56, 46, '#2b9a4a', '⏻', '#fff'); key(96, 352, 64, 40, '#cfd4d8', 'mA'); key(170, 352, 64, 40, '#cfd4d8', 'VDC'); key(244, 352, 64, 40, '#cfd4d8', 'TC'); key(318, 352, 64, 40, '#cfd4d8', '◎');
+  key(26, 412, 96, 44, '#cfd4d8', 'MEAS/SRC'); key(134, 412, 64, 40, '#cfd4d8', 'VAC'); key(208, 412, 64, 40, '#cfd4d8', 'Ω'); key(282, 412, 64, 40, '#e97b18', 'HART', '#fff'); key(330, 462, 64, 36, '#1e2226', 'SETUP', '#fff');
+  for(let r = 0; r < 4; r++) for(let k = 0; k < 3; k++) key(30 + k*64, 476 + r*44, 48, 34, '#1e2226', '789456123±0.'[r*3+k], '#fff');
+  key(240, 520, 120, 34, '#7fa4c0', '▲ ▼ ◀ ▶'); key(240, 566, 74, 34, '#7fa4c0', 'ENTER'); key(320, 566, 74, 34, '#cfd4d8', 'CLEAR');
+  const face = texPlane(4.1, 6.55, FT.t); face.position.set(0, 5.075, 0.855); F754T.add(face);
+  face.userData.dev = 'f754'; pickControls.push(face);
+  const scr = texPlane(3.5, 2.5, tex754, {emissive:0x222222, roughness:.4}); scr.position.set(0, 6.6, 0.862); F754T.add(scr);
+  scr.userData.dev = 'f754'; pickControls.push(scr);
+  // jack area labels
+  const JT = canvasTex(410, 140); const jc = JT.ctx;
+  jc.fillStyle = '#f1c12e'; jc.fillRect(0, 0, 410, 140);
+  jc.fillStyle = '#e8b41a'; rrect(jc, 8, 6, 394, 128, 12); jc.fill();
+  jc.fillStyle = '#b32118'; jc.font = '700 15px "IBM Plex Sans",sans-serif'; jc.textAlign = 'center';
+  jc.fillText('V Ω RTD', 55, 20); jc.fillText('mA (LOOP)', 200, 20); jc.fillText('V', 345, 20);
+  jc.fillText('SOURCE', 92, 130); jc.fillText('MEASURE', 300, 130);
+  jc.fillStyle = '#1b2127'; jc.fillText('COM', 103, 92); jc.fillText('COM', 222, 120);
+  const jp = texPlane(4.1, 1.4, JT.t); jp.position.set(0, 1.05, 0.856); F754T.add(jp);
+  addJack('f_sv',   '754 SOURCE V Ω RTD (+)', F754T, new THREE.Vector3(-1.5, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  addJack('f_scom', '754 SOURCE COM (−)',     F754T, new THREE.Vector3(-1.5, 0.62, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
+  addJack('f_ma',   '754 mA (+) · loop power 24 V', F754T, new THREE.Vector3(-0.05, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  addJack('f_mcom', '754 MEASURE COM (−)',    F754T, new THREE.Vector3(0.7, 0.62, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
+  addJack('f_mv',   '754 MEASURE V (+)',      F754T, new THREE.Vector3(1.5, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  const sock = cyl(0.3, 0.3, 0.4, 0x1d2024, 18); sock.position.set(1.65, 8.75, -0.2); F754T.add(sock);
+  sock.userData.p04cable = true; pickControls.push(sock);
+}
+const SOCK754 = (() => { const w = worldOf(F754T, new THREE.Vector3(1.65, 8.95, -0.2), UP.clone()); return w; })();
+
+// ================= Fluke 700P04 pressure module =================
+const P04G = new THREE.Group();
+P04G.position.set(-2.3, 0, 3.7);
+P04G.rotation.y = 0.3;
+scene.add(P04G);
+const P04T = canvasTex(256, 320);
+{
+  const body = box(2.1, 1.2, 3.0, 0x59616a, {roughness:.55}); body.position.set(0, 0.6, 0); P04G.add(body);
+  const band = box(2.14, 1.24, 0.55, 0xf1c12e); band.position.set(0, 0.6, 1.25); P04G.add(band);
+  const lab = texPlane(1.85, 2.3, P04T.t); lab.rotation.x = -Math.PI/2; lab.position.set(0, 1.205, 0.05); P04G.add(lab);
+  [body, band, lab].forEach(m => { m.userData.dev = 'p04'; pickControls.push(m); });
+  addPort('P04H', 'P04 pressure module HIGH port', P04G, new THREE.Vector3(-0.45, 1.2, -1.05), UP.clone());
+  addPort('P04L', 'P04 LOW (reference) port — leave vented', P04G, new THREE.Vector3(0.5, 1.2, -1.05), UP.clone());
+  const sk = box(0.7, 0.55, 0.3, 0x1d2024); sk.position.set(0, 0.6, -1.6); P04G.add(sk);
+  sk.userData.p04cable = true; pickControls.push(sk);
+}
+function drawP04Label(){
+  const c = P04T.ctx;
+  c.fillStyle = '#d9dcde'; c.fillRect(0, 0, 256, 320);
+  c.fillStyle = '#f1a81e'; c.fillRect(0, 0, 256, 46);
+  c.fillStyle = '#1b2127'; c.font = '800 30px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FLUKE', 128, 24);
+  c.font = '700 34px "IBM Plex Mono",monospace'; c.fillText('700P04', 128, 92);
+  c.font = '500 22px "IBM Plex Mono",monospace'; c.fillText('0 to 15 psig', 128, 136); c.fillText('0 to 100 kPa', 128, 166);
+  c.fillText('GAUGE', 128, 196);
+  c.font = '500 19px "IBM Plex Mono",monospace'; c.fillText('S/N ' + S.ids.p04, 128, 246);
+  c.font = '600 18px "IBM Plex Sans",sans-serif'; c.fillText('H          L', 128, 292);
+  P04T.t.needsUpdate = true;
+}
+const SOCKP04 = worldOf(P04G, new THREE.Vector3(0, 0.6, -1.75), new THREE.Vector3(0, 0, -1));
+const p04CableGroup = new THREE.Group(); scene.add(p04CableGroup);
+
+// ================= Emerson 475 communicator =================
+const H475 = new THREE.Group();
+H475.position.set(8.2, 0, 2.6);
+H475.rotation.y = -0.22;
+scene.add(H475);
+const H475T = new THREE.Group();
+H475T.rotation.x = -1.32;
+H475T.position.y = 1.5;
+H475.add(H475T);
+const tex475 = new THREE.CanvasTexture($('c475')); tex475.anisotropy = 4;
+{
+  const body = box(3.8, 7.2, 1.3, 0x2c5fb2, {roughness:.55}); H475T.add(body);
+  body.userData.dev = 'h475'; pickControls.push(body);
+  const KT = canvasTex(380, 720); const c = KT.ctx;
+  c.fillStyle = '#16233f'; rrect(c, 0, 0, 380, 720, 30); c.fill();
+  c.fillStyle = '#ffd200'; c.fillRect(30, 18, 180, 34); c.fillStyle = '#16233f'; c.font = '800 24px "IBM Plex Mono",monospace'; c.textBaseline = 'middle'; c.fillText('SAIT-KR21', 40, 36);
+  c.fillStyle = '#9ab8e8'; c.font = '600 18px "IBM Plex Sans",sans-serif'; c.fillText('475 FIELD COMMUNICATOR', 30, 360);
+  const k = (x, y, w, h, col, t) => { c.fillStyle = col; rrect(c, x, y, w, h, 10); c.fill(); c.fillStyle = '#fff'; c.font = '600 20px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText(t, x+w/2, y+h/2+1); c.textAlign = 'left'; };
+  k(140, 390, 100, 46, '#1f6fd1', '▲'); k(40, 446, 90, 46, '#1f6fd1', '◀'); k(250, 446, 90, 46, '#1f6fd1', '▶'); k(140, 502, 100, 46, '#1f6fd1', '▼'); k(140, 446, 100, 46, '#ffd200', 'ENTER');
+  for(let r = 0; r < 3; r++) for(let q = 0; q < 3; q++) k(48 + q*100, 566 + r*48, 84, 40, '#2a3550', String(r*3+q+1));
+  k(30, 390, 70, 40, '#2b9a4a', '⏻');
+  const face = texPlane(3.5, 6.6, KT.t); face.position.set(0, 0, 0.655); H475T.add(face);
+  face.userData.dev = 'h475'; pickControls.push(face);
+  const scr = texPlane(2.9, 2.25, tex475, {emissive:0x1a1a1a, roughness:.4}); scr.position.set(0, 1.75, 0.662); H475T.add(scr);
+  scr.userData.dev = 'h475'; pickControls.push(scr);
+  addJack('h_p', '475 HART lead jack (+)', H475T, new THREE.Vector3(-0.55, 3.6, 0), UP.clone(), 0xc42f27);
+  addJack('h_n', '475 HART lead jack (−)', H475T, new THREE.Vector3(0.55, 3.6, 0), UP.clone(), 0x222222);
+}
+
+// ================= calibration sheet, calculator & hose coils =================
+const SHEET3D = canvasTex(512, 390);
+{
+  const c = SHEET3D.ctx;
+  c.fillStyle = '#fbfbf8'; c.fillRect(0, 0, 512, 390);
+  c.fillStyle = '#1b2127'; c.font = '400 28px Georgia,serif'; c.textAlign = 'center'; c.fillText('Instrument Calibration Report', 256, 36);
+  c.strokeStyle = '#555'; c.lineWidth = 1.2;
+  c.strokeRect(20, 52, 472, 316);
+  for(let i = 0; i < 6; i++){ c.beginPath(); c.moveTo(20, 80 + i*22); c.lineTo(492, 80 + i*22); c.stroke(); }
+  for(let i = 0; i < 11; i++){ c.beginPath(); c.moveTo(20, 210 + i*14.5); c.lineTo(492, 210 + i*14.5); c.stroke(); }
+  for(let i = 1; i < 11; i++){ c.beginPath(); c.moveTo(20 + i*43, 196); c.lineTo(20 + i*43, 356); c.stroke(); }
+  c.fillStyle = '#c42f27'; c.font = '700 22px "IBM Plex Sans",sans-serif'; c.textAlign = 'right'; c.fillText('SAIT', 488, 74);
+  c.fillStyle = '#2c63c9'; c.font = '600 16px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText('click to open', 256, 384);
+  const pl = texPlane(4.6, 3.5, SHEET3D.t); pl.rotation.x = -Math.PI/2; pl.rotation.z = 0.12; pl.position.set(12.6, 0.03, 4.4); scene.add(pl);
+  pl.receiveShadow = true; pl.userData.dev = 'sheet'; pickControls.push(pl);
+  const calc = box(2.3, 0.36, 4.1, 0x2a2d31); calc.position.set(13.2, 0.18, -1.6); calc.rotation.y = -0.3; scene.add(calc);
+  const CT = canvasTex(230, 410); const cc = CT.ctx;
+  cc.fillStyle = '#2a2d31'; cc.fillRect(0, 0, 230, 410); cc.fillStyle = '#9fb59a'; cc.fillRect(20, 24, 190, 70);
+  for(let r = 0; r < 7; r++) for(let q = 0; q < 5; q++){ cc.fillStyle = r < 2 ? '#4d535a' : '#d9dcde'; rrect(cc, 16 + q*42, 120 + r*40, 34, 28, 6); cc.fill(); }
+  const cp = texPlane(2.3, 4.1, CT.t); cp.rotation.x = -Math.PI/2; cp.rotation.z = -0.3; cp.position.set(13.2, 0.365, -1.6); scene.add(cp);
+}
+for(const k in HOSES){
+  const g = new THREE.Group();
+  const [x, z] = HOSES[k].coil;
+  g.position.set(x, 0, z);
+  for(let i = 0; i < 3; i++){
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.95 - i*0.06, 0.1, 8, 40), mat(HOSES[k].color, {roughness:.5}));
+    t.rotation.x = Math.PI/2; t.position.y = 0.1 + i*0.2; t.castShadow = true;
+    t.userData.hoseCoil = k; pickControls.push(t); g.add(t);
+  }
+  const qc = cyl(0.2, 0.2, 0.5, 0x9aa0a6, 12, {metalness:.6}); qc.rotation.z = Math.PI/2; qc.position.set(1.1, 0.12, 0.2); g.add(qc);
+  scene.add(g);
+  coilMeshes[k] = g;
+}
+
+// ================= leads, hoses & P04 cable meshes =================
+const leadGroup = new THREE.Group(); scene.add(leadGroup);
+const hoseGroup = new THREE.Group(); scene.add(hoseGroup);
+const PLUG_H = 0.34;
+function stackAt(id){
+  const arr = [];
+  for(const L of S.leads){ if(L.a === id) arr.push([L,'a']); if(L.b === id) arr.push([L,'b']); }
+  return arr;
+}
+function disposeGroup(g){
+  while(g.children.length){ const o = g.children.pop(); o.traverse(m => { if(m.geometry) m.geometry.dispose(); }); }
+}
+function rebuildLeads(){
+  disposeGroup(leadGroup);
+  const endPts = {}, counts = {};
+  for(const L of S.leads){
+    for(const end of ['a','b']){
+      const id = L[end], j = JMAP[id];
+      const k = counts[id] || 0; counts[id] = k + 1;
+      const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.16, PLUG_H, 14), mat(LEAD_COLORS[L.color], {roughness:.4}));
+      plug.quaternion.setFromUnitVectors(UP, j.normal);
+      plug.position.copy(j.tip).addScaledVector(j.normal, PLUG_H/2 + k*PLUG_H);
+      plug.castShadow = true;
+      plug.userData = {jack:id, lead:L.id};
+      leadGroup.add(plug);
+      endPts[L.id+end] = {p: j.tip.clone().addScaledVector(j.normal, (k+1)*PLUG_H), n: j.normal};
+    }
+  }
+  for(const L of S.leads){
+    const A = endPts[L.id+'a'], B = endPts[L.id+'b'];
+    const d = A.p.distanceTo(B.p);
+    const out = Math.min(1.4, 0.45 + d*0.08);
+    const a1 = A.p.clone().addScaledVector(A.n, out), b1 = B.p.clone().addScaledVector(B.n, out);
+    const mid = a1.clone().add(b1).multiplyScalar(0.5);
+    mid.z += Math.min(2.4, 0.4 + d*0.12);
+    mid.y = Math.max(0.12, mid.y - Math.min(1.9, 0.25 + d*0.1));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([A.p, a1, mid, b1, B.p]), 44, 0.055, 8, false), mat(LEAD_COLORS[L.color], {roughness:.45}));
+    tube.castShadow = true; tube.userData = {lead:L.id};
+    leadGroup.add(tube);
+  }
+}
+function hoseTube(points, color, id, r=0.1){
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 56, r, 8, false), mat(color, {roughness:.5}));
+  m.castShadow = true; m.userData.hose = id; hoseGroup.add(m); return m;
+}
+function dropPt(a, b){
+  const m = a.clone().add(b).multiplyScalar(0.5), d = a.distanceTo(b);
+  m.y = Math.max(0.22, Math.min(a.y, b.y) - Math.min(3.2, 0.3 + d*0.12));
+  m.z += Math.min(2.2, 0.3 + d*0.07);
+  return m;
+}
+function freeEnd(p, id){
+  const c = cyl(0.17, 0.17, 0.55, 0x9aa0a6, 12, {metalness:.6}); c.rotation.z = Math.PI/2; c.position.copy(p); c.userData.hose = id; hoseGroup.add(c);
+}
+function rebuildHoses(){
+  disposeGroup(hoseGroup);
+  for(const k in HOSES){
+    const ends = S.hoses[k].map(e => e ? PMAP[e] : null);
+    const att = ends.filter(Boolean);
+    coilMeshes[k].visible = att.length === 0;
+    if(!att.length) continue;
+    const col = HOSES[k].color;
+    for(const p of att){
+      const c = cyl(0.25, 0.25, 0.55, 0x9aa0a6, 14, {metalness:.6, roughness:.3});
+      c.quaternion.setFromUnitVectors(UP, p.normal);
+      c.position.copy(p.tip).addScaledVector(p.normal, 0.05);
+      c.userData.hose = k; hoseGroup.add(c);
+    }
+    const tips = att.map(p => ({p: p.tip.clone().addScaledVector(p.normal, 0.32), n: p.normal}));
+    if(HOSES[k].ends === 2){
+      const A = tips[0], a1 = A.p.clone().addScaledVector(A.n, 1.0);
+      if(tips.length === 2){
+        const B = tips[1], b1 = B.p.clone().addScaledVector(B.n, 1.0);
+        hoseTube([A.p, a1, dropPt(a1, b1), b1, B.p], col, k);
+      } else {
+        const free = new THREE.Vector3(a1.x + 1.4, 0.17, clamp(a1.z + 2.2, -7, 9));
+        hoseTube([A.p, a1, dropPt(a1, free), free], col, k);
+        freeEnd(free, k);
+      }
+    } else {
+      const c = tips.reduce((s, t) => s.add(t.p), new THREE.Vector3()).multiplyScalar(1/tips.length);
+      const T = new THREE.Vector3(c.x + (tips.length === 1 ? 1.2 : 0), 0.24, clamp(c.z + 1.6, -6.5, 8.5));
+      const tee = cyl(0.24, 0.24, 0.7, 0xc79a3a, 10, {metalness:.6, roughness:.3}); tee.rotation.z = Math.PI/2; tee.position.copy(T); tee.userData.hose = k; hoseGroup.add(tee);
+      for(const t of tips){
+        const a1 = t.p.clone().addScaledVector(t.n, 1.0);
+        hoseTube([t.p, a1, dropPt(a1, T), T], col, k);
+      }
+      for(let i = tips.length; i < 3; i++){
+        const free = new THREE.Vector3(T.x + (i === 2 ? 1.5 : -1.5), 0.17, T.z + 1.1);
+        hoseTube([T, T.clone().lerp(free, 0.5).setY(0.16), free], col, k);
+        freeEnd(free, k);
+      }
+    }
+  }
+}
+function rebuildP04Cable(){
+  disposeGroup(p04CableGroup);
+  const A = SOCKP04.pos.clone(), n = SOCKP04.normal;
+  let pts;
+  if(S.p04.cable){
+    const B = SOCK754.pos.clone();
+    const a1 = A.clone().addScaledVector(n, 0.8), b1 = B.clone().add(new THREE.Vector3(0, 0.9, 0));
+    const mid = a1.clone().add(b1).multiplyScalar(0.5); mid.y = Math.max(0.15, Math.min(a1.y, b1.y) - 0.6); mid.z -= 1.6;
+    pts = [A, a1, mid, b1, B];
+    const plug = cyl(0.22, 0.22, 0.45, 0x1d2024, 14); plug.position.copy(B).add(new THREE.Vector3(0, 0.2, 0)); plug.userData.p04cable = true; p04CableGroup.add(plug);
+  } else {
+    const end = A.clone().addScaledVector(n, 2.2); end.y = 0.14; end.x += 0.7;
+    pts = [A, A.clone().addScaledVector(n, 0.8).setY(0.4), end];
+    const plug = cyl(0.22, 0.22, 0.5, 0x1d2024, 14); plug.rotation.x = Math.PI/2; plug.position.copy(end); plug.userData.p04cable = true; p04CableGroup.add(plug);
+  }
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.07, 8, false), mat(0x1d2024, {roughness:.6}));
+  tube.userData.p04cable = true; tube.castShadow = true; p04CableGroup.add(tube);
+}
+
+// ================= pneumatic network =================
+const PNODES = ['R1','R2','R3','R4','G1','G2','G3','G4','P04H','P04L','MH','ML','HC','LC','ATM','hose:h2','hose:h3a','hose:h3b'];
+const VOL = {HC:0.2, LC:0.2, 'hose:h2':1, 'hose:h3a':1.2, 'hose:h3b':1.2};
+function uf(nodes){
+  const par = {};
+  nodes.forEach(n => par[n] = n);
+  const f = x => { if(par[x] === undefined) par[x] = x; while(par[x] !== x){ par[x] = par[par[x]]; x = par[x]; } return x; };
+  const U = (a, b) => { a = f(a); b = f(b); if(a !== b) par[a] = b; };
+  return {f, U};
+}
+function attachedPorts(){
+  const s = new Set();
+  for(const k in S.hoses) for(const e of S.hoses[k]) if(e) s.add(e);
+  return s;
+}
+function hoseOf(port){
+  for(const k in S.hoses) if(S.hoses[k].includes(port)) return k;
+  return null;
+}
+function solvePneu(){
+  const {f, U} = uf(PNODES);
+  for(const k in S.hoses) for(const e of S.hoses[k]) if(e) U('hose:'+k, e);
+  const att = attachedPorts();
+  // unplugged gauge / module / manifold ports are open to atmosphere; regulator outlets self-seal
+  for(const p of ['G1','G2','G3','G4','P04H','P04L','MH','ML']) if(!att.has(p)) U(p, 'ATM');
+  const V = S.valves;
+  if(V.HB) U('MH','HC');
+  if(V.LB) U('ML','LC');
+  if(V.EQ) U('HC','LC');
+  if(V.HV) U('HC','ATM');
+  if(V.LV) U('LC','ATM');
+  const groups = {};
+  PNODES.forEach(n => (groups[f(n)] = groups[f(n)] || []).push(n));
+  S.venting = false; S.dualReg = false;
+  for(const g of Object.values(groups)){
+    const regs = g.filter(n => REGS[n]);
+    let p;
+    if(g.includes('ATM')){ p = 0; if(regs.some(r => S.reg[r] > 0.05)) S.venting = true; }
+    else if(regs.length){ p = Math.max(...regs.map(r => S.reg[r])); if(regs.length > 1) S.dualReg = true; }
+    else {
+      let sw = 0, sp = 0;
+      for(const n of g){ const v = VOL[n] || 0.1; sw += v; sp += v * (S.P[n] || 0); }
+      p = sw ? sp/sw : 0;
+    }
+    for(const n of g) S.P[n] = p;
+  }
+  S.P.ATM = 0;
+  if(S.venting && !S._wasVenting) toast('Air is venting to atmosphere: a regulator is connected to an open vent or port.', 'bad');
+  S._wasVenting = S.venting;
+  const pm = S.P.P04H - S.P.P04L;
+  if(pm > P04_MAX + 0.05 && !S.p04.over){
+    S.p04.over = true;
+    toast('Over-range! More than 15 psi was applied to the 700P04 module.', 'bad');
+  }
+  S._pneuGroups = {f};
+}
+const dpTrue = () => (S.P.HC - S.P.LC) * PSI;   // inH2O
+const sameAir = (a, b) => S._pneuGroups && S._pneuGroups.f(a) === S._pneuGroups.f(b);
+function hoseNetwork(){
+  // ports connected to each other through hoses only (ignores the manifold)
+  const {f, U} = uf(PNODES);
+  for(const k in S.hoses) for(const e of S.hoses[k]) if(e) U('hose:'+k, e);
+  return f;
+}
+
+// ================= electrical loop (banana leads) =================
+function evalElec(){
+  const {f, U} = uf(JACKS.map(j => j.id));
+  for(const L of S.leads) U(L.a, L.b);
+  const F = S.f;
+  const loopOn = F.on && F.loop && (F.mode === 'measure' || F.mode === 'measrc') && F.measFn === 'mA';
+  const tp = f('tx_p'), tn = f('tx_n'), ma = f('f_ma'), mc = f('f_mcom'), hp = f('h_p'), hn = f('h_n');
+  const short = loopOn && ma === mc;
+  const fwd = tp !== tn && ma === tp && mc === tn;
+  const rev = tp !== tn && ma === tn && mc === tp;
+  const powered = loopOn && fwd && !short;
+  const across = tp !== tn && ((hp === tp && hn === tn) || (hp === tn && hn === tp));
+  const prevShort = S.elec.short;
+  S.elec = {loopOn, short, fwd, rev, powered, across, hart: powered && across && F.hartRes && S.h.on, nets:{tp, tn, ma, mc, hp, hn}, I: S.elec.I || 0};
+  if(short && !prevShort) toast('Short circuit across the 754 loop supply! Check your leads.', 'bad');
+}
+
+// ================= Rosemount 3051 model =================
+const PREV_CFGS = [
+  {tag:'LIT-1219', units:'kPa',   lrv:0,          urv:50*UNITS.kPa, damp:2.0, xfer:'Square Root'},
+  {tag:'PDT-101',  units:'psi',   lrv:0,          urv:5*PSI,        damp:1.6, xfer:'Linear'},
+  {tag:'FIT-302',  units:'inH2O', lrv:0,          urv:100,          damp:3.2, xfer:'Square Root'},
+  {tag:'LT-2201',  units:'mbar',  lrv:0,          urv:400*UNITS.mbar, damp:0.8, xfer:'Linear'},
+  {tag:'PIT-450',  units:'kPa',   lrv:10*UNITS.kPa, urv:40*UNITS.kPa, damp:5.0, xfer:'Linear'}
+];
+function makeTx(sc, prev){
+  const sgn = Math.random() < 0.5 ? -1 : 1;
+  const eLo = sgn * sc.allow * rnd(1.15, 1.55, 3);
+  const eHi = eLo + (Math.random() < 0.75 ? sgn : -sgn) * sc.allow * rnd(0.35, 1.1, 3);
+  const dof = (Math.random() < 0.5 ? -1 : 1) * rnd(0.006, 0.016, 4);
+  const dg = 1 + (Math.random() < 0.5 ? -1 : 1) * rnd(0.0002, 0.0008, 5);
+  const dacLo = dg*4 + dof - 4, dacHi = dg*20 + dof - 20;
+  const rawL = sc.lrv + (eLo - dacLo) * sc.span/16;
+  const rawU = sc.urv + (eHi - dacHi) * sc.span/16;
+  const sg = (rawU - rawL) / (sc.urv - sc.lrv);
+  const so = rawL - sg*sc.lrv;
+  return {
+    cfg: {tag:prev.tag, longTag:'', date:'03/14/26', desc:'BENCH', msg:'', units:prev.units, lrv:prev.lrv, urv:prev.urv, damp:prev.damp, xfer:prev.xfer},
+    sg, so, tk:1, tc:0, lo:null, a:1, b:0, dg, dof,
+    loopTest:null, pvF:0, dir:1, lastDP:0, out:0
+  };
+}
+const txRaw = (T, dp) => T.sg*dp + T.so;
+const txPV = (T, dp) => T.tk*txRaw(T, dp) + T.tc;
+function txTarget(pv, cfg){
+  let pct = (pv - cfg.lrv) / (cfg.urv - cfg.lrv);
+  if(cfg.xfer === 'Square Root') pct = pct <= 0 ? 0 : Math.sqrt(pct);
+  return clamp(4 + 16*pct, 3.9, 20.8);
+}
+const txDAC = (T, t) => T.dg*(T.a*t + T.b) + T.dof;
+const txExpected = (T, dp, cfg) => txDAC(T, txTarget(txPV(T, dp), cfg));
+function txTick(dt){
+  const T = S.tx;
+  const dp = dpTrue();
+  if(Math.abs(dp - T.lastDP) > 0.3){ T.dir = Math.sign(dp - T.lastDP); T.lastDP = dp; }
+  const pv = txPV(T, dp);
+  if(!S.elec.powered){ T.pvF = pv; T.out = 0; S.elec.I = 0; return; }
+  const tau = Math.max(0.05, T.cfg.damp);
+  T.pvF += (pv - T.pvF) * (1 - Math.exp(-dt/tau));
+  const t = T.loopTest != null ? T.loopTest : txTarget(T.pvF, T.cfg);
+  T.out = txDAC(T, t) + (T.loopTest != null ? 0 : 0.0015*T.dir);
+  S.elec.I = T.out;
+}
+function correctCfg(){
+  const sc = S.sc;
+  return {lrv:sc.lrv, urv:sc.urv, xfer:'Linear'};
+}
+
+// ================= Fluke 754 =================
+function new754(){
+  return {on:false, mode:'measure', measFn:'mA', srcFn:null, setup:false, sel:0, loop:false, hartRes:true, units:'psi', zeroT:0, bootT:0, noise:0, nz:0};
+}
+const SETUP_ROWS = [
+  {k:'loop',  t:'Loop Power'},
+  {k:'hartRes', t:'HART Resistor (250 Ω)'},
+  {k:'units', t:'Pressure Units'},
+  {k:'date',  t:'Date Display'},
+  {k:'clear', t:'Clear Memory'}
+];
+function p04Psi(){
+  if(!S.p04.cable) return null;
+  return (S.P.P04H - S.P.P04L) + S.p04.drift - S.p04.zc;
+}
+const UNIT_DEC = {psi:3, kPa:3, inH2O:2, mbar:2, bar:5, mmH2O:1, inHg:3, Pa:0};
+function p04Reading(u){
+  const p = p04Psi();
+  if(p === null) return null;
+  if(S.P.P04H - S.P.P04L > P04_MAX*1.02) return 'OL';
+  const v = p*PSI/UNITS[u] + (Math.random()-0.5)*0.004/UNITS[u]*1.0;
+  return v.toFixed(UNIT_DEC[u]);
+}
+function maReading(){
+  if(S.elec.short) return '24.180';
+  const I = S.elec.powered ? S.elec.I + (Math.random()-0.5)*0.0008 : 0;
+  return Math.max(0, I).toFixed(3);
+}
+let _f754Last = '';
+function draw754(force){
+  const c = $('c754'), ctx = c.getContext('2d'), W = c.width, H = c.height, F = S.f;
+  const dt = new Date();
+  const key = [F.on, F.mode, F.measFn, F.srcFn, F.setup, F.sel, F.loop, F.hartRes, F.units, F.on ? maReading() : '', F.on ? p04Reading(F.units) : '', Date.now() < F.zeroT, Date.now() < F.bootT, S.p04.cable, dt.getMinutes()].join('|');
+  if(!force && key === _f754Last) return;
+  _f754Last = key;
+  if(!F.on){
+    ctx.fillStyle = '#3a4a52'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(0, 0, W, H*0.4);
+    tex754.needsUpdate = true; return;
+  }
+  ctx.fillStyle = '#b9cfdc'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#13202c'; ctx.textBaseline = 'middle';
+  ctx.font = '500 17px "IBM Plex Mono",monospace'; ctx.textAlign = 'left';
+  const ds = `${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}/${String(dt.getFullYear()).slice(2)} ${String(dt.getHours()%12||12).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')} ${dt.getHours()<12?'am':'pm'}`;
+  ctx.fillText(ds, 12, 16);
+  ctx.textAlign = 'right';
+  ctx.fillText((S.elec.loopOn ? 'LOOP  ' : '') + '▮▮▮▯', W-12, 16);
+  ctx.fillRect(0, 30, W, 2);
+  if(Date.now() < F.bootT){
+    ctx.textAlign = 'center'; ctx.font = '600 30px "IBM Plex Sans",sans-serif'; ctx.fillText('FLUKE 754', W/2, H/2-20);
+    ctx.font = '500 18px "IBM Plex Mono",monospace'; ctx.fillText('Self test…', W/2, H/2+20);
+    tex754.needsUpdate = true; return;
+  }
+  const softkeys = labels => {
+    ctx.fillStyle = '#13202c'; ctx.fillRect(0, H-44, W, 2);
+    labels.forEach((l, i) => {
+      if(!l) return;
+      ctx.font = '500 16px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l, W/8 + i*W/4, H-22);
+      if(i < 3){ ctx.fillRect((i+1)*W/4, H-42, 1.5, 42); }
+    });
+  };
+  const tag = (t, x, y) => { ctx.font = '600 16px "IBM Plex Sans",sans-serif'; const w = ctx.measureText(t).width + 14; ctx.fillStyle = '#13202c'; ctx.fillRect(x, y-13, w, 26); ctx.fillStyle = '#b9cfdc'; ctx.textAlign = 'left'; ctx.fillText(t, x+7, y); ctx.fillStyle = '#13202c'; };
+  if(F.setup){
+    tag('SETUP', 10, 50);
+    ctx.font = '500 20px "IBM Plex Sans",sans-serif';
+    SETUP_ROWS.forEach((r, i) => {
+      const y = 92 + i*44;
+      const v = r.k === 'loop' ? (F.loop ? 'Enabled' : 'Disabled') : r.k === 'hartRes' ? (F.hartRes ? 'On' : 'Off') : r.k === 'units' ? F.units : r.k === 'date' ? 'On' : 'Clear';
+      if(i === F.sel){ ctx.fillStyle = '#13202c'; ctx.fillRect(8, y-19, W-16, 38); ctx.fillStyle = '#b9cfdc'; }
+      ctx.textAlign = 'left'; ctx.fillText(r.t, 20, y); ctx.textAlign = 'right'; ctx.fillText(v, W-22, y);
+      ctx.fillStyle = '#13202c';
+    });
+    ctx.font = '500 14px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('▲▼ select · ENTER change · F4 Done', 14, H-62);
+    softkeys(['', '', 'Next Page', 'Done']);
+    tex754.needsUpdate = true; return;
+  }
+  const fnVal = (fn, isSrc) => {
+    if(fn === 'mA') return [maReading(), 'mA'];
+    if(fn === 'V') return ['0.000', 'V'];
+    if(fn === 'P'){
+      if(!S.p04.cable) return ['------', 'No module'];
+      return [p04Reading(F.units), F.units];
+    }
+    return [isSrc ? '—' : '', isSrc ? 'select a source' : ''];
+  };
+  const big = (v, u, y, size) => {
+    ctx.textAlign = 'right'; ctx.font = `600 ${size}px "IBM Plex Mono",monospace`;
+    ctx.fillText(v, W*0.68, y);
+    ctx.textAlign = 'left'; ctx.font = `600 ${Math.round(size*0.5)}px "IBM Plex Sans",sans-serif`;
+    ctx.fillText(u, W*0.7, y + size*0.12);
+  };
+  if(F.mode === 'measure'){
+    tag('MEASURE', 10, 50);
+    ctx.textAlign = 'center'; ctx.font = '500 17px "IBM Plex Sans",sans-serif'; ctx.fillText('Source Off', W*0.62, 50);
+    const [v, u] = fnVal(F.measFn);
+    big(v, u, 150, 70);
+    if(F.measFn === 'mA'){
+      const x0 = 70, x1 = W-60, y = 238;
+      ctx.fillRect(x0, y, x1-x0, 2);
+      for(let i = 0; i <= 60; i++){ const x = x0 + (x1-x0)*i/60; ctx.fillRect(x, y - (i%15===0 ? 14 : i%5===0 ? 9 : 5), 1.4, i%15===0 ? 14 : i%5===0 ? 9 : 5); }
+      ctx.font = '500 15px "IBM Plex Mono",monospace'; ctx.textAlign = 'center';
+      ['0.0','7.5','15.0','22.5','30.0'].forEach((t, i) => ctx.fillText(t, x0 + (x1-x0)*i/4, y-26));
+      const I = parseFloat(maReading()) || 0;
+      ctx.fillRect(x0, y+6, (x1-x0)*clamp(I/30, 0, 1), 10);
+    }
+    if(F.measFn === 'P' && S.p04.cable){ ctx.font = '500 15px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left'; ctx.fillText('700P04  0 to 15 psig  (gauge)', 30, 230); }
+    softkeys(['Scale', 'Range Auto', 'Save', 'More Choices']);
+  } else if(F.mode === 'source'){
+    tag('SOURCE', 10, 50);
+    const [v, u] = fnVal(F.srcFn, true);
+    big(v, u, 150, 70);
+    if(F.srcFn === 'P' && S.p04.cable){ ctx.font = '500 15px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Pressure is measured by the module (apply with regulator)', 22, 232); }
+    softkeys(['', '', '', 'More Choices']);
+  } else {
+    tag('MEASURE', 10, 50);
+    const [mv, mu] = fnVal(F.measFn);
+    big(mv, mu, 112, 54);
+    ctx.fillRect(0, 168, W, 2);
+    tag('SOURCE', 10, 192);
+    if(F.srcFn === 'P' && S.p04.cable){ ctx.font = '500 15px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'right'; ctx.fillText('700P04', W-14, 192); }
+    const [sv, su] = fnVal(F.srcFn, true);
+    big(sv, su, 262, 54);
+    softkeys(['As Found', '', 'Choices', 'Done']);
+  }
+  if(Date.now() < F.zeroT){
+    ctx.fillStyle = 'rgba(19,32,44,.88)'; ctx.fillRect(60, 150, W-120, 70);
+    ctx.fillStyle = '#e9f1f5'; ctx.font = '600 20px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Zeroing pressure port…', W/2, 185);
+  }
+  tex754.needsUpdate = true;
+}
+function pressureVisible(){
+  const F = S.f;
+  return (F.mode === 'measure' && F.measFn === 'P') || (F.mode !== 'measure' && F.srcFn === 'P');
+}
+function f754Key(k){
+  const F = S.f;
+  if(!S.mode) return;
+  if(k === 'PWR'){
+    F.on = !F.on;
+    if(F.on){ F.mode = 'measure'; F.measFn = 'mA'; F.setup = false; F.bootT = Date.now() + 900; toast('Fluke 754 ON'); }
+    recompute(); return;
+  }
+  if(!F.on){ toast('The 754 is off. Press ⏻ first.'); return; }
+  if(Date.now() < F.bootT) return;
+  if(F.setup){
+    if(k === 'UP') F.sel = (F.sel + SETUP_ROWS.length - 1) % SETUP_ROWS.length;
+    else if(k === 'DOWN') F.sel = (F.sel + 1) % SETUP_ROWS.length;
+    else if(k === 'ENTER'){
+      const r = SETUP_ROWS[F.sel].k;
+      if(r === 'loop'){ F.loop = !F.loop; toast(`Loop Power ${F.loop ? 'Enabled (24 V on the mA jacks)' : 'Disabled'}`); }
+      else if(r === 'hartRes'){ F.hartRes = !F.hartRes; toast(`250 Ω HART resistor ${F.hartRes ? 'ON' : 'OFF'}`); }
+      else if(r === 'units'){ F.units = F_UNITS[(F_UNITS.indexOf(F.units) + 1) % F_UNITS.length]; }
+      else if(r === 'clear'){ toast('Memory cleared'); }
+    } else if(k === 'F4' || k === 'SETUP'){ F.setup = false; }
+    recompute(); return;
+  }
+  switch(k){
+    case 'SETUP': F.setup = true; F.sel = 0; break;
+    case 'MS': F.mode = F.mode === 'measure' ? 'source' : F.mode === 'source' ? 'measrc' : 'measure'; break;
+    case 'MA':
+      if(F.mode === 'source'){ toast('mA source is not used in this practical — measure mA instead.'); break; }
+      F.measFn = 'mA'; break;
+    case 'VDC':
+      if(F.mode === 'source'){ toast('Voltage source is not used here.'); break; }
+      F.measFn = 'V'; break;
+    case 'PRES':
+      if(F.mode === 'measure') F.measFn = 'P'; else F.srcFn = 'P';
+      if(!S.p04.cable) toast('No pressure module detected. Connect the P04 cable to the 754.', 'bad');
+      break;
+    case 'ZERO':
+      if(!pressureVisible()){ toast('CLEAR (ZERO) zeroes the pressure module. Show the pressure reading first.'); break; }
+      if(!S.p04.cable){ toast('No pressure module to zero.', 'bad'); break; }
+      {
+        const applied = S.P.P04H - S.P.P04L;
+        S.p04.zc = applied + S.p04.drift;
+        S.p04.zeroed = true;
+        S.p04.zeroBad = Math.abs(applied) > 0.01;
+        F.zeroT = Date.now() + 1100;
+        if(S.p04.zeroBad) toast('Zeroed with pressure applied! The module now reads low by ' + (applied*PSI).toFixed(1) + ' inH2O.', 'bad');
+        else toast('Pressure module zeroed.', 'good');
+      }
+      break;
+    case 'HART': toast('Use the 475 communicator for HART in this practical.'); break;
+    case 'UP': case 'DOWN': case 'ENTER': case 'F1': case 'F2': case 'F3': case 'F4':
+      if(k === 'F1' && F.mode === 'measrc') toast('As Found documenting is optional here — record your points on the calibration sheet.');
+      break;
+  }
+  recompute();
+}
+
+// ================= Emerson 475 HART communicator =================
+function new475(){ return {on:false, scr:'off', stack:[], sel:0, top:0, dlg:null, pending:{}, method:null, pollT:0, hits:[]}; }
+const H = () => S.h;
+const effUnits = () => (S.h.pending.units !== undefined ? S.h.pending.units : S.tx.cfg.units);
+const cfgVal = k => (S.h.pending[k] !== undefined ? S.h.pending[k] : S.tx.cfg[k]);
+const inU = (wc, u) => wc / UNITS[u];
+const fmtNum = (v, d=3) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d);
+const pvStr = () => `${fmtNum(inU(S.tx.pvF, S.tx.cfg.units), 3)} ${S.tx.cfg.units}`;
+function devStatus(){
+  if(S.tx.loopTest != null) return 'Analog output fixed';
+  if(S.elec.I >= 20.79 || S.elec.I <= 3.91) return 'AO saturated';
+  return 'Good';
+}
+const MENUS = {
+  main: () => ({title:'475 Main Menu', bar:'Emerson 475', items:[
+    {t:'HART Application', act: () => hartConnect()},
+    {t:'FOUNDATION Fieldbus Application', msg:'Not used in this practical.'},
+    {t:'Settings', msg:'Clock, contrast and power settings. Not needed here.'},
+    {t:'Easy Upgrade', msg:'Not used in this practical.'}
+  ]}),
+  hartApp: () => ({title:'HART Application', bar:'HART Application', items:[
+    {t:'Offline', msg:'Saved configurations: none. (Configurations were deleted at the start of the lab.)'},
+    {t:'Online', act: () => hartConnect()},
+    {t:'Utility', to:'utility'},
+    {t:'HART Diagnostics', msg:'Not needed for this calibration.'}
+  ]}),
+  utility: () => ({title:'Utility', bar:'HART Application', items:[
+    {t:'Polling Options', ro: () => 'Poll by address'},
+    {t:'Polling Addresses', ro: () => '0'},
+    {t:'Storage Cleanup', msg:'Internal flash and system card are empty.'}
+  ]}),
+  online: () => ({title:'Online', items:[
+    {t:'Overview', to:'ov'},
+    {t:'Configure', to:'cfg'},
+    {t:'Service Tools', to:'svc'}
+  ]}),
+  ov: () => ({title:'Overview', items:[
+    {t:'Device Status', ro: devStatus},
+    {t:'Pressure', ro: pvStr},
+    {t:'Analog Output', ro: () => fmtNum(S.elec.I, 3) + ' mA'},
+    {t:'Percent of Range', ro: () => fmtNum((S.tx.pvF - S.tx.cfg.lrv)/(S.tx.cfg.urv - S.tx.cfg.lrv)*100, 2) + ' %'},
+    {t:'Upper Range Value', ro: () => fmtNum(inU(S.tx.cfg.urv, S.tx.cfg.units), 3) + ' ' + S.tx.cfg.units},
+    {t:'Lower Range Value', ro: () => fmtNum(inU(S.tx.cfg.lrv, S.tx.cfg.units), 3) + ' ' + S.tx.cfg.units},
+    {t:'Model', ro: () => '3051C · Rev 7'}
+  ]}),
+  cfg: () => ({title:'Configure', items:[
+    {t:'Guided Setup', msg:'Guided Setup walks through the same parameters. In this simulator use Manual Setup.'},
+    {t:'Manual Setup', to:'man'},
+    {t:'Alert Setup', msg:'Alarm direction: High (20.8 / 21.75 mA). No changes needed.'}
+  ]}),
+  man: () => ({title:'Manual Setup', items:[
+    {t:'Process Variable', to:'pv'},
+    {t:'Analog Output', to:'ao'},
+    {t:'Device Information', to:'dev'}
+  ]}),
+  pv: () => ({title:'Process Variable', items:[
+    {t:'Pressure', ro: pvStr},
+    {t:'Pressure Units', edit:'units', type:'enum', opts:UNIT_LIST},
+    {t:'Damping', edit:'damp', type:'num', unit:'s'},
+    {t:'Transfer Function', edit:'xfer', type:'enum', opts:['Linear','Square Root']},
+    {t:'Sensor Temperature', ro: () => '22.6 degC'}
+  ]}),
+  ao: () => ({title:'Analog Output', items:[
+    {t:'Upper Range Value', edit:'urv', type:'rv'},
+    {t:'Lower Range Value', edit:'lrv', type:'rv'},
+    {t:'Range by Applying Pressure', run:'rangeApply'},
+    {t:'Alarm Direction', ro: () => 'High'},
+    {t:'High Saturation', ro: () => '20.80 mA'},
+    {t:'Low Saturation', ro: () => '3.90 mA'}
+  ]}),
+  dev: () => ({title:'Device Information', items:[
+    {t:'Tag', edit:'tag', type:'text', max:8},
+    {t:'Long Tag', edit:'longTag', type:'text', max:32},
+    {t:'Date', edit:'date', type:'text', max:8},
+    {t:'Descriptor', edit:'desc', type:'text', max:16},
+    {t:'Message', edit:'msg', type:'text', max:32},
+    {t:'Model', ro: () => S.ids.model},
+    {t:'Sensor S/N', ro: () => S.ids.tx},
+    {t:'Sensor Range', ro: () => '-250 to 250 inH2O'}
+  ]}),
+  svc: () => ({title:'Service Tools', items:[
+    {t:'Alerts', msg: () => S.tx.loopTest != null ? 'Analog output fixed (loop test / trim in progress).' : (S.elec.I >= 20.79 || S.elec.I <= 3.91) ? 'Analog output saturated.' : 'No active alerts.'},
+    {t:'Variables', to:'ov'},
+    {t:'Maintenance', to:'mnt'},
+    {t:'Simulate', msg:'Not used in this practical.'}
+  ]}),
+  mnt: () => ({title:'Maintenance', items:[
+    {t:'Pressure Calibration', to:'pcal'},
+    {t:'Analog Calibration', to:'acal'},
+    {t:'Loop Test', run:'loopTest'}
+  ]}),
+  pcal: () => ({title:'Pressure Calibration', items:[
+    {t:'Zero Trim', run:'zero'},
+    {t:'Lower Sensor Trim', run:'lower'},
+    {t:'Upper Sensor Trim', run:'upper'},
+    {t:'Last Lower Trim', ro: () => S.tx.lo ? fmtNum(inU(S.tx.lo.val, S.tx.cfg.units), 2) + ' ' + S.tx.cfg.units : '—'}
+  ]}),
+  acal: () => ({title:'Analog Calibration', items:[
+    {t:'Analog Trim', run:'atrim'},
+    {t:'Scaled Analog Trim', msg:'Not used. Use Analog Trim with the 754 as the reference meter.'}
+  ]})
+};
+const ONLINE_IDS = new Set(['online','ov','cfg','man','pv','ao','dev','svc','mnt','pcal','acal']);
+function curMenu(){ const id = S.h.stack[S.h.stack.length-1]; return MENUS[id] ? MENUS[id]() : null; }
+function isOnline(){ return S.h.on && S.h.stack.length && ONLINE_IDS.has(S.h.stack[0]); }
+function hDialog(title, text, buttons, extra={}){
+  S.h.dlg = Object.assign({title, text, buttons}, extra);
+  hEditShow(extra.input ? extra.input : null);
+  draw475();
+}
+function hClose(){ S.h.dlg = null; hEditShow(null); draw475(); }
+function hartConnect(){
+  const h = S.h;
+  h.dlg = {title:'HART Application', text:'Polling… (address 0)', buttons:[]};
+  h.pollT = Date.now() + 1100;
+  draw475();
+  setTimeout(() => {
+    if(!h.on) return;
+    h.dlg = null;
+    if(S.elec.hart){
+      h.stack = ['online']; h.sel = 0; h.top = 0; h.pending = {};
+      toast('475 online with the 3051: ' + S.tx.cfg.tag, 'good');
+    } else {
+      h.stack = ['hartApp']; h.sel = 0; h.top = 0;
+      const why = !S.elec.powered ? 'The transmitter has no loop power.' : !S.elec.across ? 'The 475 leads are not across the transmitter.' : !S.f.hartRes ? 'Not enough loop resistance (needs ≥ 250 Ω).' : '';
+      hDialog('HART Application', 'No device found at poll address 0.\n\nCheck: loop power, communicator connections, polling, loop resistance (min 250 Ω).' + (S.mode === 'practice' && why ? '\n\nHint: ' + why : ''), [['OK', hClose]]);
+    }
+    draw475(); renderAll();
+  }, 1100);
+}
+function lostComm(){
+  const h = S.h;
+  if(h.method) abortMethodSilently();
+  h.stack = ['hartApp']; h.sel = 0; h.top = 0; h.pending = {};
+  hDialog('Communication Error', 'Device not responding. The HART connection was lost.\n\nCheck leads and loop power, then select Online again.', [['OK', hClose]]);
+}
+function hMenuActivate(i){
+  const m = curMenu(); if(!m) return;
+  const it = m.items[i]; if(!it) return;
+  S.h.sel = i;
+  if(isOnline() && !S.elec.hart){ lostComm(); return; }
+  if(it.to){ S.h.stack.push(it.to); S.h.sel = 0; S.h.top = 0; }
+  else if(it.act) it.act();
+  else if(it.msg) hDialog(it.t, typeof it.msg === 'function' ? it.msg() : it.msg, [['OK', hClose]]);
+  else if(it.edit) openEditor(it);
+  else if(it.run) runMethod(it.run);
+  draw475();
+}
+function hBack(){
+  const h = S.h;
+  if(h.dlg){ if(h.dlg.esc) h.dlg.esc(); return; }
+  if(h.stack.length > 1){ h.stack.pop(); h.sel = 0; h.top = 0; }
+  else if(h.stack[0] === 'online' || h.stack[0] === 'hartApp'){
+    if(Object.keys(h.pending).length){
+      hDialog('Unsent Changes', 'There are unsent changes. Send them to the device before leaving?', [['NO', () => { h.pending = {}; h.stack = ['main']; hClose(); }], ['SEND', () => { hClose(); doSend(); }]]);
+      return;
+    }
+    h.stack = ['main']; h.sel = 0; h.top = 0;
+  }
+  draw475();
+}
+function hHome(){
+  const h = S.h; if(h.dlg) return;
+  if(isOnline()) h.stack = ['online']; else h.stack = ['main'];
+  h.sel = 0; h.top = 0; draw475();
+}
+// ----- value editors -----
+function openEditor(it){
+  const k = it.edit;
+  if(it.type === 'enum'){
+    const cur = cfgVal(k);
+    S.h.dlg = {title:it.t, list:it.opts, lsel: Math.max(0, it.opts.indexOf(cur)), text:'', buttons:[['ESC', hClose], ['ENTER', () => { const v = it.opts[S.h.dlg.lsel]; stage(k, v); hClose(); }]], esc: hClose,
+      pick: i => { stage(k, it.opts[i]); hClose(); }};
+    hEditShow(null); draw475(); return;
+  }
+  let cur;
+  if(it.type === 'rv') cur = fmtNum(inU(cfgVal(k), effUnits()), 3);
+  else if(it.type === 'num') cur = String(cfgVal(k));
+  else cur = String(cfgVal(k) || '');
+  const unit = it.type === 'rv' ? effUnits() : it.unit || '';
+  const apply = () => {
+    const raw = $('hEdit').value.trim();
+    if(it.type === 'text'){
+      const v = (k === 'tag' ? raw.toUpperCase() : raw).slice(0, it.max);
+      stage(k, v); hClose(); return;
+    }
+    const v = parseFloat(raw);
+    if(!isFinite(v)){ toast('Enter a number.', 'bad'); return; }
+    if(it.type === 'num'){
+      if(v < 0 || v > 60){ toast('Damping must be 0 to 60 s.', 'bad'); return; }
+      stage(k, v);
+    } else stage(k, v * UNITS[effUnits()]);
+    hClose();
+  };
+  S.h.dlg = {title:it.t, text:`Current: ${cur} ${unit}\nEnter new value${unit ? ' (' + unit + ')' : ''}:`, buttons:[['ESC', hClose], ['ENTER', apply]], esc:hClose, apply,
+    input:{value: cur, type: it.type === 'text' ? 'text' : 'num', onEnter: apply}};
+  hEditShow(S.h.dlg.input);
+  draw475();
+}
+function stage(k, v){
+  S.h.pending[k] = v;
+  if(k === 'tag' && v.length > 8) S.h.pending[k] = v.slice(0, 8);
+  draw475(); renderAll();
+}
+function doSend(){
+  const h = S.h, p = h.pending;
+  if(!Object.keys(p).length) return;
+  if(!S.elec.hart){ lostComm(); return; }
+  const lrv = cfgVal('lrv'), urv = cfgVal('urv');
+  if(Math.abs(lrv) > TX_URL || Math.abs(urv) > TX_URL){ hDialog('Send', 'Value out of limits. Range values must be within the sensor limits (−250 to 250 inH2O).', [['OK', hClose]]); return; }
+  if(Math.abs(urv - lrv) < 0.5){ hDialog('Send', 'Span too small (minimum span 0.5 inH2O).', [['OK', hClose]]); return; }
+  hDialog('Send', 'WARN — Loop should be removed from automatic control.', [['ABORT', hClose], ['OK', () => {
+    Object.assign(S.tx.cfg, p);
+    h.pending = {};
+    S.log.sends++;
+    hDialog('Send', 'Sending data to the device… complete.\n\nNOTE — Loop may be returned to automatic control.', [['OK', hClose]]);
+    renderAll();
+  }]]);
+}
+// ----- methods (dialog sequences) -----
+function runMethod(name){
+  if(!S.elec.hart){ lostComm(); return; }
+  if(Object.keys(S.h.pending).length && name !== 'loopTest'){
+    hDialog('Unsent Changes', 'Send your configuration changes before running a calibration method.', [['OK', hClose]]); return;
+  }
+  const steps = METHODS[name]();
+  S.h.method = {name, steps, i:0, v:{}};
+  showStep();
+}
+function showStep(){
+  const m = S.h.method;
+  if(!m || m.i >= m.steps.length){ S.h.method = null; hClose(); renderAll(); return; }
+  const d = m.steps[m.i](m.v);
+  S.h.dlg = Object.assign({title: METHOD_TITLES[m.name]}, d);
+  hEditShow(d.input || null);
+  draw475();
+}
+function mNext(){ if(!S.elec.hart){ lostComm(); return; } S.h.method.i++; showStep(); }
+function mGo(i){ S.h.method.i = i; showStep(); }
+function abortMethodSilently(){ if(S.tx.loopTest != null) S.tx.loopTest = null; S.h.method = null; }
+function mAbort(){
+  const back = S.tx.loopTest != null;
+  abortMethodSilently();
+  hDialog('Method Aborted', (back ? 'Returning field device to original output.\n\n' : '') + 'Loop may be returned to automatic control.', [['OK', hClose]]);
+  renderAll();
+}
+const METHOD_TITLES = {zero:'Zero Trim', lower:'Lower Sensor Trim', upper:'Upper Sensor Trim', atrim:'Analog Trim', loopTest:'Loop Test', rangeApply:'Range by Applying Pressure'};
+const WARN = () => ({text:'WARN — Loop should be removed from automatic control.', buttons:[['ABORT', mAbort], ['OK', mNext]]});
+const RETURN = () => ({text:'NOTE — Loop may be returned to automatic control.', buttons:[['OK', mNext]]});
+function markTrim(){ if(!S.log.firstTrimAt) S.log.firstTrimAt = Date.now(); }
+function numStep(text, onVal){
+  return v => ({text, buttons:[['ABORT', mAbort], ['ENTER', () => { const x = parseFloat($('hEdit').value); if(!isFinite(x)){ toast('Enter the value shown on the 754.', 'bad'); return; } onVal(x, v); }]],
+    input:{value:'', type:'num', onEnter: () => S.h.dlg.buttons[1][1]()}});
+}
+const METHODS = {
+  zero: () => [
+    WARN,
+    () => ({text:`Apply 0 ${S.tx.cfg.units} pressure to the sensor.\n(Equalize, or vent both sides.)`, buttons:[['ABORT', mAbort], ['OK', () => {
+      const T = S.tx, dp = dpTrue(), pv = txPV(T, dp);
+      const ok = Math.abs(pv) <= 0.05*TX_URL;
+      if(ok){ T.tc -= pv; markTrim(); }
+      S.log.zero.push({dp, ok, t:Date.now()});
+      S.h.method.v.ok = ok; mNext();
+    }]]}),
+    v => ({text: v.ok ? 'Pressure appears stable.\n\nSensor zero succeeded.' : 'Excess correction attempted.\n\nThe applied pressure is too far from zero (> 5 % of URL). Zero trim aborted.', buttons:[['OK', mNext]]}),
+    RETURN
+  ],
+  lower: () => [
+    WARN,
+    () => ({text:'Apply low pressure to the sensor (the LRV).\n\nPress OK when the pressure is stable.', buttons:[['ABORT', mAbort], ['OK', mNext]]}),
+    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n(read it from the 754 / P04):`, (x, v) => {
+      const T = S.tx, dp = dpTrue(), raw = txRaw(T, dp), pv = T.tk*raw + T.tc, val = x*UNITS[T.cfg.units];
+      v.ok = Math.abs(val - pv) <= 0.05*TX_URL;
+      if(v.ok){ T.tc += val - pv; T.lo = {raw, val}; markTrim(); }
+      S.log.lo.push({dp, entered:val, ok:v.ok, t:Date.now()});
+      mNext();
+    }),
+    v => ({text: v.ok ? 'Lower sensor trim complete.' : 'Excess correction attempted. Trim aborted.\n(The entered value is far from what the sensor reads.)', buttons:[['OK', mNext]]}),
+    RETURN
+  ],
+  upper: () => [
+    WARN,
+    () => ({text:'Apply high pressure to the sensor (the URV).\n\nPress OK when the pressure is stable.', buttons:[['ABORT', mAbort], ['OK', mNext]]}),
+    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n(read it from the 754 / P04):`, (x, v) => {
+      const T = S.tx, dp = dpTrue(), raw = txRaw(T, dp), pv = T.tk*raw + T.tc, val = x*UNITS[T.cfg.units];
+      const anchor = T.lo || {raw: -T.tc/T.tk, val: 0};
+      v.err = '';
+      if(Math.abs(val - pv) > 0.05*TX_URL) v.err = 'Excess correction attempted. Trim aborted.';
+      else if(Math.abs(raw - anchor.raw) < 0.1*TX_URL*0.2) v.err = 'Trim points are too close together. Apply the URV and try again.';
+      if(!v.err){
+        const k = (val - anchor.val) / (raw - anchor.raw);
+        T.tk = k; T.tc = anchor.val - k*anchor.raw; markTrim();
+      }
+      S.log.hi.push({dp, entered:val, ok:!v.err, t:Date.now()});
+      mNext();
+    }),
+    v => ({text: v.err || 'Upper sensor trim complete.', buttons:[['OK', mNext]]}),
+    RETURN
+  ],
+  atrim: () => [
+    WARN,
+    () => ({text:'Connect reference meter.\n(The 754 measuring mA in the loop.)', buttons:[['ABORT', mAbort], ['OK', mNext]]}),
+    () => ({text:'Setting field device output to 4 mA.', buttons:[['ABORT', mAbort], ['OK', () => { S.tx.loopTest = 4; mNext(); }]]}),
+    numStep('Enter meter value (mA)\n— read it from the 754:', (x, v) => {
+      const T = S.tx, actual = txDAC(T, 4);
+      v.lo = {actual, entered:x};
+      T.b -= (x - 4) / T.dg;
+      mNext();
+    }),
+    () => ({text:`Field device output ${'4.000'} mA equal to reference device?`, list:['Yes','No'], lsel:0, buttons:[['ABORT', mAbort], ['ENTER', () => S.h.dlg.pick(S.h.dlg.lsel)]],
+      pick: i => i === 0 ? mNext() : mGo(3)}),
+    () => ({text:'Setting field device output to 20 mA.', buttons:[['ABORT', mAbort], ['OK', () => { S.tx.loopTest = 20; mNext(); }]]}),
+    numStep('Enter meter value (mA)\n— read it from the 754:', (x, v) => {
+      const T = S.tx, actual = txDAC(T, 20);
+      v.hi = {actual, entered:x};
+      const s = (x - 4) / 16;
+      if(s > 0.5 && s < 1.5){ const a0 = T.a; T.a = a0/s; T.b = a0*(4 - 4/s) + T.b; }
+      mNext();
+    }),
+    () => ({text:`Field device output ${'20.000'} mA equal to reference device?`, list:['Yes','No'], lsel:0, buttons:[['ABORT', mAbort], ['ENTER', () => S.h.dlg.pick(S.h.dlg.lsel)]],
+      pick: i => i === 0 ? mNext() : mGo(6)}),
+    v => ({text:'Returning field device to original output.', buttons:[['OK', () => {
+      S.tx.loopTest = null; markTrim();
+      S.log.atrim.push({lo:v.lo, hi:v.hi, t:Date.now(), dacErr: Math.max(Math.abs(txDAC(S.tx, 4) - 4), Math.abs(txDAC(S.tx, 20) - 20))});
+      mNext();
+    }]]}),
+    RETURN
+  ],
+  loopTest: () => [
+    WARN,
+    () => ({text:'Choose analog output level:', list:['4 mA','20 mA','Other','End'], lsel:0, buttons:[['ABORT', mAbort], ['ENTER', () => S.h.dlg.pick(S.h.dlg.lsel)]],
+      pick: i => { if(i === 3){ S.tx.loopTest = null; mGo(4); return; } if(i === 2){ mGo(2); return; } S.tx.loopTest = i === 0 ? 4 : 20; mGo(3); }}),
+    numStep('Enter output value (mA):', x => { S.tx.loopTest = clamp(x, 3.8, 21); mGo(3); }),
+    () => ({text:`Field device fixed at ${fmtNum(S.tx.loopTest || 0, 3)} mA.`, buttons:[['OK', () => mGo(1)]]}),
+    () => ({text:'Returning field device to original output.', buttons:[['OK', () => { S.tx.loopTest = null; mGo(5); }]]}),
+    RETURN
+  ],
+  rangeApply: () => [
+    WARN,
+    () => ({text:'Select:', list:['Apply new 4 mA input (LRV)','Apply new 20 mA input (URV)','Exit'], lsel:0, buttons:[['ABORT', mAbort], ['ENTER', () => S.h.dlg.pick(S.h.dlg.lsel)]],
+      pick: i => { if(i === 2){ mGo(3); return; } S.h.method.v.which = i; mGo(2); }}),
+    v => ({text:`Apply new ${v.which === 0 ? '4 mA (LRV)' : '20 mA (URV)'} input to the device.\n\nPress OK when the pressure is stable.`, buttons:[['ABORT', mAbort], ['OK', () => {
+      const T = S.tx, pv = txPV(T, dpTrue());
+      if(v.which === 0) T.cfg.lrv = pv; else T.cfg.urv = pv;
+      toast(`${v.which === 0 ? 'LRV' : 'URV'} set to ${fmtNum(inU(pv, T.cfg.units), 3)} ${T.cfg.units}`);
+      mGo(1); renderAll();
+    }]]}),
+    RETURN
+  ]
+};
+// ----- 475 drawing -----
+let _h475Last = '';
+function wrapText(ctx, text, x, y, maxW, lh){
+  for(const para of String(text).split('\n')){
+    if(!para){ y += lh*0.6; continue; }
+    let line = '';
+    for(const w of para.split(' ')){
+      const t = line ? line + ' ' + w : w;
+      if(ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, y); y += lh; line = w; } else line = t;
+    }
+    if(line){ ctx.fillText(line, x, y); y += lh; }
+  }
+  return y;
+}
+function draw475(){
+  const c = $('c475'), ctx = c.getContext('2d'), W = c.width, Hh = c.height, h = S.h;
+  h.hits = [];
+  if(!h.on){
+    ctx.fillStyle = '#26302a'; ctx.fillRect(0, 0, W, Hh);
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(0, 0, W, Hh*0.45);
+    tex475.needsUpdate = true; return;
+  }
+  ctx.fillStyle = '#e6efe4'; ctx.fillRect(0, 0, W, Hh);
+  // tag bar
+  ctx.fillStyle = '#1f4f97'; ctx.fillRect(0, 0, W, 30);
+  ctx.fillStyle = '#fff'; ctx.font = '600 16px "IBM Plex Sans",sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const m = curMenu();
+  const bar = isOnline() ? `3051: ${S.tx.cfg.tag}` : (m && m.bar) || 'Emerson 475';
+  ctx.fillText(bar, 10, 15);
+  ctx.textAlign = 'right'; ctx.fillText(isOnline() ? (S.elec.hart ? 'HART ●' : 'HART ○') : '', W-10, 15);
+  const soft = (labels) => {
+    ctx.fillStyle = '#c7d3c5'; ctx.fillRect(0, Hh-38, W, 38);
+    labels.forEach((l, i) => {
+      if(!l) return;
+      const x = i*W/3 + 6, w = W/3 - 12;
+      ctx.fillStyle = l[2] ? '#ffd84a' : '#1f4f97'; rrect(ctx, x, Hh-34, w, 30, 6); ctx.fill();
+      ctx.fillStyle = l[2] ? '#1b2127' : '#fff'; ctx.textAlign = 'center'; ctx.font = '600 15px "IBM Plex Sans",sans-serif'; ctx.fillText(l[0], x + w/2, Hh-19);
+      h.hits.push({x, y:Hh-34, w, h:30, fn:l[1]});
+    });
+  };
+  if(h.dlg){
+    const d = h.dlg;
+    ctx.fillStyle = '#1b2127'; ctx.font = '700 17px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(d.title || '', 12, 46);
+    ctx.fillRect(10, 58, W-20, 1.5);
+    ctx.font = '500 16px "IBM Plex Sans",sans-serif';
+    let y = wrapText(ctx, d.text || '', 14, 78, W-28, 21);
+    if(d.list){
+      d.list.forEach((o, i) => {
+        const yy = y + 4 + i*28;
+        if(i === d.lsel){ ctx.fillStyle = '#1f4f97'; ctx.fillRect(10, yy-12, W-20, 26); ctx.fillStyle = '#fff'; } else ctx.fillStyle = '#1b2127';
+        ctx.textAlign = 'left'; ctx.fillText(`${i+1}  ${o}`, 18, yy+1);
+        h.hits.push({x:10, y:yy-12, w:W-20, h:26, fn: () => { d.lsel = i; d.pick(i); }});
+      });
+    }
+    if(d.input){
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1f4f97'; ctx.lineWidth = 2;
+      ctx.fillRect(14, Hh-84, W-28, 34); ctx.strokeRect(14, Hh-84, W-28, 34);
+      ctx.fillStyle = '#1b2127'; ctx.font = '600 18px "IBM Plex Mono",monospace'; ctx.textAlign = 'left';
+      ctx.fillText(($('hEdit').value || '') + '▏', 22, Hh-66);
+    }
+    const b = d.buttons || [];
+    soft(b.length === 1 ? [null, null, [b[0][0], b[0][1]]] : b.length === 2 ? [[b[0][0], b[0][1]], null, [b[1][0], b[1][1]]] : b.map(x => [x[0], x[1]]));
+    tex475.needsUpdate = true; return;
+  }
+  if(!m){ tex475.needsUpdate = true; return; }
+  ctx.fillStyle = '#1b2127'; ctx.font = '700 17px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(m.title, 12, 46);
+  ctx.fillRect(10, 58, W-20, 1.5);
+  const rowH = 31, rows = Math.floor((Hh - 38 - 64) / rowH);
+  if(h.sel < h.top) h.top = h.sel;
+  if(h.sel >= h.top + rows) h.top = h.sel - rows + 1;
+  m.items.slice(h.top, h.top + rows).forEach((it, k) => {
+    const i = h.top + k, y = 64 + k*rowH;
+    const selected = i === h.sel;
+    if(selected){ ctx.fillStyle = '#1f4f97'; ctx.fillRect(6, y, W-12, rowH-2); }
+    ctx.fillStyle = selected ? '#fff' : '#1b2127';
+    ctx.font = '500 16px "IBM Plex Sans",sans-serif'; ctx.textAlign = 'left';
+    const arrow = it.to || it.run || it.act ? '' : '';
+    ctx.fillText(`${i+1}  ${it.t}${arrow}`, 14, y + rowH/2);
+    let val = '';
+    if(it.ro) val = it.ro();
+    else if(it.edit){
+      const v = cfgVal(it.edit);
+      val = it.type === 'rv' ? fmtNum(inU(v, effUnits()), 3) + ' ' + effUnits() : it.type === 'num' ? v + ' ' + (it.unit || '') : String(v);
+    } else if(it.to || it.run) val = '▸';
+    if(val){
+      const edited = it.edit && S.h.pending[it.edit] !== undefined;
+      ctx.textAlign = 'right'; ctx.font = (edited ? '700 ' : '500 ') + '15px "IBM Plex Mono",monospace';
+      if(edited && !selected) ctx.fillStyle = '#c45a00';
+      ctx.fillText(val, W-14, y + rowH/2);
+    }
+    h.hits.push({x:6, y, w:W-12, h:rowH-2, fn: () => { if(S.h.sel === i) hMenuActivate(i); else { S.h.sel = i; draw475(); } }});
+  });
+  if(m.items.length > rows){
+    ctx.fillStyle = '#9aaa98'; ctx.fillRect(W-5, 64, 3, rows*rowH);
+    ctx.fillStyle = '#1f4f97'; ctx.fillRect(W-5, 64 + rows*rowH*h.top/m.items.length, 3, rows*rowH*rows/m.items.length);
+  }
+  const hasPending = Object.keys(h.pending).length > 0;
+  soft([
+    h.stack.length > 1 || isOnline() || h.stack[0] === 'hartApp' ? ['BACK', hBack] : null,
+    isOnline() ? ['HOME', hHome] : null,
+    hasPending ? ['SEND', doSend, true] : null
+  ]);
+  tex475.needsUpdate = true;
+}
+function hEditShow(cfg){
+  const row = $('hEditRow'), inp = $('hEdit');
+  if(!cfg){ row.hidden = true; inp.value = ''; inp.onkeydown = null; return; }
+  row.hidden = false;
+  inp.value = cfg.value || '';
+  inp.inputMode = cfg.type === 'num' ? 'decimal' : 'text';
+  inp.oninput = () => draw475();
+  inp.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); cfg.onEnter(); } else if(e.key === 'Escape'){ e.preventDefault(); if(S.h.dlg && S.h.dlg.esc) S.h.dlg.esc(); } };
+  $('hEditOk').onclick = () => cfg.onEnter();
+  setTimeout(() => { inp.focus(); inp.select(); }, 30);
+}
+function h475Key(k){
+  const h = S.h;
+  if(!S.mode) return;
+  if(k === 'PWR'){
+    h.on = !h.on;
+    if(h.on){ h.stack = ['main']; h.sel = 0; h.top = 0; h.dlg = null; h.pending = {}; h.method = null; toast('475 ON — select HART Application'); }
+    else { if(S.tx.loopTest != null) S.tx.loopTest = null; h.dlg = null; h.method = null; hEditShow(null); }
+    recompute(); draw475(); return;
+  }
+  if(!h.on){ toast('The 475 is off. Press ⏻.'); return; }
+  if(Date.now() < h.pollT) return;
+  if(h.dlg){
+    const d = h.dlg;
+    if(d.list){
+      if(k === 'UP') d.lsel = (d.lsel + d.list.length - 1) % d.list.length;
+      else if(k === 'DOWN') d.lsel = (d.lsel + 1) % d.list.length;
+      else if(k === 'ENTER' || k === 'RIGHT') return d.pick(d.lsel);
+      else if(/^[1-9]$/.test(k) && +k <= d.list.length){ d.lsel = +k - 1; return d.pick(d.lsel); }
+      else if(k === 'LEFT' && d.esc) d.esc();
+      draw475(); return;
+    }
+    if(d.input){
+      if(/^[0-9]$/.test(k)){ $('hEdit').value += k; draw475(); return; }
+      if(k === 'ENTER') return d.buttons[d.buttons.length-1][1]();
+      if(k === 'LEFT'){ const v = $('hEdit').value; if(v) { $('hEdit').value = v.slice(0, -1); draw475(); } else if(d.esc) d.esc(); return; }
+      return;
+    }
+    if(k === 'ENTER' || k === 'RIGHT'){ const b = d.buttons || []; if(b.length) b[b.length-1][1](); }
+    else if(k === 'LEFT' && d.esc) d.esc();
+    return;
+  }
+  const m = curMenu(); if(!m) return;
+  if(k === 'UP'){ h.sel = (h.sel + m.items.length - 1) % m.items.length; draw475(); }
+  else if(k === 'DOWN'){ h.sel = (h.sel + 1) % m.items.length; draw475(); }
+  else if(k === 'RIGHT' || k === 'ENTER') hMenuActivate(h.sel);
+  else if(k === 'LEFT') hBack();
+  else if(/^[1-9]$/.test(k) && +k <= m.items.length) hMenuActivate(+k - 1);
+}
+
+// ================= 3D state refresh =================
+function update3D(){
+  for(const id of VALVE_ORDER){
+    const v = valveVis[id], open = S.valves[id];
+    v.stemG.position.y = open ? 0.22 : 0;
+    v.stemG.rotation.y = open ? Math.PI/2 : 0;
+  }
+  for(const id in knobVis) knobVis[id].rotation.z = -S.reg[id] / REGS[id].max * Math.PI * 6;
+  for(const id in needleVis){
+    const p = clamp(S.P[id] || 0, 0, 31);
+    const a = Math.PI*0.75 + Math.PI*1.5*p/30;
+    needleVis[id].rotation.z = -(a + Math.PI/2);
+  }
+  for(const id in dgVis){
+    const u = S.dg[id], v = (S.P[id] || 0) * PSI / UNITS[u];
+    const s = v.toFixed(u === 'psi' ? 3 : u === 'bar' ? 4 : 2);
+    if(s + u !== dgVis[id].last){ dgVis[id].last = s + u; drawDigitalFace(dgVis[id].T.ctx, 512, s, u); dgVis[id].T.t.needsUpdate = true; }
+  }
+}
+
+// ================= HUD =================
+function leadCount(c){ return S.leads.filter(L => L.color === c).length; }
+function updateHud(){
+  document.querySelectorAll('#inst .tool').forEach(b => {
+    const on = b.dataset.tool === S.tool && (b.dataset.tool !== 'lead' || b.dataset.c === S.color) && (b.dataset.tool !== 'hose' || b.dataset.h === S.hoseSel);
+    b.classList.toggle('on', on);
+    if(b.dataset.h) b.classList.toggle('used', S.hoses[b.dataset.h].some(Boolean));
+  });
+  for(const c of ['red','black']) $('cnt' + c).textContent = `${LEAD_MAX[c] - leadCount(c)} of ${LEAD_MAX[c]} left`;
+  for(const k in HOSES){
+    const n = S.hoses[k].filter(Boolean).length;
+    $('st_' + k).textContent = n ? `${n}/${HOSES[k].ends} ends plugged` : 'coiled';
+  }
+  $('invCount').textContent = `${S.leads.length} leads · ${Object.values(S.hoses).filter(e => e.some(Boolean)).length} hoses`;
+  $('undoBtn').disabled = !S.undoStack.length;
+  $('redoBtn').disabled = !S.redoStack.length;
+  // regulators
+  $('regChips').innerHTML = Object.keys(REGS).map(id => `<button class="regchip ${id === S.regSel ? 'on' : ''}" data-r="${id}"><span>${REGS[id].short}</span><b>${S.reg[id].toFixed(3)}</b></button>`).join('');
+  $('regChips').querySelectorAll('.regchip').forEach(b => b.onclick = () => { S.regSel = b.dataset.r; updateHud(); });
+  const R = REGS[S.regSel];
+  $('regName').textContent = R.name;
+  $('regVal').textContent = S.reg[S.regSel].toFixed(3);
+  const sl = $('regSlider');
+  sl.max = R.max;
+  if(document.activeElement !== sl) sl.value = S.reg[S.regSel];
+  $('gaugeRow').innerHTML = ['G1','G2','G3','G4'].map(g => {
+    const u = GAUGES[g].kind === 'analog' ? 'psi' : S.dg[g];
+    const v = (S.P[g] || 0) * PSI / UNITS[u];
+    return `<div>${g} ${GAUGES[g].kind === 'analog' ? 'ana' : 'dig'}<b>${GAUGES[g].kind === 'analog' ? v.toFixed(1) : v.toFixed(u === 'psi' ? 3 : 2)}</b>${u}</div>`;
+  }).join('');
+  // manifold
+  $('valveGrid').innerHTML = VALVE_ORDER.map(id => `<button class="valve ${S.valves[id] ? 'open' : ''}" data-v="${id}"><b>${VALVES[id].s}</b><span class="st">${S.valves[id] ? 'OPEN' : 'CLOSED'}</span></button>`).join('');
+  $('valveGrid').querySelectorAll('.valve').forEach(b => b.onclick = () => toggleValve(b.dataset.v));
+  $('p04State').textContent = S.p04.cable ? `P04 connected · S/N ${S.ids.p04}` : 'P04 not connected';
+  $('p04Btn').textContent = S.p04.cable ? 'Disconnect P04 cable' : 'Connect P04 cable to 754';
+  $('hartState').textContent = !S.h.on ? 'off' : isOnline() ? (S.elec.hart ? 'online · ' + S.tx.cfg.tag : 'comm lost') : 'on · offline';
+  $('hartBtn').classList.toggle('on', !$('hartDock').hidden);
+  $('sheetBtn').classList.toggle('on', S.sheetOpen);
+  updateHighlights();
+}
+function updateHighlights(){
+  for(const j of JACKS) j.ring.visible = false;
+  for(const p of PORTS) p.ring.visible = false;
+  if(S.pending && JMAP[S.pending]) JMAP[S.pending].ring.visible = true;
+  if(S.mode === 'practice'){
+    const s = PSTEPS[S.step];
+    if(s && !s.check()){
+      (s.jacks || []).forEach(id => { if(JMAP[id] && !stackAt(id).length) JMAP[id].ring.visible = true; });
+      (s.ports || []).forEach(id => { const p = PMAP[id === 'REG' ? S.regSel : id]; if(p && !hoseOf(p.id)) p.ring.visible = true; });
+    }
+  }
+  if(S.tool === 'hose'){
+    const k = S.hoseSel;
+    S.hoses[k].forEach(e => { if(e) PMAP[e].ring.visible = true; });
+  }
+}
+
+// ================= calibration sheet =================
+function newSheet(){
+  const r = [];
+  for(let i = 0; i < 10; i++) r.push({in:'', req:'', allow:'', af:'', e1:'', af2:'', e2:'', al:'', e3:''});
+  return {h:{mfr:'', model:'', serial:'', type:'', tag:'', name:'', sig:'', date:'', tolPct:'', tolBasis:'', tolEU:'', lrv:'', urv:'', units:'', supp:false, elev:false, olrv:'', ourv:'', ounits:''},
+    r, adj:'', eq:{ie:'', im:'', imo:'', is:'', ir:'', ia:'', oe:'', om:'', omo:'', os:'', or:'', oa:''}};
+}
+function getPath(p){ const a = p.split('.'); let o = S.sheet; for(const k of a) o = o[k]; return o; }
+function setPath(p, v){ const a = p.split('.'); let o = S.sheet; for(let i = 0; i < a.length-1; i++) o = o[a[i]]; o[a[a.length-1]] = v; }
+const inp = (p, ph='') => `<input type="text" data-k="${p}" value="${String(getPath(p) ?? '').replace(/"/g,'&quot;')}" placeholder="${ph}" autocomplete="off" spellcheck="false">`;
+function renderSheet(){
+  const el = $('sheetPanel');
+  if(!S.sheetOpen){ el.hidden = true; return; }
+  el.hidden = false;
+  const rows = S.sheet.r.map((r, i) => `<tr>
+      ${i === 0 ? '<td class="side" rowspan="5">Ascending (Upscale)</td>' : i === 5 ? '<td class="side" rowspan="5">Descending (Downscale)</td>' : ''}
+      <td class="num">${i+1}</td>
+      <td>${inp(`r.${i}.in`)}</td><td>${inp(`r.${i}.req`)}</td><td>${inp(`r.${i}.allow`)}</td>
+      <td>${inp(`r.${i}.af`)}</td><td>${inp(`r.${i}.e1`)}</td>
+      ${i === 0 ? `<td rowspan="10" style="width:84px;vertical-align:top"><textarea data-k="adj" rows="14" style="width:100%;border:0;background:#fffbe6;font:12px 'Segoe Print','Comic Sans MS',sans-serif;color:#1a2a6c;resize:vertical" placeholder="e.g. zero trim, sensor trim, analog trim">${S.sheet.adj}</textarea></td>` : ''}
+      <td class="na">${inp(`r.${i}.af2`)}</td><td class="na">${inp(`r.${i}.e2`)}</td>
+      <td style="border-left:3px solid #1b2127">${inp(`r.${i}.al`)}</td><td>${inp(`r.${i}.e3`)}</td></tr>`).join('');
+  el.innerHTML = `
+    <div class="calhead">
+      <h3>Instrument Calibration Report</h3>
+      <div class="row">
+        ${S.mode === 'practice' || S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
+        <button class="btn sm primary" id="sheetClose">Back to bench</button>
+      </div>
+    </div>
+    <div class="calgrid">
+      <table class="cal">
+        <tr><td class="h">Manufacturer</td><td>${inp('h.mfr')}</td></tr>
+        <tr><td class="h">Model No.</td><td>${inp('h.model')}</td></tr>
+        <tr><td class="h">Serial No.</td><td>${inp('h.serial')}</td></tr>
+        <tr><td class="h">Type</td><td>${inp('h.type')}</td></tr>
+        <tr><td class="h">Tag No.</td><td>${inp('h.tag')}</td></tr>
+      </table>
+      <table class="cal">
+        <tr><td class="h">Student Name</td><td>${inp('h.name')}</td></tr>
+        <tr><td class="h">Supervisor's Signature</td><td>${inp('h.sig')}</td></tr>
+        <tr><td class="h">Date</td><td>${inp('h.date', 'mm/dd/yy')}</td></tr>
+      </table>
+      <table class="cal">
+        <tr><th>Tolerance (%)</th><th>of Span, FS, or Reading</th><th>Tolerance (Eng. Units)</th></tr>
+        <tr><td>${inp('h.tolPct')}</td><td>${inp('h.tolBasis')}</td><td>${inp('h.tolEU')}</td></tr>
+        <tr><td class="h" colspan="3" style="text-align:center">Specified Accuracy</td></tr>
+      </table>
+    </div>
+    <div class="calsub">
+      <table class="cal">
+        <tr><th></th><th>LRV</th><th>URV</th><th>Units</th><th>Suppression</th><th>Elevation</th></tr>
+        <tr><td class="h">Input Range</td><td>${inp('h.lrv')}</td><td>${inp('h.urv')}</td><td>${inp('h.units')}</td>
+          <td><span class="cb"><input type="checkbox" data-k="h.supp" ${S.sheet.h.supp ? 'checked' : ''}></span></td>
+          <td><span class="cb"><input type="checkbox" data-k="h.elev" ${S.sheet.h.elev ? 'checked' : ''}></span></td></tr>
+      </table>
+      <table class="cal">
+        <tr><th></th><th>LRV</th><th>URV</th><th>Units</th></tr>
+        <tr><td class="h">Output Range</td><td>${inp('h.olrv')}</td><td>${inp('h.ourv')}</td><td>${inp('h.ounits')}</td></tr>
+      </table>
+    </div>
+    <table class="cal">
+      <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8*</th><th>9*</th><th style="border-left:3px solid #1b2127">10</th><th>11</th></tr>
+      <tr><th></th><th>Test No.</th><th>Input Values</th><th>Output Values – As Required</th><th>Allowable Error (Eng. Units)</th><th>Output Values – As Found Trial #1</th><th>Error #1 (Col 5 − Col 3)</th><th>Calibration Adjustments As Required</th><th>Output Values – As Found Trial #2</th><th>Error #2 (Col 8 − Col 3)</th><th style="border-left:3px solid #1b2127">Output Values – As Left</th><th>Error – As Left (Eng. Units)</th></tr>
+      ${rows}
+    </table>
+    <table class="cal" style="margin-top:10px">
+      <tr><td class="side" rowspan="3" style="font-size:10px">Cal. Equip. Used</td><th></th><th>Equipment</th><th>Make</th><th>Model</th><th>Serial No.</th><th>Range</th><th>Accuracy</th></tr>
+      <tr><td class="h">Input</td><td>${inp('eq.ie')}</td><td>${inp('eq.im')}</td><td>${inp('eq.imo')}</td><td>${inp('eq.is')}</td><td>${inp('eq.ir')}</td><td>${inp('eq.ia')}</td></tr>
+      <tr><td class="h">Output</td><td>${inp('eq.oe')}</td><td>${inp('eq.om')}</td><td>${inp('eq.omo')}</td><td>${inp('eq.os')}</td><td>${inp('eq.or')}</td><td>${inp('eq.oa')}</td></tr>
+    </table>
+    <p class="sheetnote">Cal_Sheet-rev.2 · Leave the supervisor's signature blank. Use the same number of decimal places as your instruments: "W.C. to one decimal place (inputs, tolerance, P04 accuracy) and mA to three. Trial #2 (cols 8–9) is not used: write N/A or leave it blank.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the P04 label. Hover over each device to read them.' : ''}</p>`;
+  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); if(S.mode === 'practice') updateStepState(); });
+  el.querySelectorAll('input[type=checkbox]').forEach(x => x.onchange = () => { setPath(x.dataset.k, x.checked); if(S.mode === 'practice') updateStepState(); });
+  $('sheetClose').onclick = () => toggleSheet(false);
+  const sc = $('sheetCheck');
+  if(sc) sc.onclick = () => {
+    const g = gradeSheet();
+    el.querySelectorAll('input[type=text]').forEach(x => { x.classList.remove('flag','okc'); if(g.flags[x.dataset.k] === false) x.classList.add('flag'); else if(g.flags[x.dataset.k] === true) x.classList.add('okc'); });
+    toast(`Sheet check: ${fmtPts(g.sec.items.reduce((a, b) => a + b.pts, 0))}/20 — red cells need attention.`, g.sec.items.every(i => i.pts >= i.max) ? 'good' : '');
+    S.lastFb = g.sec.items; S.fbTitle = 'Calibration sheet check'; renderGuide();
+  };
+  const cf = $('sheetClearFlags');
+  if(cf) cf.onclick = () => el.querySelectorAll('input').forEach(x => x.classList.remove('flag','okc'));
+}
+function toggleSheet(on){
+  S.sheetOpen = on === undefined ? !S.sheetOpen : on;
+  $('guide').hidden = S.sheetOpen;
+  $('dock').hidden = S.sheetOpen;
+  renderSheet(); updateHud();
+}
+
+// ================= grading helpers =================
+function parseNum(s){
+  if(s == null) return null;
+  const t = String(s).replace(/[−–]/g, '-').replace(/±/g, '');
+  const m = t.match(/[-+]?\s*(\d+(?:\.\d*)?|\.\d+)/);
+  if(!m) return null;
+  const str = m[0].replace(/\s/g, '');
+  const v = parseFloat(str);
+  if(!isFinite(v)) return null;
+  const dot = str.indexOf('.');
+  return {v, dec: dot < 0 ? 0 : str.length - dot - 1};
+}
+const ROW_PCT = [0,1,2,3,4,4,3,2,1,0];
+const rowInput = i => S.sc.pts[ROW_PCT[i]];
+const rowReq = i => 4 + 4*ROW_PCT[i];
+function p04ResidualWC(){ return (S.p04.drift - S.p04.zc) * PSI; }
+function expectedAF(i){
+  const dp = rowInput(i) - p04ResidualWC();
+  return txExpected(S.txAF, dp, correctCfg());
+}
+function expectedAL(i){
+  const dp = rowInput(i) - p04ResidualWC();
+  return txExpected(S.tx, dp, S.tx.cfg);
+}
+function actualALerr(i){ return txExpected(S.tx, rowInput(i), S.tx.cfg) - rowReq(i); }
+const okStr = (s, re) => re.test(String(s || '').trim());
+function scaled(max, n, of){ return Math.round(max * n / of * 2) / 2; }
+function item(label, pts, max, note){ return {label, pts: Math.max(0, Math.min(max, pts)), max, note, st: pts >= max ? 'ok' : pts > 0 ? 'part' : 'no'}; }
+
+function gradeSheet(){
+  const sh = S.sheet, sc = S.sc, flags = {}, items = [];
+  const H = sh.h;
+  // header
+  const hdr = [
+    ['h.mfr', okStr(H.mfr, /rosemount|emerson/i)],
+    ['h.model', okStr(H.model, /3051/)],
+    ['h.serial', String(H.serial).replace(/\s/g, '') === S.ids.tx],
+    ['h.type', okStr(H.type, /diff|d\s*\/?\s*p/i) && okStr(H.type, /trans|xmtr|dpt|tx/i)],
+    ['h.tag', String(H.tag).replace(/\s/g, '').toUpperCase() === sc.tag],
+    ['h.name', String(H.name).trim().length > 1],
+    ['h.date', /\d/.test(H.date)]
+  ];
+  hdr.forEach(([k, ok]) => flags[k] = ok);
+  const hOk = hdr.filter(x => x[1]).length;
+  let hp = scaled(2, hOk, 7), hnote = hOk === 7 ? 'Manufacturer, model, serial, type, tag, name and date are all correct.' : 'Check: ' + hdr.filter(x => !x[1]).map(x => x[0].slice(2)).join(', ') + '.';
+  if(String(H.sig).trim()){ hp -= 0.5; flags['h.sig'] = false; hnote += ' Leave the supervisor\'s signature blank; the instructor signs it.'; }
+  items.push(item('Header information', hp, 2, hnote));
+  // specified accuracy
+  const tp = parseNum(H.tolPct), te = parseNum(H.tolEU);
+  const tpOk = tp && (Math.abs(tp.v - sc.tolPct) <= 0.03 || Math.abs(tp.v - sc.tolWC1/sc.span*100) <= 0.03);
+  const basisOk = okStr(H.tolBasis, /span/i);
+  const teVal = te && Math.abs(te.v - sc.tolWC) <= 0.06;
+  const teDec = te && te.dec === 1;
+  flags['h.tolPct'] = !!tpOk; flags['h.tolBasis'] = basisOk; flags['h.tolEU'] = !!(teVal && teDec);
+  let ap = (tpOk ? 0.5 : 0) + (basisOk ? 0.5 : 0) + (teVal ? (teDec ? 1 : 0.5) : 0);
+  items.push(item('Specified accuracy', ap, 2,
+    `Expected ${sc.tolPct.toFixed(2)} % of span and ±${sc.tolWC1.toFixed(1)} "W.C. (${sc.tolIn}" level × RD ${sc.rd.toFixed(2)} = ${sc.tolWC.toFixed(3)} → one decimal).` + (teVal && !teDec ? ' Your tolerance has the right value but the wrong number of decimals. Use one decimal place to match your input values.' : '')));
+  // ranges
+  const lr = parseNum(H.lrv), ur = parseNum(H.urv);
+  const rOk = lr && ur && Math.abs(lr.v - sc.lrv) <= 0.06 && Math.abs(ur.v - sc.urv) <= 0.06;
+  const rDec = lr && ur && lr.dec === 1 && ur.dec === 1;
+  const uOk = okStr(H.units, /w\.?\s*c|h2o|wc|water/i);
+  const supOk = H.supp && !H.elev;
+  const ol = parseNum(H.olrv), ou = parseNum(H.ourv);
+  const oOk = ol && ou && Math.abs(ol.v - 4) < 1e-6 && Math.abs(ou.v - 20) < 1e-6 && okStr(H.ounits, /ma/i);
+  const oDec = ol && ou && ol.dec === 3 && ou.dec === 3;
+  flags['h.lrv'] = flags['h.urv'] = !!(rOk && rDec); flags['h.units'] = uOk; flags['h.olrv'] = flags['h.ourv'] = !!(oOk && oDec); flags['h.ounits'] = okStr(H.ounits, /ma/i);
+  items.push(item('Input & output range', (rOk ? (rDec ? 1 : 0.5) : 0) + (uOk ? 0.5 : 0) + (supOk ? 0.5 : 0) + (oOk ? (oDec ? 1 : 0.5) : 0), 3,
+    `Input ${sc.lrv.toFixed(1)} to ${sc.urv.toFixed(1)} "W.C. Tick Suppression: the LRV is above zero, which makes this a suppressed-zero range. Output 4.000 to 20.000 mA.` + (!supOk ? ' Suppression/Elevation box is wrong.' : '')));
+  // columns
+  const colCheck = (key, fn) => { let n = 0; sh.r.forEach((r, i) => { const ok = fn(r[key], i, r); flags[`r.${i}.${key}`] = ok; if(ok) n++; }); return n; };
+  let decBad = 0;
+  const c2 = colCheck('in', (s, i) => { const p = parseNum(s); if(p && p.dec !== 1) decBad++; return !!p && Math.abs(p.v - rowInput(i)) <= 0.06 && p.dec === 1; });
+  items.push(item('Col 2 · input values', scaled(2, c2, 10), 2, `${c2}/10 correct (${sc.pts.map(x => x.toFixed(1)).join(', ')} "W.C.).` + (decBad ? ` ${decBad} value(s) don't have exactly one decimal place.` : '')));
+  const c3 = colCheck('req', (s, i) => { const p = parseNum(s); return !!p && Math.abs(p.v - rowReq(i)) < 1e-6 && p.dec === 3; });
+  items.push(item('Col 3 · output as required', c3 === 10 ? 1 : c3 >= 7 ? 0.5 : 0, 1, `${c3}/10 correct. Write them as 4.000, 8.000, 12.000, 16.000 and 20.000 mA (three decimals).`));
+  const c4 = colCheck('allow', s => { const p = parseNum(s); return !!p && Math.abs(Math.abs(p.v) - sc.allow) <= 0.005 + sc.allow*0.04 && p.dec === 3; });
+  items.push(item('Col 4 · allowable error', c4 === 10 ? 1 : c4 >= 7 ? 0.5 : 0, 1, `±${sc.allow.toFixed(3)} mA (${sc.tolPct.toFixed(2)} % × 16 mA) on every row. ${c4}/10 correct.`));
+  const c5 = colCheck('af', (s, i) => { const p = parseNum(s); return !!p && p.dec === 3 && Math.abs(p.v - expectedAF(i)) <= 0.02; });
+  items.push(item('Col 5 · As Found readings', scaled(2, c5, 10), 2, `${c5}/10 readings match the transmitter's as-found output (3 decimals).`));
+  const c6 = colCheck('e1', (s, i, r) => { const p = parseNum(s), a = parseNum(r.af); return !!p && !!a && p.dec === 3 && Math.abs(p.v - (a.v - rowReq(i))) <= 0.0015; });
+  items.push(item('Col 6 · error #1', c6 === 10 ? 1 : c6 >= 7 ? 0.5 : 0, 1, `${c6}/10 correct (Col 5 − Col 3, keep the sign).`));
+  let naOk = sh.r.every((r, i) => { const ok = (s => !String(s).trim() || /n\s*\/?\s*a/i.test(s))(r.af2) && (s => !String(s).trim() || /n\s*\/?\s*a/i.test(s))(r.e2); flags[`r.${i}.af2`] = flags[`r.${i}.e2`] = ok; return ok; });
+  items.push(item('Cols 8–9 · trial #2 not used', naOk ? 1 : 0, 1, naOk ? 'Left blank or marked N/A.' : 'Trial #2 isn\'t done in this practical. Leave it blank or write N/A.'));
+  const c10 = colCheck('al', (s, i) => { const p = parseNum(s); return !!p && p.dec === 3 && Math.abs(p.v - expectedAL(i)) <= 0.02 && Math.abs(p.v - rowReq(i)) <= sc.allow; });
+  items.push(item('Col 10 · As Left readings', scaled(2, c10, 10), 2, `${c10}/10 readings match the calibrated transmitter and are within ±${sc.allow.toFixed(3)} mA.`));
+  const c11 = colCheck('e3', (s, i, r) => { const p = parseNum(s), a = parseNum(r.al); return !!p && !!a && p.dec === 3 && Math.abs(p.v - (a.v - rowReq(i))) <= 0.0015; });
+  items.push(item('Col 11 · As Left error', c11 === 10 ? 1 : c11 >= 7 ? 0.5 : 0, 1, `${c11}/10 correct (Col 10 − Col 3).`));
+  // equipment
+  const E = sh.eq;
+  const ia = parseNum(E.ia);
+  const inRow = [
+    ['eq.ie', okStr(E.ie, /module|p04|pressure/i)], ['eq.im', okStr(E.im, /fluke/i)], ['eq.imo', okStr(E.imo, /p\s*0?4/i)],
+    ['eq.is', String(E.is).replace(/\s/g, '') === S.ids.p04], ['eq.ir', okStr(E.ir, /15|41[45]/)],
+    ['eq.ia', !!ia && ((Math.abs(ia.v - 0.2) < 0.051 && ia.dec === 1 && /w|h2o|"/i.test(E.ia)) || (Math.abs(ia.v - 0.05) < 1e-6 && /%/.test(E.ia)) || (Math.abs(ia.v - 0.0075) < 0.0006))]
+  ];
+  const outRow = [
+    ['eq.oe', okStr(E.oe, /calib|754|dpc|process/i)], ['eq.om', okStr(E.om, /fluke/i)], ['eq.omo', okStr(E.omo, /754/)],
+    ['eq.os', String(E.os).replace(/\s/g, '') === S.ids.f754], ['eq.or', okStr(E.or, /\d/)], ['eq.oa', okStr(E.oa, /\d/)]
+  ];
+  [...inRow, ...outRow].forEach(([k, ok]) => flags[k] = ok);
+  const eqN = [...inRow, ...outRow].filter(x => x[1]).length;
+  items.push(item('Calibration equipment used', scaled(2, eqN, 12), 2,
+    `Input: Pressure Module · Fluke · 700P04 · S/N ${S.ids.p04} · 0–15 psig (0–415.6 "W.C.) · ±0.2 "W.C. (0.05 % FS = 0.0075 psi → one decimal). Output: Documenting Process Calibrator · Fluke · 754 · S/N ${S.ids.f754}.`));
+  return {sec:{name:'Calibration sheet', max:20, items}, flags};
+}
+
+function gradeSetup(){
+  const E = S.elec, items = [];
+  items.push(item('Loop wiring', E.fwd && E.powered ? 2 : E.fwd ? 1 : 0, 2,
+    E.fwd ? (E.powered ? '754 mA (+) → 3051 (+), 3051 (−) → 754 COM. The loop is powered.' : 'Polarity is correct, but the loop isn\'t powered (754 loop power off, or not measuring mA).') : E.rev ? 'Reversed polarity: the 3051 + must go to the 754 mA jack.' : 'The 3051 isn\'t in series with the 754 mA / COM jacks.'));
+  items.push(item('HART 475 in parallel', E.across ? 1 : 0, 1, E.across ? 'The 475 leads are across the transmitter terminals.' : 'Connect the 475 leads across the 3051 + and − terminals (in parallel).'));
+  const badCol = S.leads.filter(L => {
+    const ids = [L.a, L.b];
+    if(ids.some(id => ['tx_p','f_ma','h_p'].includes(id))) return L.color !== 'red';
+    if(ids.some(id => ['tx_n','f_mcom','h_n'].includes(id))) return L.color !== 'black';
+    return false;
+  }).length;
+  items.push(item('Lead colours', S.leads.length && !badCol ? 1 : 0, 1, badCol ? `${badCol} lead(s) break the red = +, black = − convention.` : S.leads.length ? 'Red on +, black on −.' : 'No leads placed.'));
+  const p = S.p04;
+  items.push(item('P04 connected & zeroed', (p.cable ? 1 : 0) + (p.zeroed && !p.zeroBad ? 1 : 0) - (p.over ? 1 : 0), 2,
+    (!p.cable ? 'The P04 cable isn\'t connected to the 754. ' : '') + (!p.zeroed ? 'The module was never zeroed (CLEAR/ZERO with no pressure applied). ' : p.zeroBad ? 'The module was zeroed with pressure applied. ' : 'Zeroed with no pressure applied. ') + (p.over ? 'The module was over-ranged (> 15 psi).' : '')));
+  const hf = hoseNetwork();
+  const regs = Object.keys(REGS).filter(r => hf(r) === hf('P04H') || hf(r) === hf('MH'));
+  const both = Object.keys(REGS).some(r => hf(r) === hf('P04H') && hf(r) === hf('MH'));
+  const lowUsed = Object.keys(REGS).some(r => hf(r) === hf('MH') && hf(r) !== hf('ML'));
+  items.push(item('Pneumatic hook-up', both ? 2 : regs.length ? 1 : 0, 2,
+    both ? `Regulator → 3-ended hose → P04 high port and 3051 H inlet${regs.some(r => REGS[r].max === 30) ? ' (a 0–15 psi regulator gives finer control)' : ''}.` : 'The regulator, P04 high port and 3051 HIGH inlet must all be on the same hose (use a 3-ended hose).'));
+  const V = S.valves;
+  const hsOk = V.HB && !V.HV && !V.EQ;
+  const lVent = sameAir('LC', 'ATM') && !sameAir('HC', 'ATM');
+  items.push(item('Manifold valves', (hsOk ? 1 : 0) + (lVent ? 1 : 0), 2,
+    `H block ${V.HB ? 'open' : 'CLOSED'}, H vent ${V.HV ? 'OPEN' : 'closed'}, equalizer ${V.EQ ? 'OPEN' : 'closed'}, L side ${lVent ? 'vented' : 'NOT vented'}. For a dry leg, apply pressure to H with L vented to atmosphere.`));
+  const F = S.f;
+  const fs = F.on && F.loop && F.mode === 'measrc' && F.measFn === 'mA' && F.srcFn === 'P';
+  items.push(item('754 setup', (fs ? 1 : 0) + (F.units === 'inH2O' ? 1 : 0), 2,
+    (fs ? 'Loop power on, MEASURE mA / SOURCE pressure split screen. ' : 'The 754 should have loop power on and show MEASURE mA with SOURCE pressure (P04). ') + `Pressure units: ${F.units}${F.units === 'inH2O' ? '.' : ' (should be inH2O).'}`));
+  return {name:'Setup & connections', max:12, items};
+}
+function gradeConfig(){
+  const c = S.tx.cfg, sc = S.sc, items = [];
+  const pend = Object.keys(S.h.pending).length ? ' (you have unsent changes in the 475 — press SEND)' : '';
+  items.push(item('Tag', c.tag.toUpperCase() === sc.tag ? 1 : 0, 1, `Device tag: ${c.tag || '—'} (expected ${sc.tag})${pend}.`));
+  items.push(item('Units', c.units === 'inH2O' ? 1 : 0, 1, `PV units: ${c.units} (expected inH2O).`));
+  items.push(item('LRV', Math.abs(c.lrv - sc.lrv) <= 0.051 ? 2 : 0, 2, `LRV = ${fmtNum(c.lrv, 2)} inH2O (expected ${sc.lrv.toFixed(1)}).`));
+  items.push(item('URV', Math.abs(c.urv - sc.urv) <= 0.051 ? 2 : 0, 2, `URV = ${fmtNum(c.urv, 2)} inH2O (expected ${sc.urv.toFixed(1)}).`));
+  items.push(item('Damping', Math.abs(c.damp - sc.damp) < 1e-6 ? 1 : 0, 1, `Damping = ${c.damp} s (given ${sc.damp} s).`));
+  items.push(item('Transfer function', c.xfer === 'Linear' ? 1 : 0, 1, `Transfer function: ${c.xfer} (a level application must be Linear).`));
+  return {name:'3051 configuration (HART)', max:8, items};
+}
+function gradeCal(){
+  const sc = S.sc, L = S.log, items = [];
+  let afOk = 0; S.sheet.r.forEach((r, i) => { const p = parseNum(r.af); if(p && Math.abs(p.v - expectedAF(i)) <= 0.02) afOk++; });
+  items.push(item('As Found taken before calibrating', afOk >= 9 ? 2 : afOk >= 6 ? 1 : 0, 2, `${afOk}/10 As Found values match the untouched transmitter${afOk < 6 && L.firstTrimAt ? '. Were they recorded after trimming?' : '.'}`));
+  const zGood = L.zero.some(z => z.ok && Math.abs(z.dp) <= 0.05);
+  const zBad = L.zero.some(z => z.ok && Math.abs(z.dp) > 0.05);
+  items.push(item('Zero trim at 0 "W.C.', zGood && !zBad ? 2 : zGood ? 1 : 0, 2, zGood ? (zBad ? 'A good zero trim was done, but another one was done with pressure applied.' : 'Done with ΔP = 0, either equalized or both sides vented.') : zBad ? `Zero trim was done with ${fmtNum(L.zero.find(z => z.ok).dp, 2)} inH2O applied, which shifts the whole calibration.` : L.zero.length ? 'Zero trim was attempted with pressure applied, so the 3051 rejected it (excess correction). Equalize or vent first.' : 'No zero trim performed.'));
+  const lo = L.lo.filter(z => z.ok).pop(), hi = L.hi.filter(z => z.ok).pop();
+  const res = p04ResidualWC();
+  const loOk = lo && Math.abs(lo.dp + res - sc.lrv) <= 0.6 && Math.abs(lo.entered - (lo.dp + res)) <= 0.15;
+  const hiOk = hi && Math.abs(hi.dp + res - sc.urv) <= 0.6 && Math.abs(hi.entered - (hi.dp + res)) <= 0.15 && (!lo || hi.t > lo.t);
+  items.push(item('Lower & upper sensor trim', (loOk ? 1 : 0) + (hiOk ? 1 : 0), 2,
+    `Lower trim: ${lo ? `${fmtNum(lo.entered, 1)} entered at ${fmtNum(lo.dp, 1)} applied` : 'not done'}. Upper trim: ${hi ? `${fmtNum(hi.entered, 1)} entered at ${fmtNum(hi.dp, 1)} applied` : 'not done'}. Apply the LRV and the URV and enter what the P04 reads.`));
+  const at = L.atrim[L.atrim.length-1];
+  items.push(item('Analog output trim', at ? (at.dacErr < 0.004 ? 2 : 1) : 0, 2, at ? `Output error at 4/20 mA after trim: ${at.dacErr.toFixed(4)} mA.` : 'No analog output (D/A) trim performed.'));
+  let inTol = 0; const errs = [];
+  for(let i = 0; i < 10; i++){ const e = actualALerr(i); errs.push(e); if(Math.abs(e) <= sc.allow) inTol++; }
+  items.push(item('Transmitter As Left within tolerance', inTol === 10 ? 2 : inTol >= 8 ? 1 : 0, 2, `${inTol}/10 points within ±${sc.allow.toFixed(3)} mA (worst ${fmtNum(Math.max(...errs.map(Math.abs)), 3)} mA).`));
+  return {name:'Calibration', max:10, items};
+}
+function gradeAll(){
+  const sh = gradeSheet();
+  const secs = [gradeSetup(), gradeConfig(), gradeCal(), sh.sec];
+  const tot = s => s.items.reduce((a, b) => a + b.pts, 0);
+  const score = secs.reduce((a, s) => a + tot(s), 0);
+  return {secs, score: Math.round(score*2)/2, max:50, allPass: secs.every(s => s.items.every(i => i.pts >= i.max)), tot};
+}
+
+// ================= practice tutorial =================
+function tankSVG(sc){
+  return `<svg class="tank" viewBox="0 0 330 250" role="img" aria-label="Dry-leg tank diagram">
+    <style>.k{stroke:#1b2127;stroke-width:2;fill:none}.t{font:600 11px 'IBM Plex Mono',monospace;fill:#1b2127}.s{font:500 10px 'IBM Plex Sans',sans-serif;fill:#5b6670}.r{fill:#c42f27}</style>
+    <path class="k" d="M40 70 Q40 28 105 26 Q170 28 170 70 L170 200 L40 200 Z" fill="#f3f7fb"/>
+    <rect x="41" y="112" width="128" height="87" fill="#cfe0f2"/>
+    <line x1="40" y1="78" x2="170" y2="78" stroke="#c42f27" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <line x1="40" y1="170" x2="170" y2="170" stroke="#c42f27" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text class="t r" x="46" y="74">URV (max)</text><text class="t r" x="46" y="166">LRV (min)</text>
+    <line class="k" x1="128" y1="82" x2="128" y2="166"/><path d="M124 88 L128 80 L132 88 M124 160 L128 168 L132 160" class="k"/>
+    <text class="t" x="80" y="128">${sc.lvl.toFixed(1)}"</text><text class="t" x="66" y="146">RD = ${sc.rd.toFixed(2)}</text>
+    <path class="k" d="M170 184 L196 184 L196 216"/>
+    <line x1="178" y1="170" x2="178" y2="184" stroke="#2c63c9" stroke-width="1.5"/><text class="t" x="181" y="180" style="fill:#2c63c9">${sc.d2.toFixed(1)}"</text>
+    <line x1="210" y1="184" x2="210" y2="218" stroke="#2c63c9" stroke-width="1.5"/><text class="t" x="213" y="204" style="fill:#2c63c9">${sc.d1.toFixed(1)}"</text>
+    <path class="k" d="M150 33 L290 33 L290 222 L262 222"/>
+    <text class="t" x="296" y="110">DRY</text><text class="t" x="296" y="124">LEG</text>
+    <rect x="186" y="216" width="38" height="22" class="k" fill="#fff"/><rect x="224" y="216" width="38" height="22" class="k" fill="#fff"/>
+    <text class="t" x="201" y="231">H</text><text class="t" x="239" y="231">L</text>
+    <text class="t" x="150" y="248">${sc.tag}</text>
+    <text class="s" x="6" y="232">Tol ±${sc.tolIn}" level</text><text class="s" x="6" y="245">Damping ${sc.damp} s</text>
+  </svg>`;
+}
+function scenarioCard(showGiven=true){
+  const sc = S.sc;
+  return `<div class="sec"><div class="lbl">Application · ${sc.tag}</div>${tankSVG(sc)}
+    ${showGiven ? `<div class="kv"><span>Tag</span><span>${sc.tag}</span><span>Transmitter below tap</span><span>${sc.d1.toFixed(1)}"</span><span>Tap below LRV</span><span>${sc.d2.toFixed(1)}"</span><span>Level span</span><span>${sc.lvl.toFixed(1)}"</span><span>Process RD</span><span>${sc.rd.toFixed(2)}</span><span>Tolerance</span><span>±${sc.tolIn}" of level</span><span>Damping</span><span>${sc.damp} s</span></div>
+    <p class="hint">Dry leg: the L side is at blanket pressure, which cancels out. The H side sees the liquid head. Use h × RD to get "W.C.</p>` : ''}</div>`;
+}
+function calcBody(){
+  const c = S.calc, sc = S.sc;
+  const f = (k, label) => `<span>${label}</span><input data-calc="${k}" value="${c[k] ?? ''}" class="${c['_' + k] === true ? 'good' : c['_' + k] === false ? 'badv' : ''}">`;
+  return `<p class="small">Work out the input range from the drawing, then check your answers.</p>
+    <div class="calcgrid">${f('lrv', 'LRV ("W.C.) — (d1 + d2) × RD')}${f('urv', 'URV ("W.C.) — (d1 + d2 + span) × RD')}${f('span', 'Span ("W.C.)')}${f('tol', 'Tolerance ("W.C., 1 decimal)')}${f('pct', 'Tolerance (% of span)')}${f('allow', 'Allowable error (mA)')}</div>
+    <div class="row"><button class="btn sm primary" id="calcCheck">Check</button><button class="btn sm" id="calcShow">Show worked solution</button></div>
+    ${c._show ? `<div class="spec">LRV = (${sc.d1.toFixed(1)} + ${sc.d2.toFixed(1)}) × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2)*sc.rd).toFixed(3)} → <b>${sc.lrv.toFixed(1)} "W.C.</b><br>
+      URV = (${r1(sc.d1+sc.d2).toFixed(1)} + ${sc.lvl.toFixed(1)}) × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2+sc.lvl)*sc.rd).toFixed(3)} → <b>${sc.urv.toFixed(1)} "W.C.</b><br>
+      Span = ${sc.urv.toFixed(1)} − ${sc.lrv.toFixed(1)} = <b>${sc.span.toFixed(1)} "W.C.</b> (LRV &gt; 0 → suppressed zero)<br>
+      Tolerance = ${sc.tolIn}" × ${sc.rd.toFixed(2)} = ${sc.tolWC.toFixed(3)} → <b>±${sc.tolWC1.toFixed(1)} "W.C.</b><br>
+      % of span = ${sc.tolWC.toFixed(3)} ÷ ${sc.span.toFixed(1)} × 100 = <b>${sc.tolPct.toFixed(2)} %</b><br>
+      Allowable = ${sc.tolPct.toFixed(2)} % × 16 mA = <b>±${sc.allow.toFixed(3)} mA</b><br>
+      Test points: <b>${sc.pts.map(x => x.toFixed(1)).join(' · ')}</b></div>` : ''}`;
+}
+function checkCalc(){
+  const c = S.calc, sc = S.sc;
+  const t = (k, ok) => { c['_' + k] = ok; return ok; };
+  const n = k => parseFloat(c[k]);
+  const ok = [
+    t('lrv', Math.abs(n('lrv') - sc.lrv) <= 0.06),
+    t('urv', Math.abs(n('urv') - sc.urv) <= 0.06),
+    t('span', Math.abs(n('span') - sc.span) <= 0.11),
+    t('tol', Math.abs(n('tol') - sc.tolWC) <= 0.06 && (parseNum(c.tol) || {}).dec === 1),
+    t('pct', Math.abs(n('pct') - sc.tolPct) <= 0.03 || Math.abs(n('pct') - sc.tolWC1/sc.span*100) <= 0.03),
+    t('allow', Math.abs(n('allow') - sc.allow) <= 0.005 + sc.allow*0.04)
+  ].every(Boolean);
+  S.calcOK = ok;
+  toast(ok ? 'All correct! These numbers go on your calibration sheet.' : 'Some values are off (red). The tolerance needs one decimal place.', ok ? 'good' : 'bad');
+  renderGuide();
+}
+const pneuOK = () => { const f = hoseNetwork(); return Object.keys(REGS).some(r => f(r) === f('P04H') && f(r) === f('MH')); };
+const manifoldOK = () => S.valves.HB && !S.valves.HV && !S.valves.EQ && sameAir('LC','ATM') && !sameAir('HC','ATM');
+const configOK = () => { const c = S.tx.cfg, sc = S.sc; return c.tag.toUpperCase() === sc.tag && c.units === 'inH2O' && Math.abs(c.lrv - sc.lrv) <= 0.051 && Math.abs(c.urv - sc.urv) <= 0.051 && Math.abs(c.damp - sc.damp) < 1e-6 && c.xfer === 'Linear'; };
+const sheetFlagsOK = keys => { const g = gradeSheet(); return keys.every(k => g.flags[k] === true); };
+const rowKeys = (col, rows) => rows.map(i => `r.${i}.${col}`);
+const R10 = [0,1,2,3,4,5,6,7,8,9];
+const PSTEPS = [
+  {t:'Calculate the input range', body: () => calcBody() + scenarioCard(true).replace('<div class="sec">', '<div>'), check: () => S.calcOK},
+  {t:'Prepare the calibration sheet', body: () => `<p class="small">Open the <b>Cal sheet</b> and fill in the header. Get the serial numbers from the <b>3051 nameplate</b> and the <b>P04 label</b> (hover over each device). The 754 serial is on its tooltip.</p>
+    <div class="spec"><ul><li>Manufacturer / Model / Serial / Type / Tag / Name / Date</li><li>Specified accuracy: <b>% of span</b>, and tolerance in "W.C. to <b>one decimal</b></li><li>Input range in "W.C. (tick <b>Suppression</b>), output 4.000–20.000 mA</li><li>Equipment: Input = P04 pressure module, Output = Fluke 754</li></ul></div>
+    <div class="row"><button class="btn sm primary" data-open-sheet>Open calibration sheet</button></div>`,
+    check: () => sheetFlagsOK(['h.mfr','h.model','h.serial','h.type','h.tag','h.name','h.date','h.tolPct','h.tolBasis','h.tolEU','h.lrv','h.urv','h.units','h.olrv','h.ourv','h.ounits','eq.ie','eq.im','eq.imo','eq.is','eq.ir','eq.ia','eq.oe','eq.om','eq.omo','eq.os']) && S.sheet.h.supp && !S.sheet.h.elev},
+  {t:'Wire the 4–20 mA loop', jacks:['f_ma','tx_p','tx_n','f_mcom'], body: () => `<p class="small">The 754 powers the loop (24 V) and measures the current at the same time. You have <b>2 red</b> and <b>2 black</b> leads.</p>
+    <div class="spec"><ol><li><b>Red</b>: 754 <b>mA</b> jack → 3051 <b>+</b></li><li><b>Black</b>: 3051 <b>−</b> → 754 <b>COM</b> (measure side)</li></ol></div><p class="hint">Pick a lead colour on the right, then click two jacks. Blue rings show where to plug in.</p>`, check: () => S.elec.fwd},
+  {t:'Connect the 475 in parallel', jacks:['h_p','h_n'], body: () => `<p class="small">The communicator goes <b>across</b> the transmitter terminals. Banana plugs stack, so you can plug onto the 3051 jacks that already have leads.</p>
+    <div class="spec"><ol><li><b>Red</b>: 475 + → 3051 +</li><li><b>Black</b>: 475 − → 3051 −</li></ol></div><p class="hint">The 754's internal 250 Ω HART resistor gives the loop enough resistance for HART.</p>`, check: () => S.elec.across},
+  {t:'Connect the P04 to the 754', body: () => `<p class="small">Plug the 700P04 module cable into the pressure-module port on the <b>top right</b> of the 754. Click the black socket on the back of the P04, or use the button under the 754 in the right panel.</p>`, check: () => S.p04.cable},
+  {t:'Pneumatic hook-up', ports:['REG','P04H','MH'], body: () => `<p class="small">Use a <b>3-ended hose</b> to tee one bench regulator to the P04 <b>H</b> port and the 3051 manifold <b>H</b> inlet.</p>
+    <div class="spec"><ul><li>Pick a 0–15 psi regulator (R2/R3). The URV is only ${(S.sc.urv/PSI).toFixed(2)} psi, so it gives finer control.</li><li>Choose the 3-ended hose on the right, then click the three ports.</li><li>Leave the P04 <b>L</b> port and the manifold <b>L</b> inlet open to atmosphere.</li></ul></div>`, check: pneuOK},
+  {t:'Set the 5-valve manifold', body: () => `<p class="small">For a dry-leg calibration, pressure goes to the <b>high side</b> and the <b>low side is vented</b>.</p>
+    <div class="spec"><ul><li>H block: <b>open</b> · H vent: <b>closed</b></li><li>Equalizer: <b>closed</b></li><li>L side vented: open the <b>L vent</b>, or open the L block with the L inlet unplugged</li></ul></div><p class="hint">Click the valve handles in 3D or the buttons on the right. The manifold came with the equalizer open and the blocks closed.</p>`, check: manifoldOK},
+  {t:'Power the 754 & enable loop power', body: () => `<div class="spec"><ol><li>Press <b>⏻</b>.</li><li>Press <b>SETUP</b>. Set <b>Loop Power → Enabled</b> (▲▼ then ENTER). Leave the HART resistor On.</li><li>Set <b>Pressure Units → inH2O</b>, then <b>F4 Done</b>.</li><li>Make sure the measure function is <b>mA</b>. The display should read about ${(txExpected(S.tx, 0, S.tx.cfg)).toFixed(1)} mA.</li></ol></div>`, check: () => S.f.on && S.f.loop && S.f.units === 'inH2O' && S.elec.powered},
+  {t:'Split screen & zero the P04', body: () => `<div class="spec"><ol><li>Press <b>MEAS/SOURCE</b> until you see SOURCE. Press <b>◎ P</b> (pressure).</li><li>Press <b>MEAS/SOURCE</b> again for the <b>MEASURE/SOURCE</b> split: mA on top, "H2O below.</li><li>With <b>no pressure applied</b> (regulator at 0), press <b>CLEAR (ZERO)</b>.</li></ol></div><p class="hint">If you zero the module with pressure on it, every reading after that will be off by that amount.</p>`, check: () => S.f.mode === 'measrc' && S.f.measFn === 'mA' && S.f.srcFn === 'P' && S.p04.zeroed && !S.p04.zeroBad},
+  {t:'Configure the 3051 with the 475', body: () => `<div class="spec"><ol><li>Open the 475 and press <b>⏻</b>, then <b>HART Application</b>. It goes online.</li><li><b>Configure → Manual Setup → Process Variable</b>: Units = <b>inH2O</b>, Damping = <b>${S.sc.damp}</b>, Transfer Function = <b>Linear</b></li><li><b>Analog Output</b>: LRV = <b>${S.sc.lrv.toFixed(1)}</b>, URV = <b>${S.sc.urv.toFixed(1)}</b></li><li><b>Device Information</b>: Tag = <b>${S.sc.tag}</b></li><li>Press <b>SEND</b>, then OK through the warnings.</li></ol></div><p class="hint">Edited values show in orange until you press SEND.</p>
+    <div class="row"><button class="btn sm primary" data-open-475>Open 475</button></div>`, check: configOK},
+  {t:'Fill in the test points', body: () => `<p class="small">Columns 2–4 for all 10 rows. Rows 1–5 go upscale (0 → 100 %) and rows 6–10 go downscale.</p>
+    <div class="spec">Input: <b>${S.sc.pts.map(x => x.toFixed(1)).join(' · ')}</b> "W.C.<br>Output: <b>4.000 · 8.000 · 12.000 · 16.000 · 20.000</b> mA<br>Allowable: <b>±${S.sc.allow.toFixed(3)}</b> mA</div>
+    <div class="row"><button class="btn sm primary" data-open-sheet>Open calibration sheet</button></div>`,
+    check: () => sheetFlagsOK([...rowKeys('in', R10), ...rowKeys('req', R10), ...rowKeys('allow', R10)])},
+  {t:'As Found — upscale', dock:{col:'af', rows:[0,1,2,3,4]}, body: () => `<p class="small">Raise the regulator <b>slowly</b> to each point and <b>don't overshoot</b>; this also checks hysteresis. When the 754 shows the target "W.C. and the mA has settled, record it in <b>Col 5</b>.</p><p class="hint">Use the regulator buttons (±0.001 psi ≈ 0.03 "W.C.) or scroll on the knob. Hold Shift for finer steps. The helper below can write the reading into the sheet for you.</p>`,
+    check: () => [0,1,2,3,4].every(i => parseNum(S.sheet.r[i].af))},
+  {t:'As Found — downscale', dock:{col:'af', rows:[5,6,7,8,9]}, body: () => `<p class="small">From 100 %, come <b>down</b> through 75, 50, 25 and 0 % without going back up. Record rows 6–10 in Col 5.</p>`,
+    check: () => [5,6,7,8,9].every(i => parseNum(S.sheet.r[i].af))},
+  {t:'Errors & decision', body: () => {
+    const errs = S.sheet.r.map((r, i) => { const p = parseNum(r.af); return p ? p.v - rowReq(i) : null; });
+    const out = errs.filter(e => e != null && Math.abs(e) > S.sc.allow).length;
+    return `<p class="small">Col 6 = Col 5 − Col 3 (keep the sign, three decimals). Compare each error with ±${S.sc.allow.toFixed(3)} mA.</p>
+    <div class="spec">${out ? `<b>${out}</b> of your points are <b>out of tolerance</b>, so the transmitter needs calibrating. Write the adjustments in Col 7.` : 'Fill in Col 6 first.'}</div>`; },
+    check: () => sheetFlagsOK(rowKeys('e1', R10))},
+  {t:'Zero trim', body: () => `<div class="spec"><ol><li>Make ΔP = 0: <b>open the equalizer</b> with the regulator at 0, or vent both sides.</li><li>475: <b>Service Tools → Maintenance → Pressure Calibration → Zero Trim</b>. OK through the prompts.</li><li>Put the manifold back: <b>equalizer closed</b>, L side vented, H block open.</li></ol></div>`,
+    check: () => S.log.zero.some(z => z.ok && Math.abs(z.dp) <= 0.05) && manifoldOK()},
+  {t:'Lower sensor trim (LRV)', body: () => `<div class="spec"><ol><li>Apply the LRV: set the 754 to <b>${S.sc.lrv.toFixed(1)} "W.C.</b></li><li>475: <b>Pressure Calibration → Lower Sensor Trim</b>.</li><li>When asked, enter the applied pressure <b>as read on the 754</b>.</li></ol></div>`,
+    check: () => S.log.lo.some(z => z.ok && Math.abs(z.dp + p04ResidualWC() - S.sc.lrv) <= 0.6 && Math.abs(z.entered - z.dp - p04ResidualWC()) <= 0.15)},
+  {t:'Upper sensor trim (URV)', body: () => `<div class="spec"><ol><li>Apply the URV: <b>${S.sc.urv.toFixed(1)} "W.C.</b> (${(S.sc.urv/PSI).toFixed(3)} psi)</li><li>475: <b>Pressure Calibration → Upper Sensor Trim</b>, then enter the 754 reading.</li></ol></div>`,
+    check: () => S.log.hi.some(z => z.ok && Math.abs(z.dp + p04ResidualWC() - S.sc.urv) <= 0.6 && Math.abs(z.entered - z.dp - p04ResidualWC()) <= 0.15)},
+  {t:'Analog output trim', body: () => `<div class="spec"><ol><li>475: <b>Service Tools → Maintenance → Analog Calibration → Analog Trim</b></li><li>When the 3051 is set to 4 mA, enter what the <b>754 reads</b> (for example ${(txDAC(S.tx, 4)).toFixed(3)}).</li><li>Answer <b>Yes</b> when the output equals the meter, then repeat at 20 mA.</li></ol></div><p class="hint">This corrects the D/A converter, separate from the sensor trim.</p>`,
+    check: () => S.log.atrim.some(a => a.dacErr < 0.004)},
+  {t:'As Left — downscale & upscale', dock:{col:'al', rows:[5,6,7,8,9,0,1,2,3,4]}, body: () => `<p class="small">Start at 100 % and go <b>down</b> (rows 10 → 6), then back <b>up</b> (rows 1 → 5). Record Col 10 and work out Col 11. All points must be within ±${S.sc.allow.toFixed(3)} mA, or you go back to the calibration step.</p>`,
+    check: () => sheetFlagsOK([...rowKeys('al', R10), ...rowKeys('e3', R10)])},
+  {t:'Finish — call the instructor', end:true, body: () => `<p class="small">Finish the sheet: Col 7 adjustments, Trial #2 left as N/A, signature blank. Then call the instructor to check your setup, configuration, calibration and sheet.</p>
+    <div class="row"><button class="btn sm primary" id="pGrade">Call instructor (check)</button></div>`, check: () => !!S.result && S.result.allPass}
+];
+function updateStepState(){
+  if(S.mode !== 'practice') return;
+  const s = PSTEPS[S.step], el = $('stepState'), nb = $('nextBtn');
+  if(!s || !el) return;
+  const ok = !!s.check();
+  el.className = 'stepstate' + (ok ? ' ok' : '');
+  el.textContent = ok ? '✓ Step complete. Press Next.' : '○ Waiting…';
+  if(nb) nb.className = 'btn ' + (ok ? 'primary' : '');
+  const pills = document.querySelector('#pills .pill');
+  if(pills) pills.classList.toggle('done', ok);
+}
+function advancePractice(){
+  if(S.step < PSTEPS.length - 1){ S.step++; S.lastFb = null; renderAll(); }
+}
+
+// ================= guide / pills / dock rendering =================
+function fbList(items){
+  return `<ul class="fb">${items.map(i => {
+    const st = i.st || (i.max > 0 && i.pts >= i.max ? 'ok' : i.pts > 0 ? 'part' : 'no');
+    const ic = {ok:'✓', part:'◐', no:'✕', info:'i'}[st];
+    const pt = i.max != null ? `${fmtPts(i.pts)}/${i.max}` : '';
+    return `<li class="${st}"><span class="ic">${ic}</span><span><b>${i.label}.</b> ${i.note}</span><span class="pts">${pt}</span></li>`;
+  }).join('')}</ul>`;
+}
+function resultsHTML(res){
+  return res.secs.map(s => `<details class="sect" ${s.items.some(i => i.pts < i.max) ? 'open' : ''}><summary>${s.name}<span>${fmtPts(res.tot(s))}/${s.max}</span></summary>${fbList(s.items)}</details>`).join('');
+}
+function renderPills(){
+  const p = $('pills');
+  $('callBtn').hidden = S.mode !== 'exam';
+  $('timer').hidden = S.mode !== 'exam';
+  if(S.mode === 'practice'){
+    p.innerHTML = `<span class="pill cur">Step <b>${S.step+1}/${PSTEPS.length}</b></span>`;
+    $('modeChip').textContent = 'Practice';
+  } else if(S.mode === 'exam'){
+    p.innerHTML = `<span class="pill cur">${S.sc.tag} <b>call ${Math.min(S.attempts+1, 2)}/2</b></span>`;
+    $('modeChip').textContent = 'Exam';
+    $('callBtn').textContent = `Call instructor · ${Math.min(S.attempts+1, 2)}/2`;
+  } else if(S.mode === 'free'){
+    p.innerHTML = S.result ? `<span class="pill done">Final <b>${fmtPts(S.result.score)}/50</b></span>` : '';
+    $('modeChip').textContent = 'Free mode';
+  } else {
+    p.innerHTML = '';
+    $('modeChip').textContent = S.mode === 'sandbox' ? 'Sandbox' : '—';
+  }
+}
+function renderGuide(){
+  const g = $('guide');
+  let h = '';
+  if(S.mode === 'practice'){
+    const s = PSTEPS[S.step];
+    h += `<div class="sec stepcard">
+      <div class="stepno">STEP ${S.step+1} OF ${PSTEPS.length}</div>
+      <h2>${s.t}</h2>
+      ${s.body()}
+      <div class="stepstate" id="stepState">○ Waiting…</div>
+      <div class="row">
+        ${!s.end ? '<button class="btn" id="nextBtn">Next</button>' : '<button class="btn primary" id="toExam">Start Exam mode</button>'}
+        ${S.step > 0 ? '<button class="btn sm" id="prevBtn">Back</button>' : ''}
+      </div>
+    </div>`;
+    if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle || 'Instructor check'}</div>${fbList(S.lastFb)}</div>`;
+    if(S.step > 0) h += scenarioCard(S.step < 2);
+  } else if(S.mode === 'exam'){
+    h += `<div class="sec stepcard"><div class="stepno">FINAL PRACTICAL · 90 MIN · 2 CALLS</div><h2>Calibrate ${S.sc.tag}</h2>
+      <p class="small">Calculate the range, set up the bench, configure the 3051, take As Found readings, calibrate if needed, take As Left readings and complete the sheet. Leave the signature blank. When you're done, <b>call the instructor</b>.</p>
+      <p class="hint">Do your calculations by hand. The sheet isn't checked until the instructor is called.</p></div>`;
+    h += scenarioCard(true);
+    if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${S.lastFb}</div>`;
+  } else if(S.mode === 'sandbox' || S.mode === 'free'){
+    h += `<div class="sec stepcard"><div class="stepno">${S.mode === 'free' ? 'EXAM FINISHED · FREE MODE' : 'SANDBOX · EVERYTHING UNLOCKED'}</div>
+      <h2>${S.mode === 'free' ? 'Explore your bench' : '3051 Calibration Bench'}</h2>
+      <p class="small">${S.mode === 'free' ? 'Your score is locked. The bench stays live so you can see what went wrong.' : 'Every device works and nothing is timed. Run the instructor check whenever you like.'}</p>
+      <div class="row"><button class="btn sm primary" id="sbCheck">Instructor check</button>
+      ${S.mode === 'sandbox' ? '<button class="btn sm" id="sbRand">Random scenario</button><button class="btn sm" id="sbPrac">Practice scenario</button>' : '<button class="btn sm" id="fRes">See result</button><button class="btn sm primary" id="fNew">New exam</button>'}</div></div>`;
+    if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${typeof S.lastFb === 'string' ? S.lastFb : fbList(S.lastFb)}</div>`;
+    h += scenarioCard(true);
+    h += `<div class="sec"><div class="lbl">Answers</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. = <b>${S.sc.tolPct.toFixed(2)} %</b> = ±<b>${S.sc.allow.toFixed(3)}</b> mA</div></div>`;
+  } else {
+    h = '<div class="sec"><p class="muted small">Choose a mode to begin.</p></div>';
+  }
+  g.innerHTML = h;
+  const bind = (id, fn) => { const el = $(id); if(el) el.onclick = fn; };
+  bind('nextBtn', advancePractice);
+  bind('prevBtn', () => { S.step = Math.max(0, S.step-1); S.lastFb = null; renderAll(); });
+  bind('toExam', () => start('exam'));
+  bind('calcCheck', checkCalc);
+  bind('calcShow', () => { S.calc._show = !S.calc._show; renderGuide(); });
+  bind('pGrade', () => { const r = gradeAll(); S.result = r; S.lastFb = r.secs.flatMap(s => s.items); S.fbTitle = `Instructor check · ${fmtPts(r.score)}/50`; renderGuide(); toast(r.allPass ? 'Everything checks out. Well done!' : `${fmtPts(r.score)}/50. See the feedback on the left.`, r.allPass ? 'good' : ''); });
+  bind('sbCheck', () => { const r = gradeAll(); S.result = S.mode === 'free' ? S.result : r; S.lastFb = resultsHTML(r); S.fbTitle = `Instructor check · ${fmtPts(r.score)}/50`; renderGuide(); });
+  bind('sbRand', () => start('sandbox', randomSc()));
+  bind('sbPrac', () => start('sandbox', deriveSc(PRACTICE_SC)));
+  bind('fRes', () => { $('resultOv').hidden = false; });
+  bind('fNew', () => start('exam'));
+  g.querySelectorAll('[data-calc]').forEach(x => x.oninput = () => { S.calc[x.dataset.calc] = x.value; });
+  g.querySelectorAll('[data-open-sheet]').forEach(x => x.onclick = () => toggleSheet(true));
+  g.querySelectorAll('[data-open-475]').forEach(x => x.onclick = () => showHart(true));
+  updateStepState();
+}
+function renderDock(){
+  const d = $('dock');
+  const s = S.mode === 'practice' ? PSTEPS[S.step] : null;
+  if(!s || !s.dock){ d.innerHTML = ''; return; }
+  const {col, rows} = s.dock;
+  d.innerHTML = `<div class="sec"><div class="lbl">Recording helper · ${col === 'af' ? 'As Found (Col 5)' : 'As Left (Col 10)'} <span class="r" id="dkLive"></span></div>
+    <table class="rectbl"><thead><tr><th>Row</th><th>Target "W.C.</th><th>754 reads</th><th>Δ</th><th>mA now</th><th>Sheet</th><th></th></tr></thead><tbody>
+    ${rows.map(i => `<tr data-row="${i}"><td>${i+1}</td><td>${rowInput(i).toFixed(1)}</td><td data-f="p">—</td><td data-f="d">—</td><td data-f="m">—</td><td data-f="s">${S.sheet.r[i][col] || '—'}</td><td><button class="btn sm" data-rec="${i}">Record</button></td></tr>`).join('')}
+    </tbody></table>
+    <p class="hint" style="margin-top:6px">Record is enabled when the 754 shows the target within ±0.05 "W.C. The error column (${col === 'af' ? 'Col 6' : 'Col 11'}) you work out yourself.</p></div>`;
+  d.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.rec;
+    S.sheet.r[i][col] = maReading();
+    toast(`Row ${i+1}: ${S.sheet.r[i][col]} mA written to ${col === 'af' ? 'Col 5' : 'Col 10'}.`, 'good');
+    renderSheet(); updateDockLive(); updateStepState();
+  });
+  updateDockLive();
+}
+function updateDockLive(){
+  const d = $('dock');
+  if(!d.firstChild) return;
+  const s = PSTEPS[S.step]; if(!s || !s.dock) return;
+  const pr = S.f.on && S.p04.cable ? p04Psi()*PSI : null;
+  const ma = S.f.on && S.elec.powered ? maReading() : null;
+  const ready = S.f.on && S.f.mode === 'measrc' && S.f.srcFn === 'P' && S.f.measFn === 'mA' && S.f.units === 'inH2O';
+  const live = $('dkLive'); if(live) live.textContent = ready ? '' : 'set the 754 to MEASURE mA / SOURCE inH2O';
+  d.querySelectorAll('tr[data-row]').forEach(tr => {
+    const i = +tr.dataset.row, tgt = rowInput(i);
+    const cell = f => tr.querySelector(`[data-f="${f}"]`);
+    cell('p').textContent = pr == null ? '—' : pr.toFixed(2);
+    cell('d').textContent = pr == null ? '—' : (pr - tgt >= 0 ? '+' : '') + (pr - tgt).toFixed(2);
+    cell('m').textContent = ma == null ? '—' : ma;
+    cell('s').textContent = S.sheet.r[i][s.dock.col] || '—';
+    const near = pr != null && Math.abs(pr - tgt) <= 0.05 && ready && ma != null;
+    tr.classList.toggle('cur', near);
+    tr.classList.toggle('got', !!S.sheet.r[i][s.dock.col]);
+    tr.querySelector('[data-rec]').disabled = !near;
+  });
+}
+function renderAll(){ renderPills(); renderGuide(); renderDock(); updateHud(); }
+
+// ================= exam flow =================
+function onCallInstructor(){
+  if(S.mode !== 'exam') return;
+  const r = gradeAll();
+  S.attempts++;
+  S.result = r;
+  if(r.allPass || S.attempts >= 2 || Date.now() >= S.examEnd){ finishExam(); return; }
+  S.lastFb = resultsHTML(r);
+  S.fbTitle = `Instructor · call 1/2 · ${fmtPts(r.score)}/50`;
+  toast(`Call 1: ${fmtPts(r.score)}/50. Fix the flagged items and call again; the second call is final.`, 'bad');
+  renderAll();
+}
+function finishExam(){
+  const r = S.result || gradeAll();
+  S.result = r;
+  const tm = fmtTime(Date.now() - S.t0);
+  const why = r.score >= 45 ? 'Excellent. Your setup, calibration and paperwork are exam-ready.'
+    : r.score >= 35 ? 'Solid run. Go over the missed items below and try again.'
+    : 'Keep practising. Work through Guided Practice, then retry the exam.';
+  $('resultSheet').innerHTML = `
+    <div class="lbl">SAIT · INST-202 · Final Practical Practice 1 · ${S.sc.tag} <span class="r">time ${tm} · ${S.attempts} call${S.attempts === 1 ? '' : 's'}</span></div>
+    <div class="row" style="align-items:baseline;gap:16px">
+      <div class="total">${fmtPts(r.score)}<small> / 50</small></div>
+      <p class="muted" style="flex:1;min-width:220px">${why}</p>
+    </div>
+    <table class="tbl"><thead><tr><th>Section</th><th style="text-align:right">Marks</th></tr></thead><tbody>
+      ${r.secs.map(s => `<tr><td><b>${s.name}</b></td><td class="n">${fmtPts(r.tot(s))} / ${s.max}</td></tr>`).join('')}
+    </tbody></table>
+    ${resultsHTML(r)}
+    <div class="spec">Scenario answers: LRV <b>${S.sc.lrv.toFixed(1)}</b>, URV <b>${S.sc.urv.toFixed(1)}</b>, span <b>${S.sc.span.toFixed(1)}</b> "W.C.; tolerance ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} % span, ±${S.sc.allow.toFixed(3)} mA); damping ${S.sc.damp} s.</div>
+    <div class="row">
+      <button class="btn primary" id="resRetry">New exam</button>
+      <button class="btn" id="resPrac">Guided practice</button>
+      <button class="btn" id="resFree">Free mode on this bench</button>
+    </div>`;
+  $('resultOv').hidden = false;
+  $('resRetry').onclick = () => { $('resultOv').hidden = true; start('exam'); };
+  $('resPrac').onclick = () => { $('resultOv').hidden = true; start('practice'); };
+  $('resFree').onclick = () => { $('resultOv').hidden = true; S.mode = 'free'; S.lastFb = resultsHTML(r); S.fbTitle = `Final · ${fmtPts(r.score)}/50`; renderAll(); renderSheet(); toast('Free mode: the bench stays live.'); };
+  S.mode = 'free';
+  renderPills();
+}
+function fmtTime(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+
+// ================= interactions =================
+let toastT;
+function toast(msg, kind=''){
+  const t = $('toast');
+  t.textContent = msg; t.className = 'toast ' + kind; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200);
+}
+const snap = () => ({leads: S.leads.map(L => ({...L})), hoses: JSON.parse(JSON.stringify(S.hoses))});
+function pushHistory(){ S.undoStack.push(snap()); if(S.undoStack.length > 80) S.undoStack.shift(); S.redoStack = []; }
+function restore(st){ S.leads = st.leads; S.hoses = st.hoses; S.pending = null; rebuildLeads(); rebuildHoses(); recompute(); }
+function undo(){ if(!S.mode || !S.undoStack.length) return; S.redoStack.push(snap()); restore(S.undoStack.pop()); toast('Undo'); }
+function redo(){ if(!S.mode || !S.redoStack.length) return; S.undoStack.push(snap()); restore(S.redoStack.pop()); toast('Redo'); }
+function addLead(a, b){
+  if(a === b) return;
+  if(leadCount(S.color) >= LEAD_MAX[S.color]){ toast(`You only have ${LEAD_MAX[S.color]} ${S.color} leads. Remove one first.`, 'bad'); return; }
+  if(stackAt(a).length >= 2 || stackAt(b).length >= 2){ toast('That jack already has 2 plugs stacked.', 'bad'); return; }
+  pushHistory();
+  S.leads.push({id: S.nid++, a, b, color: S.color});
+  rebuildLeads(); recompute();
+  toast(`${S.color === 'red' ? 'Red' : 'Black'} lead: ${JMAP[a].label} → ${JMAP[b].label}`);
+}
+function removeLead(id){
+  if(!S.leads.some(L => L.id === id)) return;
+  pushHistory();
+  S.leads = S.leads.filter(L => L.id !== id);
+  rebuildLeads(); recompute();
+}
+function clickJack(id){
+  if(S.tool === 'remove'){ const st = stackAt(id); if(st.length) removeLead(st[st.length-1][0].id); return; }
+  if(S.tool !== 'lead'){ S.tool = 'lead'; }
+  if(!S.pending){ S.pending = id; updateHighlights(); toast(`${S.color} lead from ${JMAP[id].label}. Now click the other jack.`); }
+  else if(S.pending === id){ S.pending = null; updateHighlights(); }
+  else { const a = S.pending; S.pending = null; addLead(a, id); }
+}
+function clickPort(id){
+  const k0 = hoseOf(id);
+  if(S.tool === 'remove'){
+    if(!k0){ toast('Nothing plugged into that port.'); return; }
+    pushHistory(); S.hoses[k0][S.hoses[k0].indexOf(id)] = null;
+    rebuildHoses(); recompute(); toast(`Unplugged the ${HOSES[k0].name} from ${PMAP[id].label}.`); return;
+  }
+  if(S.tool !== 'hose'){ S.tool = 'hose'; }
+  if(k0){ toast(`That port already has the ${HOSES[k0].name}. Use Remove to unplug it.`, 'bad'); return; }
+  const k = S.hoseSel, ends = S.hoses[k], free = ends.indexOf(null);
+  if(free < 0){ toast(`All ${HOSES[k].ends} ends of the ${HOSES[k].name} are plugged in. Pick another hose or remove an end.`, 'bad'); return; }
+  pushHistory(); ends[free] = id;
+  rebuildHoses(); recompute();
+  const left = ends.filter(e => !e).length;
+  toast(`${HOSES[k].name} → ${PMAP[id].label}${left ? ` (${left} end${left > 1 ? 's' : ''} free. Free ends self-seal.)` : ''}`);
+}
+function returnHose(k){
+  if(!S.hoses[k].some(Boolean)) return;
+  pushHistory(); S.hoses[k] = S.hoses[k].map(() => null); rebuildHoses(); recompute(); toast(`${HOSES[k].name} coiled back up.`);
+}
+function toggleValve(id){
+  if(!S.mode) return;
+  S.valves[id] = !S.valves[id];
+  recompute();
+  toast(`${VALVES[id].n} ${S.valves[id] ? 'OPEN' : 'CLOSED'}`);
+}
+function setReg(id, v){
+  S.reg[id] = clamp(Math.round(v*1000)/1000, 0, REGS[id].max);
+  recompute();
+}
+function toggleP04(){
+  if(!S.mode) return;
+  S.p04.cable = !S.p04.cable;
+  rebuildP04Cable(); recompute();
+  toast(S.p04.cable ? 'P04 module connected to the 754.' : 'P04 module disconnected.');
+}
+function showHart(on){
+  $('hartDock').hidden = on === undefined ? !$('hartDock').hidden : !on;
+  draw475(); updateHud();
+}
+
+// raycasting, clicks, hover, wheel
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(e){
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects([...pickJacks, ...pickPorts, ...pickControls, ...leadGroup.children, ...hoseGroup.children, ...p04CableGroup.children], false);
+  for(const h of hits){ if(h.object.visible && (!h.object.parent || h.object.parent.visible)) return h.object; }
+  return null;
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if(!down) return;
+  const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
+  down = null;
+  if(moved > 6 || !S.mode) return;
+  const o = pick(e); if(!o) return;
+  const u = o.userData;
+  if(u.valve) return toggleValve(u.valve);
+  if(u.reg){ S.regSel = u.reg; updateHud(); toast(`${REGS[u.reg].name} selected. Scroll on the knob or use the right panel.`); return; }
+  if(u.jack && !u.lead) return clickJack(u.jack);
+  if(u.port) return clickPort(u.port);
+  if(u.lead){ if(S.tool === 'remove') return removeLead(u.lead); if(u.jack) return clickJack(u.jack); toast('Choose Remove (right panel) to unplug a lead.'); return; }
+  if(u.hose){ if(S.tool === 'remove') return returnHose(u.hose); toast('Choose Remove to unplug a hose end (click the port) or coil up the whole hose (click the hose).'); return; }
+  if(u.hoseCoil){ S.tool = 'hose'; S.hoseSel = u.hoseCoil; updateHud(); toast(`${HOSES[u.hoseCoil].name} picked up. Click ports to plug in its ends.`); return; }
+  if(u.p04cable) return toggleP04();
+  if(u.gauge){ if(GAUGES[u.gauge].kind === 'digital'){ S.dg[u.gauge] = DG_UNITS[(DG_UNITS.indexOf(S.dg[u.gauge]) + 1) % DG_UNITS.length]; recompute(); toast(`${GAUGES[u.gauge].name} → ${S.dg[u.gauge]}`); } return; }
+  if(u.dev === 'f754') return goView('f754');
+  if(u.dev === 'h475'){ showHart(true); return; }
+  if(u.dev === 'sheet') return toggleSheet(true);
+  if(u.dev === 'nameplate' || u.dev === 'tx') return toast(`ROSEMOUNT ${S.ids.model} · S/N ${S.ids.tx} · −250 to 250 inH2O · 4–20 mA HART`);
+  if(u.dev === 'p04') return toast(`Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04} · ±0.05 % FS`);
+});
+let hoverKnob = null;
+renderer.domElement.addEventListener('pointermove', e => {
+  const tip = $('tip');
+  const o = pick(e);
+  const r = host.getBoundingClientRect();
+  let txt = '', cur = '';
+  hoverKnob = null;
+  if(o){
+    const u = o.userData;
+    if(u.valve){ txt = `${VALVES[u.valve].n}: ${S.valves[u.valve] ? 'OPEN' : 'CLOSED'} (click to toggle)`; cur = 'pointer'; }
+    else if(u.reg){ hoverKnob = u.reg; txt = `${REGS[u.reg].name} · ${S.reg[u.reg].toFixed(3)} psi · scroll to adjust (Shift = fine)`; cur = 'ns-resize'; }
+    else if(u.jack){ const n = stackAt(u.jack).length; txt = `${JMAP[u.jack].label}${n ? ` · ${n} plug${n === 1 ? '' : 's'}` : ''}`; cur = 'pointer'; }
+    else if(u.port){ const k = hoseOf(u.port); txt = `${PMAP[u.port].label}${k ? ` · ${HOSES[k].name}` : ''} · ${(S.P[u.port]*1 || 0).toFixed(2)} psi`; cur = 'pointer'; }
+    else if(u.gauge){ txt = GAUGES[u.gauge].name; cur = GAUGES[u.gauge].kind === 'digital' ? 'pointer' : ''; }
+    else if(u.hoseCoil){ txt = `${HOSES[u.hoseCoil].name} (click to pick up)`; cur = 'pointer'; }
+    else if(u.hose){ txt = HOSES[u.hose].name + (S.tool === 'remove' ? ' · click to coil it up' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; }
+    else if(u.lead){ txt = S.tool === 'remove' ? 'Unplug this lead' : 'Banana lead'; cur = S.tool === 'remove' ? 'pointer' : ''; }
+    else if(u.p04cable){ txt = S.p04.cable ? 'P04 cable (click to disconnect)' : 'P04 module cable (click to connect to the 754)'; cur = 'pointer'; }
+    else if(u.dev === 'f754'){ txt = `Fluke 754 DPC · S/N ${S.ids.f754} (use the keypad in the right panel)`; cur = 'pointer'; }
+    else if(u.dev === 'h475'){ txt = 'Emerson 475 Field Communicator (click to open)'; cur = 'pointer'; }
+    else if(u.dev === 'sheet'){ txt = 'Calibration sheet (click to open)'; cur = 'pointer'; }
+    else if(u.dev === 'nameplate' || u.dev === 'tx'){ txt = `Rosemount ${S.ids.model} · S/N ${S.ids.tx}`; }
+    else if(u.dev === 'p04'){ txt = `Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04}`; }
+  }
+  controls.enableZoom = !hoverKnob;
+  if(txt){ tip.hidden = false; tip.textContent = txt; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; }
+  else tip.hidden = true;
+  renderer.domElement.style.cursor = cur;
+});
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; controls.enableZoom = true; });
+renderer.domElement.addEventListener('wheel', e => {
+  if(!hoverKnob || !S.mode) return;
+  e.preventDefault();
+  const step = e.shiftKey ? 0.001 : e.altKey ? 0.1 : 0.01;
+  setReg(hoverKnob, S.reg[hoverKnob] + (e.deltaY < 0 ? step : -step));
+  S.regSel = hoverKnob;
+}, {passive:false});
+
+// right-panel bindings
+document.querySelectorAll('#inst .tool').forEach(b => b.onclick = () => {
+  S.tool = b.dataset.tool; S.pending = null;
+  if(b.dataset.c) S.color = b.dataset.c;
+  if(b.dataset.h) S.hoseSel = b.dataset.h;
+  updateHud();
+});
+$('undoBtn').onclick = undo;
+$('redoBtn').onclick = redo;
+$('clearAll').onclick = () => {
+  if(!S.leads.length && !Object.values(S.hoses).some(e => e.some(Boolean))) return;
+  pushHistory(); S.leads = []; for(const k in S.hoses) S.hoses[k] = S.hoses[k].map(() => null);
+  S.pending = null; rebuildLeads(); rebuildHoses(); recompute(); toast('All leads and hoses removed (Ctrl+Z to undo).');
+};
+$('regSlider').oninput = e => setReg(S.regSel, parseFloat(e.target.value));
+$('regNudge').innerHTML = [-1, -0.1, -0.01, -0.001, 0.001, 0.01, 0.1, 1].map(d => `<button data-d="${d}">${d > 0 ? '+' : '−'}${Math.abs(d)}</button>`).join('');
+$('regNudge').querySelectorAll('button').forEach(b => b.onclick = () => setReg(S.regSel, S.reg[S.regSel] + parseFloat(b.dataset.d)));
+document.querySelectorAll('.fk').forEach(b => b.onclick = () => f754Key(b.dataset.k));
+$('p04Btn').onclick = toggleP04;
+$('hartOpen').onclick = () => showHart(true);
+$('hartBtn').onclick = () => showHart();
+$('hartClose').onclick = () => showHart(false);
+$('sheetBtn').onclick = () => toggleSheet();
+$('callBtn').onclick = onCallInstructor;
+$('menuBtn').onclick = () => { $('startOv').hidden = false; };
+document.querySelectorAll('.hk').forEach(b => b.onclick = () => h475Key(b.dataset.hk));
+$('c475').addEventListener('click', e => {
+  const c = $('c475'), r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height;
+  if(!S.h.on){ toast('Press ⏻ to turn the 475 on.'); return; }
+  const hit = S.h.hits.find(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
+  if(hit) hit.fn();
+});
+{ // drag the 475 window
+  const head = $('hartHead'), dock = $('hartDock');
+  let drag = null;
+  head.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON') return; const r = dock.getBoundingClientRect(); drag = [e.clientX - r.left, e.clientY - r.top]; head.setPointerCapture(e.pointerId); });
+  head.addEventListener('pointermove', e => { if(!drag) return; const a = $('app').getBoundingClientRect(); dock.style.left = clamp(e.clientX - a.left - drag[0], 0, a.width - 60) + 'px'; dock.style.top = clamp(e.clientY - a.top - drag[1], 0, a.height - 60) + 'px'; dock.style.bottom = 'auto'; });
+  head.addEventListener('pointerup', () => drag = null);
+}
+$('goPractice').onclick = () => start('practice');
+$('goExam').onclick = () => start('exam');
+$('goSandbox').onclick = () => start('sandbox');
+
+// camera presets
+const CAM_VIEWS = {
+  bench: {pos:[0, 19, 31],     tgt:[0, 4.5, -1.5]},
+  panel: {pos:[0, 18, 22],     tgt:[0, 7.5, -8.6]},
+  tx:    {pos:[-4.6, 8.6, 13.5], tgt:[-7.2, 2.4, 1.4]},
+  f754:  {pos:[2.4, 11, 15.5],  tgt:[1.2, 4.4, 2.4]},
+  h475:  {pos:[9.6, 10.5, 11.5], tgt:[8.2, 1.6, 2.4]}
+};
+let camAnim = null;
+function goView(k){
+  const v = CAM_VIEWS[k]; if(!v) return;
+  [...$('camSeg').children].forEach(b => b.classList.toggle('on', b.dataset.v === k));
+  camAnim = {p0: camera.position.clone(), p1: new THREE.Vector3(...v.pos), t0: controls.target.clone(), t1: new THREE.Vector3(...v.tgt), a: 0};
+}
+[...$('camSeg').children].forEach(b => b.onclick = () => goView(b.dataset.v));
+
+// ================= recompute & start =================
+function recompute(){
+  evalElec();
+  solvePneu();
+  if(S.elec.powered === false) S.elec.I = 0;
+  update3D();
+  updateHud();
+  draw754(true);
+  updateStepState();
+}
+function start(mode, sc){
+  const scen = sc || (mode === 'exam' ? randomSc() : deriveSc(PRACTICE_SC));
+  const prev = mode === 'practice' ? PREV_CFGS[0] : pickOne(PREV_CFGS);
+  Object.assign(S, {
+    mode, sc: scen,
+    leads: [], nid: 1,
+    hoses: {h2:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
+    undoStack: [], redoStack: [],
+    tool: 'lead', color: 'red', hoseSel: 'h3a', pending: null,
+    reg: {R1:0, R2:0, R3:0, R4:0}, regSel: 'R2',
+    valves: {HB:false, HV:false, EQ:true, LV:false, LB:false},
+    P: {}, dg: {G2:'psi', G3:'psi'},
+    p04: {cable:false, drift: (Math.random() < 0.5 ? -1 : 1) * rnd(0.012, 0.026, 4), zc:0, zeroed:false, zeroBad:false, over:false},
+    f: new754(), h: new475(),
+    sheet: newSheet(),
+    elec: {powered:false, short:false, rev:false, hart:false, I:0, nets:{}},
+    ids: {tx: mode === 'practice' ? '1449458' : rndSerial(7), p04: mode === 'practice' ? '9555040' : rndSerial(7), f754: mode === 'practice' ? '3435006' : rndSerial(7), model: '3051CD2A22A1AB4M5'},
+    log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
+    step: 0, calc: {}, calcOK: false,
+    attempts: 0, lastFb: null, fbTitle: '', result: null,
+    t0: Date.now(), examEnd: Date.now() + EXAM_MS, sheetOpen: false
+  });
+  S.tx = makeTx(S.sc, prev);
+  S.txAF = JSON.parse(JSON.stringify(S.tx));
+  $('startOv').hidden = true;
+  $('resultOv').hidden = true;
+  $('guide').hidden = false;
+  $('dock').hidden = false;
+  showHart(false);
+  hEditShow(null);
+  drawNameplate(); drawP04Label();
+  rebuildLeads(); rebuildHoses(); rebuildP04Cable();
+  goView('bench');
+  recompute();
+  renderAll();
+  renderSheet();
+  draw475();
+}
+
+// ================= tick, keyboard & render loop =================
+let lastTick = performance.now(), lastSlow = 0;
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(0.5, (now - lastTick)/1000);
+  lastTick = now;
+  if(!S.mode || !S.tx) return;
+  txTick(dt);
+  draw754(false);
+  const F = S.f;
+  $('lrMA').textContent = F.on && F.mode !== 'source' && F.measFn === 'mA' ? maReading() : '—';
+  $('lrP').textContent = F.on && S.p04.cable && pressureVisible() ? p04Reading(F.units) : '—';
+  $('lrU').textContent = F.units;
+  update3D();
+  if(S.h.on && isOnline() && !S.elec.hart && !S.h.dlg) lostComm();
+  if(now - lastSlow > 450){
+    lastSlow = now;
+    const top = S.h.stack[S.h.stack.length-1];
+    if(S.h.on && !S.h.dlg && ['ov','pv','pcal','dev','ao'].includes(top)) draw475();
+    updateDockLive();
+    updateStepState();
+    if(S.mode === 'exam'){
+      const left = S.examEnd - Date.now();
+      $('timer').textContent = fmtTime(left);
+      $('timer').classList.toggle('low', left < 10*60*1000);
+      if(left <= 0){ toast('Time is up! The instructor is marking your bench.', 'bad'); S.attempts = 1; onCallInstructor(); }
+    }
+    $('gaugeRow') && updateGaugeRowOnly();
+  }
+}, 100);
+function updateGaugeRowOnly(){
+  const cells = $('gaugeRow').children;
+  ['G1','G2','G3','G4'].forEach((g, i) => {
+    const u = GAUGES[g].kind === 'analog' ? 'psi' : S.dg[g];
+    const v = (S.P[g] || 0) * PSI / UNITS[u];
+    if(cells[i]) cells[i].querySelector('b').textContent = GAUGES[g].kind === 'analog' ? v.toFixed(1) : v.toFixed(u === 'psi' ? 3 : 2);
+  });
+}
+
+const held = new Set();
+const typing = e => ['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName);
+window.addEventListener('keydown', e => {
+  if(typing(e)) return;
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y'){ e.preventDefault(); redo(); return; }
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === 'Escape'){ S.pending = null; updateHighlights(); return; }
+  const k = e.key.toLowerCase();
+  if('wasdqe'.includes(k) && k.length === 1){ held.add(k); e.preventDefault(); }
+  if(e.key === 'Shift') held.add('shift');
+});
+window.addEventListener('keyup', e => { held.delete(e.key.toLowerCase()); if(e.key === 'Shift') held.delete('shift'); });
+window.addEventListener('blur', () => held.clear());
+const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _mv = new THREE.Vector3();
+function moveCamera(dt){
+  if(!held.size) return;
+  camAnim = null;
+  camera.getWorldDirection(_fwd); _fwd.y = 0;
+  if(_fwd.lengthSq() < 1e-6) _fwd.set(0, 0, -1);
+  _fwd.normalize();
+  _right.crossVectors(_fwd, UP).normalize();
+  _mv.set(0, 0, 0);
+  if(held.has('w')) _mv.add(_fwd);
+  if(held.has('s')) _mv.sub(_fwd);
+  if(held.has('d')) _mv.add(_right);
+  if(held.has('a')) _mv.sub(_right);
+  if(held.has('e')) _mv.y += 1;
+  if(held.has('q')) _mv.y -= 1;
+  if(!_mv.lengthSq()) return;
+  _mv.normalize().multiplyScalar((held.has('shift') ? 22 : 11) * dt);
+  const nt = controls.target.clone().add(_mv);
+  nt.x = clamp(nt.x, -24, 24); nt.z = clamp(nt.z, -18, 18); nt.y = clamp(nt.y, 0.5, 14);
+  _mv.subVectors(nt, controls.target);
+  controls.target.add(_mv); camera.position.add(_mv);
+  if(camera.position.y < 0.8) camera.position.y = 0.8;
+}
+
+// initial paint behind the start overlay
+S.f = new754(); S.h = new475(); S.sheet = newSheet();
+S.tx = makeTx(S.sc, PREV_CFGS[0]); S.txAF = JSON.parse(JSON.stringify(S.tx));
+S.ids = {tx:'1449458', p04:'9555040', f754:'3435006', model:'3051CD2A22A1AB4M5'};
+drawNameplate(); drawP04Label(); rebuildP04Cable();
+recompute(); renderPills(); renderGuide(); draw475();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => {
+    drawPanelFace(panelTex.A.ctx, 1200, 560, 'A'); panelTex.A.t.needsUpdate = true;
+    drawPanelFace(panelTex.B.ctx, 1200, 560, 'B'); panelTex.B.t.needsUpdate = true;
+    drawNameplate(); drawP04Label(); draw754(true); draw475();
+    for(const id in dgVis) dgVis[id].last = '';
+  });
+}
+
+let lastT = performance.now();
+const clock = new THREE.Clock();
+(function loop(){
+  const now = performance.now();
+  const dt = Math.min((now - lastT)/1000, 0.05);
+  lastT = now;
+  if(camAnim){
+    camAnim.a = Math.min(1, camAnim.a + dt*3.2);
+    const e = 1 - Math.pow(1 - camAnim.a, 3);
+    camera.position.lerpVectors(camAnim.p0, camAnim.p1, e);
+    controls.target.lerpVectors(camAnim.t0, camAnim.t1, e);
+    if(camAnim.a >= 1) camAnim = null;
+  }
+  const s = 1 + 0.18*Math.sin(clock.getElapsedTime()*5);
+  for(const j of JACKS) if(j.ring.visible) j.ring.scale.set(s, s, s);
+  for(const p of PORTS) if(p.ring.visible) p.ring.scale.set(s, s, s);
+  moveCamera(dt);
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
+</body>
+</html>
