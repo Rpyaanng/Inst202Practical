@@ -305,9 +305,10 @@ details.sect .fb{margin-top:8px}
         <button class="tool" data-tool="lead" data-c="red"><span class="dot" style="background:#c92f27"></span><span>Red lead<small id="cntred">2 left</small></span></button>
         <button class="tool" data-tool="lead" data-c="black"><span class="dot" style="background:#24272b"></span><span>Black lead<small id="cntblack">2 left</small></span></button>
         <button class="tool" data-tool="hose" data-h="h2"><span class="hosedot" style="background:#2f6fd6"></span><span>2-ended hose<small id="st_h2">coiled</small></span></button>
+        <button class="tool" data-tool="hose" data-h="h2b"><span class="hosedot" style="background:#e0761f"></span><span>2-ended hose<small id="st_h2b">coiled</small></span></button>
         <button class="tool" data-tool="hose" data-h="h3a"><span class="hosedot" style="background:#e2c21f"></span><span>3-ended hose<small id="st_h3a">coiled</small></span></button>
         <button class="tool" data-tool="hose" data-h="h3b"><span class="hosedot" style="background:#2f9a4f"></span><span>3-ended hose<small id="st_h3b">coiled</small></span></button>
-        <button class="tool" data-tool="remove"><span>✕</span><span>Remove / unplug<small>click lead, hose or port</small></span></button>
+        <button class="tool" data-tool="remove" style="grid-column:span 2"><span>✕</span><span>Remove / unplug<small>click lead, hose or port</small></span></button>
       </div>
       <div class="row">
         <button class="btn sm" id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
@@ -449,7 +450,8 @@ const DG_UNITS = ['psi','kPa','inH2O','bar'];
 const LEAD_COLORS = {red:'#c92f27', black:'#24272b'};
 const LEAD_MAX = {red:2, black:2};
 const HOSES = {
-  h2:  {name:'2-ended hose',          ends:2, color:'#2f6fd6', coil:[2.6,-4.6]},
+  h2:  {name:'2-ended hose (blue)',   ends:2, color:'#2f6fd6', coil:[2.6,-4.6]},
+  h2b: {name:'2-ended hose (orange)', ends:2, color:'#e0761f', coil:[10.4,-4.6]},
   h3a: {name:'3-ended hose (yellow)', ends:3, color:'#e2c21f', coil:[5.2,-4.6]},
   h3b: {name:'3-ended hose (green)',  ends:3, color:'#2f9a4f', coil:[7.8,-4.6]}
 };
@@ -506,7 +508,7 @@ function randomSc(){
 const S = {
   mode: null, sc: deriveSc(PRACTICE_SC),
   leads: [], nid: 1,
-  hoses: {h2:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
+  hoses: {h2:[null,null], h2b:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
   undoStack: [], redoStack: [],
   tool: 'lead', color: 'red', hoseSel: 'h3a', pending: null,
   reg: {R1:0, R2:0, R3:0, R4:0}, regSel: 'R2',
@@ -1503,8 +1505,8 @@ function cableDesc(u){
 }
 
 // ================= pneumatic network =================
-const PNODES = ['R1','R2','R3','R4','G1','G2','G3','G4','P04H','P04L','MH','ML','HC','LC','ATM','hose:h2','hose:h3a','hose:h3b'];
-const VOL = {HC:0.2, LC:0.2, 'hose:h2':1, 'hose:h3a':1.2, 'hose:h3b':1.2};
+const PNODES = ['R1','R2','R3','R4','G1','G2','G3','G4','P04H','P04L','MH','ML','HC','LC','ATM','hose:h2','hose:h2b','hose:h3a','hose:h3b'];
+const VOL = {HC:0.2, LC:0.2, 'hose:h2':1, 'hose:h2b':1, 'hose:h3a':1.2, 'hose:h3b':1.2};
 function uf(nodes){
   const par = {};
   nodes.forEach(n => par[n] = n);
@@ -3238,7 +3240,7 @@ function start(mode, sc){
   Object.assign(S, {
     mode, sc: scen,
     leads: [], nid: 1,
-    hoses: {h2:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
+    hoses: {h2:[null,null], h2b:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
     undoStack: [], redoStack: [],
     tool: 'lead', color: 'red', hoseSel: 'h3a', pending: null,
     reg: {R1:0, R2:0, R3:0, R4:0}, regSel: 'R2',

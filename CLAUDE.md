@@ -26,7 +26,7 @@ SAIT `Cal_Sheet-rev.2` (everything except As Found trial #2 and the supervisor s
 
 **Bench equipment:** 2× 0–30 psi + 2× 0–15 psi regulators, 2 digital (Crystal XP2i) + 2 analog (0–30 psi) test gauges,
 Fluke 754 DPC (loop power via SETUP, 250 Ω HART resistor), Fluke 700P04 (0–15 psig, ±0.05 % FS → ±0.2 "W.C.),
-2 red + 2 black banana leads, 1 two-ended + 2 three-ended quick-connect hoses. Real 3051 saturates at 3.9 / 20.8 mA.
+2 red + 2 black banana leads, 2 two-ended + 2 three-ended quick-connect hoses. Real 3051 saturates at 3.9 / 20.8 mA.
 
 **Instructor's sig-fig rule:** be consistent. "W.C. values (inputs, tolerance, P04 accuracy) take **one decimal**;
 mA values take **three decimals**. The grader enforces this.
@@ -40,7 +40,7 @@ damping 0.4 s → 34.0–199.5 "W.C., span 165.5, ±1.2 "W.C. = 0.70 % = ±0.112
   (754 `f_ma` → `tx_p`, `tx_n` → `f_mcom`; 475 `h_p`/`h_n` across). `solvePneu()` uses union-find over pneumatic
   nodes (ports, hoses, manifold chambers `HC`/`LC`, `ATM`). Trapped volumes keep their pressure. Unplugged gauge,
   P04 and manifold ports vent, and so does any hose in use with an unplugged end; regulator outlets self-seal.
-- Pneumatic ports: `addPort()` / `PORTS` / `PMAP`, hoses in `S.hoses` (`h2`, `h3a`, `h3b`), `clickPort()`.
+- Pneumatic ports: `addPort()` / `PORTS` / `PMAP`, hoses in `S.hoses` (`h2`, `h2b`, `h3a`, `h3b`), `clickPort()`.
 - 3051 model: `makeTx()` gives sensor gain/offset (`sg`, `so`), trim (`tk`, `tc`), D/A (`a`, `b`, `dg`, `dof`), damping
   filter in `txTick()`. As Found errors are designed to be out of tolerance. `S.txAF` snapshot grades As Found.
 - 754: `S.f`, `f754Key()`, `draw754()` (DOM canvas `#c754` doubles as the 3D screen texture). 475: `S.h`, `MENUS`
