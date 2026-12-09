@@ -187,23 +187,39 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 /* calibration sheet */
 .sheetpanel{left:16px;top:60px;width:min(1010px,calc(100% - 368px));max-height:calc(100% - 76px);z-index:5;padding:12px 14px;background:#fff}
-.calhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.calhead h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px}
-.cal{border-collapse:collapse;width:100%;font-size:11.5px}
-.cal td,.cal th{border:1px solid #2a2f35;padding:2px 3px;vertical-align:middle}
-.cal th{background:#eceeef;font-weight:600;font-size:11px;line-height:1.15;text-align:center}
-.cal td.h{background:#eceeef;font-weight:600;text-align:right;white-space:nowrap}
-.cal input[type=text]{width:100%;border:0;background:#fffbe6;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-mono);font-size:12.5px;padding:2px 3px;color:#1a2a6c;min-width:0}
+.calhead{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.calwrap{overflow-x:auto}
+.calpaper{min-width:920px;background:#fbfbf8;padding:4px 2px 2px}
+.caltitle{text-align:center;font-family:Cambria,Georgia,"Times New Roman",serif;font-weight:400;font-size:32px;margin:0 0 10px;color:#1b2127;letter-spacing:.01em}
+.cal{border-collapse:collapse;width:100%;table-layout:fixed;border:3px solid #3a3f43;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#2a2e32}
+.cal td{border:1px solid #2a2f35;padding:1px 2px;height:23px;background:#fff;vertical-align:middle;text-align:center;line-height:1.15}
+.cal td.g{background:#8d9194;border:none}
+.cal tr.band td{height:9px;padding:0}
+.cal td.lb{font-weight:700;font-size:11.5px}
+.cal td.nb{font-weight:700;font-size:12.5px}
+.cal td.tt{font-weight:700;font-size:10.5px;height:46px}
+.cal td.num{font-weight:700;font-size:11.5px}
+.cal td.lft{border-left:5px solid #2a2f35}
+.cal .v span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;white-space:nowrap}
+.cal tr.hv td{height:52px}
+.cal tr.rh td{height:84px}
+.cal td.hd>span{font-size:13px}
+.cal td.side2>span{font-size:15px;line-height:1.2}
+.cal td.adj>span{font-size:17px;line-height:1.2}
+.cal td.eqs>span{font-size:10px;line-height:1.15}
+.cal td.logo{font:900 44px Arial,Helvetica,sans-serif;letter-spacing:-.02em;color:#4a4e52}
+.cal td.sp{padding:0}
+.cal .split{display:flex;height:100%;min-height:23px}.cal .split>*{flex:1;display:flex;align-items:center;justify-content:center}.cal .split>*+*{border-left:1px solid #2a2f35}
+.cal tr.rh td.sp .split{height:84px}
+.cal input[type=text]{width:100%;border:0;background:transparent;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-mono);font-size:12.5px;padding:2px 3px;color:#1a2a6c;min-width:0;text-align:left}
 .cal input[type=text]:focus{outline:2px solid #2c63c9;background:#fff}
+.cal .pm{display:flex;align-items:center;gap:2px}.cal .pm>i{font-style:normal;font-weight:700;color:#1b2127;padding-left:2px}
 .cal input.flag{background:#fde3e0}
 .cal input.okc{background:#e5f6ea}
-.cal .num{width:30px;text-align:center;font-weight:600;background:#f6f7f5}
-.cal .side{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;background:#eceeef;width:26px;font-size:12px}
-.cal .na{background:repeating-linear-gradient(135deg,#f3f3f3 0 6px,#fafafa 6px 12px)}
-.calgrid{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:10px;margin-bottom:10px}
-.calsub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.cal .cb{display:flex;justify-content:center}
-.cal .cb input{width:16px;height:16px}
+.cal input[type=checkbox]{width:16px;height:16px;margin:0}
+.cal td.na2{position:relative;padding:0}.cal td.na2 svg{position:absolute;inset:0;width:100%;height:100%}.cal td.na2 line{stroke:#1a2a6c;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.cal td.na2 span{position:relative;display:inline-block;padding:2px 10px;background:#fff;font:700 34px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#1a2a6c;transform:rotate(-8deg)}
+.calfoot{text-align:center;font:12px Arial,Helvetica,sans-serif;color:#2a2e32;margin-top:10px}
 .sheetnote{font-size:11.5px;color:var(--muted);margin-top:6px}
 
 /* tooltip / toast */
@@ -255,7 +271,6 @@ details.sect .fb{margin-top:8px}
   .toast{position:fixed}.tip{display:none}
   .choices{grid-template-columns:1fr}
   .sheet h1{font-size:32px}
-  .calgrid,.calsub{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -2399,69 +2414,72 @@ function newSheet(){
 function getPath(p){ const a = p.split('.'); let o = S.sheet; for(const k of a) o = o[k]; return o; }
 function setPath(p, v){ const a = p.split('.'); let o = S.sheet; for(let i = 0; i < a.length-1; i++) o = o[a[i]]; o[a[a.length-1]] = v; }
 const inp = (p, ph='') => `<input type="text" data-k="${p}" value="${String(getPath(p) ?? '').replace(/"/g,'&quot;')}" placeholder="${ph}" autocomplete="off" spellcheck="false">`;
+// cells printed with a ± (tolerance, allowable error, equipment accuracy); the student types the magnitude only
+const pmInp = (p, ph='') => `<span class="pm"><i>±</i>${inp(p, ph)}</span>`;
 function renderSheet(){
   const el = $('sheetPanel');
   if(!S.sheetOpen){ el.hidden = true; return; }
   el.hidden = false;
+  const W = x => `<td>${x}</td>`;
   const rows = S.sheet.r.map((r, i) => `<tr>
-      ${i === 0 ? '<td class="side" rowspan="5">Ascending (Upscale)</td>' : i === 5 ? '<td class="side" rowspan="5">Descending (Downscale)</td>' : ''}
+      ${i === 0 ? '<td class="v side2" rowspan="5"><span>Ascending<br>(Upscale)</span></td>' : i === 5 ? '<td class="v side2" rowspan="5"><span>Descending<br>(Downscale)</span></td>' : ''}
       <td class="num">${i+1}</td>
-      <td>${inp(`r.${i}.in`)}</td><td>${inp(`r.${i}.req`)}</td><td>${inp(`r.${i}.allow`)}</td>
-      <td>${inp(`r.${i}.af`)}</td><td>${inp(`r.${i}.e1`)}</td>
-      ${i === 0 ? `<td rowspan="10" style="width:84px;vertical-align:top"><textarea data-k="adj" rows="14" style="width:100%;border:0;background:#fffbe6;font:12px 'Segoe Print','Comic Sans MS',sans-serif;color:#1a2a6c;resize:vertical" placeholder="e.g. zero trim, sensor trim, analog trim">${S.sheet.adj}</textarea></td>` : ''}
-      <td class="na">${inp(`r.${i}.af2`)}</td><td class="na">${inp(`r.${i}.e2`)}</td>
-      <td style="border-left:3px solid #1b2127">${inp(`r.${i}.al`)}</td><td>${inp(`r.${i}.e3`)}</td></tr>`).join('');
+      ${W(inp(`r.${i}.in`))}${W(inp(`r.${i}.req`))}${W(pmInp(`r.${i}.allow`))}${W(inp(`r.${i}.af`))}${W(inp(`r.${i}.e1`))}
+      ${i === 0 ? '<td class="na2" colspan="2" rowspan="10"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg><span>N/A</span></td>' : ''}
+      <td class="lft">${inp(`r.${i}.al`)}</td>${W(inp(`r.${i}.e3`))}</tr>`).join('');
   el.innerHTML = `
     <div class="calhead">
-      <h3>Instrument Calibration Report</h3>
-      <div class="row">
-        ${S.mode === 'practice' || S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
-        <button class="btn sm primary" id="sheetClose">Back to bench</button>
-      </div>
+      ${S.mode === 'practice' || S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
+      <button class="btn sm primary" id="sheetClose">Back to bench</button>
     </div>
-    <div class="calgrid">
-      <table class="cal">
-        <tr><td class="h">Manufacturer</td><td>${inp('h.mfr')}</td></tr>
-        <tr><td class="h">Model No.</td><td>${inp('h.model')}</td></tr>
-        <tr><td class="h">Serial No.</td><td>${inp('h.serial')}</td></tr>
-        <tr><td class="h">Type</td><td>${inp('h.type')}</td></tr>
-        <tr><td class="h">Tag No.</td><td>${inp('h.tag')}</td></tr>
-      </table>
-      <table class="cal">
-        <tr><td class="h">Student Name</td><td>${inp('h.name')}</td></tr>
-        <tr><td class="h">Supervisor's Signature</td><td>${inp('h.sig')}</td></tr>
-        <tr><td class="h">Date</td><td>${inp('h.date', 'mm/dd/yy')}</td></tr>
-      </table>
-      <table class="cal">
-        <tr><th>Tolerance (%)</th><th>of Span, FS, or Reading</th><th>Tolerance (Eng. Units)</th></tr>
-        <tr><td>${inp('h.tolPct')}</td><td>${inp('h.tolBasis')}</td><td>${inp('h.tolEU')}</td></tr>
-        <tr><td class="h" colspan="3" style="text-align:center">Specified Accuracy</td></tr>
-      </table>
-    </div>
-    <div class="calsub">
-      <table class="cal">
-        <tr><th></th><th>LRV</th><th>URV</th><th>Units</th><th>Suppression</th><th>Elevation</th></tr>
-        <tr><td class="h">Input Range</td><td>${inp('h.lrv')}</td><td>${inp('h.urv')}</td><td>${inp('h.units')}</td>
-          <td><span class="cb"><input type="checkbox" data-k="h.supp" ${S.sheet.h.supp ? 'checked' : ''}></span></td>
-          <td><span class="cb"><input type="checkbox" data-k="h.elev" ${S.sheet.h.elev ? 'checked' : ''}></span></td></tr>
-      </table>
-      <table class="cal">
-        <tr><th></th><th>LRV</th><th>URV</th><th>Units</th></tr>
-        <tr><td class="h">Output Range</td><td>${inp('h.olrv')}</td><td>${inp('h.ourv')}</td><td>${inp('h.ounits')}</td></tr>
-      </table>
-    </div>
+    <div class="calwrap"><div class="calpaper">
+    <div class="caltitle">Instrument Calibration Report</div>
     <table class="cal">
-      <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8*</th><th>9*</th><th style="border-left:3px solid #1b2127">10</th><th>11</th></tr>
-      <tr><th></th><th>Test No.</th><th>Input Values</th><th>Output Values – As Required</th><th>Allowable Error (Eng. Units)</th><th>Output Values – As Found Trial #1</th><th>Error #1 (Col 5 − Col 3)</th><th>Calibration Adjustments As Required</th><th>Output Values – As Found Trial #2</th><th>Error #2 (Col 8 − Col 3)</th><th style="border-left:3px solid #1b2127">Output Values – As Left</th><th>Error – As Left (Eng. Units)</th></tr>
+      <colgroup>${[8.1, 6.9, 6.9, 8.7, 8.4, 9.2, 9.2, 5.2, 9.0, 9.8, 8.7, 9.9].map(w => `<col style="width:${w}%">`).join('')}</colgroup>
+      <tr class="band"><td class="g" colspan="10"></td><td class="logo" colspan="2" rowspan="4">SAIT</td></tr>
+      <tr><td class="lb">Manufacturer</td><td colspan="4">${inp('h.mfr')}</td><td class="lb">Type</td><td colspan="3">${inp('h.type')}</td><td class="g" rowspan="3"></td></tr>
+      <tr><td class="lb">Model No.</td><td colspan="4">${inp('h.model')}</td><td class="lb" rowspan="2">Tag No.</td><td colspan="3" rowspan="2">${inp('h.tag')}</td></tr>
+      <tr><td class="lb">Serial No.</td><td colspan="4">${inp('h.serial')}</td></tr>
+      <tr class="band"><td class="g" colspan="12"></td></tr>
+      <tr class="hv"><td class="g" rowspan="2"></td>
+        <td class="v hd" rowspan="2"><span>Tolerance<br>(%)</span></td>
+        <td class="v hd" rowspan="2"><span>of Span, Full<br>Scale (FS), or<br>Reading</span></td>
+        <td class="v hd" rowspan="2"><span>Tolerance<br>(Engineering<br>Units)</span></td>
+        <td class="g" rowspan="3"></td>
+        <td class="lb">Student Name</td><td colspan="3">${inp('h.name')}</td>
+        <td class="g" rowspan="3"></td><td class="lb" colspan="2">Instrumentation Section</td></tr>
+      <tr class="hv"><td class="lb">Supervisors<br>Signature</td><td colspan="3">${inp('h.sig')}</td><td class="g" colspan="2" rowspan="2"></td></tr>
+      <tr><td class="lb">Specified<br>Accuracy</td><td>${pmInp('h.tolPct')}</td><td>${inp('h.tolBasis')}</td><td>${pmInp('h.tolEU')}</td>
+        <td class="lb">Date</td><td colspan="3">${inp('h.date', 'mm/dd/yy')}</td></tr>
+      <tr class="band"><td class="g" colspan="12"></td></tr>
+      <tr class="rh"><td class="g"></td>
+        <td class="v nb"><span>LRV</span></td><td class="v nb"><span>URV</span></td><td class="v nb"><span>Units</span></td>
+        <td class="sp v nb"><div class="split"><div><span>Suppression</span></div><div><span>Elevation</span></div></div></td>
+        <td class="g" rowspan="2"></td><td class="g" colspan="2"></td>
+        <td class="v nb"><span>LRV</span></td><td class="v nb"><span>URV</span></td><td class="v nb"><span>Units</span></td>
+        <td class="g" rowspan="2"></td></tr>
+      <tr><td class="lb">Input Range</td><td>${inp('h.lrv')}</td><td>${inp('h.urv')}</td><td>${inp('h.units')}</td>
+        <td class="sp"><div class="split"><label><input type="checkbox" data-k="h.supp" ${S.sheet.h.supp ? 'checked' : ''} title="Suppression"></label><label><input type="checkbox" data-k="h.elev" ${S.sheet.h.elev ? 'checked' : ''} title="Elevation"></label></div></td>
+        <td class="lb" colspan="2">Output Range</td><td>${inp('h.olrv')}</td><td>${inp('h.ourv')}</td><td>${inp('h.ounits')}</td></tr>
+      <tr class="band"><td class="g" colspan="12"></td></tr>
+      <tr><td class="g" rowspan="2"></td>${['1','2','3','4','5','6','7','8*','9*'].map(n => `<td class="nb">${n}</td>`).join('')}<td class="nb lft">10</td><td class="nb">11</td></tr>
+      <tr><td class="tt">Test<br>Number</td><td class="tt">Input&nbsp; Values</td><td class="tt">Output Values -<br>As Required</td><td class="tt">Allowable Error<br>(Eng. Units)</td>
+        <td class="tt">Output Values-As<br>Found - Trial # 1</td><td class="tt">Error # 1 (Col. 5<br>- Col. 3)</td>
+        <td class="v adj" rowspan="11"><span>Calibration Adjustments<br>As Required</span></td>
+        <td class="tt">Output Values- As<br>Found - Trial # 2</td><td class="tt">Error # 2<br>(Col. 8 - Col. 3)</td>
+        <td class="tt lft">Output Values -<br>As Left</td><td class="tt">Error - As Left (Eng.<br>Units)</td></tr>
       ${rows}
+      <tr class="band"><td class="g" colspan="12"></td></tr>
+      <tr><td class="v eqs" rowspan="3"><span>Calibration<br>Equipment<br>Used</span></td><td></td>
+        <td class="lb" colspan="2">Equipment</td><td class="lb" colspan="2">Make</td><td class="lb" colspan="2">Model</td><td class="lb">Serial No.</td><td class="lb">Range</td><td class="lb">Accuracy</td><td class="g" rowspan="3"></td></tr>
+      <tr><td class="lb">Input</td><td colspan="2">${inp('eq.ie')}</td><td colspan="2">${inp('eq.im')}</td><td colspan="2">${inp('eq.imo')}</td><td>${inp('eq.is')}</td><td>${inp('eq.ir')}</td><td>${pmInp('eq.ia')}</td></tr>
+      <tr><td class="lb">Output</td><td colspan="2">${inp('eq.oe')}</td><td colspan="2">${inp('eq.om')}</td><td colspan="2">${inp('eq.omo')}</td><td>${inp('eq.os')}</td><td>${inp('eq.or')}</td><td>${pmInp('eq.oa')}</td></tr>
+      <tr class="band"><td class="g" colspan="12"></td></tr>
     </table>
-    <table class="cal" style="margin-top:10px">
-      <tr><td class="side" rowspan="3" style="font-size:10px">Cal. Equip. Used</td><th></th><th>Equipment</th><th>Make</th><th>Model</th><th>Serial No.</th><th>Range</th><th>Accuracy</th></tr>
-      <tr><td class="h">Input</td><td>${inp('eq.ie')}</td><td>${inp('eq.im')}</td><td>${inp('eq.imo')}</td><td>${inp('eq.is')}</td><td>${inp('eq.ir')}</td><td>${inp('eq.ia')}</td></tr>
-      <tr><td class="h">Output</td><td>${inp('eq.oe')}</td><td>${inp('eq.om')}</td><td>${inp('eq.omo')}</td><td>${inp('eq.os')}</td><td>${inp('eq.or')}</td><td>${inp('eq.oa')}</td></tr>
-    </table>
-    <p class="sheetnote">Cal_Sheet-rev.2 · Leave the supervisor's signature blank. Use the same number of decimal places as your instruments: "W.C. to one decimal place (inputs, tolerance, P04 accuracy) and mA to three. Trial #2 (cols 8–9) is not used: write N/A or leave it blank.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the P04 label. Hover over each device to read them.' : ''}</p>`;
-  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); if(S.mode === 'practice') updateStepState(); });
+    <div class="calfoot">Cal_Sheet-rev.2.xls</div>
+    </div></div>
+    <p class="sheetnote">Leave the supervisor's signature blank. Use the same number of decimal places as your instruments: "W.C. to one decimal place (inputs, tolerance, P04 accuracy) and mA to three. Trial #2 (cols 8–9) is not used in this practical, so it's crossed out.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the P04 label. Hover over each device to read them.' : ''}</p>`;
+  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { if(x.parentNode.classList.contains('pm') && /^\s*(±|\+-|\+\/-)/.test(x.value)) x.value = x.value.replace(/^\s*(±|\+-|\+\/-)\s*/, ''); setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); if(S.mode === 'practice') updateStepState(); });
   el.querySelectorAll('input[type=checkbox]').forEach(x => x.onchange = () => { setPath(x.dataset.k, x.checked); if(S.mode === 'practice') updateStepState(); });
   $('sheetClose').onclick = () => toggleSheet(false);
   const sc = $('sheetCheck');
@@ -2754,7 +2772,7 @@ const PSTEPS = [
     const errs = S.sheet.r.map((r, i) => { const p = parseNum(r.af); return p ? p.v - rowReq(i) : null; });
     const out = errs.filter(e => e != null && Math.abs(e) > S.sc.allow).length;
     return `<p class="small">Col 6 = Col 5 − Col 3 (keep the sign, three decimals). Compare each error with ±${S.sc.allow.toFixed(3)} mA.</p>
-    <div class="spec">${out ? `<b>${out}</b> of your points are <b>out of tolerance</b>, so the transmitter needs calibrating. Write the adjustments in Col 7.` : 'Fill in Col 6 first.'}</div>`; },
+    <div class="spec">${out ? `<b>${out}</b> of your points are <b>out of tolerance</b>, so the transmitter needs calibrating.` : 'Fill in Col 6 first.'}</div>`; },
     check: () => sheetFlagsOK(rowKeys('e1', R10))},
   {t:'Zero trim', body: () => `<div class="spec"><ol><li>Make ΔP = 0: <b>open the equalizer</b> with the regulator at 0, or vent both sides.</li><li>475: <b>Service Tools → Maintenance → Pressure Calibration → Zero Trim</b>. OK through the prompts.</li><li>Put the manifold back: <b>equalizer closed</b>, L side vented, H block open.</li></ol></div>`,
     check: () => S.log.zero.some(z => z.ok && Math.abs(z.dp) <= 0.05) && manifoldOK()},
@@ -2766,7 +2784,7 @@ const PSTEPS = [
     check: () => S.log.atrim.some(a => a.dacErr < 0.004)},
   {t:'As Left — downscale & upscale', dock:{col:'al', rows:[5,6,7,8,9,0,1,2,3,4]}, body: () => `<p class="small">Start at 100 % and go <b>down</b> (rows 10 → 6), then back <b>up</b> (rows 1 → 5). Record Col 10 and work out Col 11. All points must be within ±${S.sc.allow.toFixed(3)} mA, or you go back to the calibration step.</p>`,
     check: () => sheetFlagsOK([...rowKeys('al', R10), ...rowKeys('e3', R10)])},
-  {t:'Finish — call the instructor', end:true, body: () => `<p class="small">Finish the sheet: Col 7 adjustments, Trial #2 left as N/A, signature blank. Then call the instructor to check your setup, configuration, calibration and sheet.</p>
+  {t:'Finish — call the instructor', end:true, body: () => `<p class="small">Finish the sheet and leave the signature blank. Then call the instructor to check your setup, configuration, calibration and sheet.</p>
     <div class="row"><button class="btn sm primary" id="pGrade">Call instructor (check)</button></div>`, check: () => !!S.result && S.result.allPass}
 ];
 function updateStepState(){
