@@ -641,11 +641,13 @@ function addValve(id, parent, pos, nrm, ringColor, small){
   g.position.copy(pos);
   g.quaternion.setFromUnitVectors(UP, nrm.clone().normalize());
   parent.add(g);
-  const bon = cyl(0.3, 0.3, 0.42, 0xb9bec4, 6, {metalness:.6, roughness:.3}); bon.position.y = 0.21;
+  // bonnet starts 0.3 inside the body so its tilted base never leaves a gap against the manifold face
+  const bon = cyl(0.3, 0.3, 0.72, 0xb9bec4, 6, {metalness:.6, roughness:.3}); bon.position.y = 0.06;
   const band = cyl(0.29, 0.29, 0.13, ringColor, 20); band.position.y = 0.48;
   const stemG = new THREE.Group();
   const sl = small ? 0.45 : 0.7;
-  const stem = cyl(0.11, 0.11, sl, 0xd6d9dc, 12, {metalness:.7, roughness:.25}); stem.position.y = 0.55 + sl/2;
+  // stem reaches down into the bonnet so it stays attached when lifted open
+  const stem = cyl(0.11, 0.11, sl + 0.35, 0xd6d9dc, 12, {metalness:.7, roughness:.25}); stem.position.y = 0.2 + (sl + 0.35)/2;
   const bar = cyl(0.13, 0.13, small ? 0.95 : 1.55, 0xc4c8cc, 12, {metalness:.7, roughness:.25});
   bar.rotation.z = Math.PI/2; bar.position.y = 0.55 + sl;
   stemG.add(stem, bar);
@@ -1659,12 +1661,12 @@ function p04Reading(u){
   const p = p04Psi();
   if(p === null) return null;
   if(S.P.P04H - S.P.P04L > P04_MAX*1.02) return 'OL';
-  const v = p*PSI/UNITS[u] + (Math.random()-0.5)*0.004/UNITS[u]*1.0;
+  const v = p*PSI/UNITS[u];
   return v.toFixed(UNIT_DEC[u]);
 }
 function maReading(){
   if(S.elec.short) return '24.180';
-  const I = S.elec.powered ? S.elec.I + (Math.random()-0.5)*0.0008 : 0;
+  const I = S.elec.powered ? S.elec.I : 0;
   return Math.max(0, I).toFixed(3);
 }
 let _f754Last = '';
