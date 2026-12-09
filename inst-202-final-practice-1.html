@@ -802,6 +802,16 @@ function faceKey(F, x, y, w, h, fill, text, tcol='#fff', fs=0.16, r=0.07){
   const c = F.ctx; c.fillStyle = fill; rrect(c, F.X(x - w/2), F.Y(y + h/2), F.L(w), F.L(h), F.L(r)); c.fill();
   if(text){ c.fillStyle = tcol; c.font = `600 ${Math.round(F.L(fs))}px "IBM Plex Sans",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, F.X(x), F.Y(y)); }
 }
+// clickable key hotspots on a face mesh: [x, y, w, h, key (null = not modelled), label] in face units
+function faceHot(F, dev, list){
+  F.mesh.userData.keys = list.map(([x, y, w, h, k, label]) => ({x, y, w, h, k, label}));
+  F.mesh.userData.keyDev = dev;
+}
+function keyAt(hit){
+  const ks = hit && hit.object.userData.keys; if(!ks) return null;
+  const p = hit.object.worldToLocal(hit.point.clone());
+  return ks.find(q => Math.abs(p.x - q.x) <= q.w/2 && Math.abs(p.y - q.y) <= q.h/2) || null;
+}
 function faceText(F, x, y, text, col, fs, weight=600, align='center', family='"IBM Plex Sans",sans-serif'){
   const c = F.ctx; c.fillStyle = col; c.font = `${weight} ${Math.round(F.L(fs))}px ${family}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(text, F.X(x), F.Y(y));
 }
@@ -945,6 +955,16 @@ const tex754 = new THREE.CanvasTexture($('c754')); tex754.anisotropy = 4;
   faceKey(F, 1.2, 2.63, 0.52, 0.27, '#7f9db5', 'CLEAR', '#fff', 0.085, 0.04);
   faceText(F, 1.2, 2.46, '(ZERO)', '#cfd8e0', 0.055, 600);
   F.T.t.needsUpdate = true;
+  faceHot(F, 'f754', [
+    ...[-1.44, -0.47, 0.5, 1.47].map((x, i) => [x, 5.31, 0.6, 0.24, 'F' + (i+1), 'F' + (i+1)]),
+    [-1.5, 4.7, 0.44, 0.44, 'PWR', 'Power'], [1.48, 4.7, 0.44, 0.44, null, 'Backlight'],
+    [-0.84, 4.7, 0.42, 0.29, 'MA', 'mA'], [-0.28, 4.7, 0.42, 0.29, 'VDC', 'VDC'], [0.28, 4.7, 0.42, 0.29, null, 'TC/RTD'], [0.86, 4.7, 0.42, 0.29, 'PRES', 'Pressure ◎'],
+    [-0.91, 4.19, 0.52, 0.29, 'MS', 'MEAS/SOURCE'], [-0.28, 4.19, 0.42, 0.29, null, 'VAC Hz'], [0.28, 4.19, 0.42, 0.29, null, 'Ω'],
+    [0.86, 4.19, 0.44, 0.29, 'HART', 'HART'], [1.48, 4.19, 0.54, 0.29, 'SETUP', 'SETUP'],
+    ...'789456123±0.'.split('').map((d, i) => [-1.48 + (i % 3)*0.5, 3.69 - Math.floor(i/3)*0.44, 0.36, 0.36, null, d]),
+    [0.86, 3.7, 0.52, 0.26, 'UP', '▲'], [0.86, 3.12, 0.52, 0.26, 'DOWN', '▼'], [0.35, 3.41, 0.26, 0.48, null, '◀'], [1.37, 3.41, 0.26, 0.48, null, '▶'],
+    [0.52, 2.63, 0.54, 0.29, 'ENTER', 'ENTER'], [1.2, 2.63, 0.54, 0.29, 'ZERO', 'CLEAR (ZERO)']
+  ]);
   const scr = texPlane(3.32, 2.37, tex754, {emissive:0x222222, roughness:.4}); scr.position.set(0, 6.8, 0.862); F754T.add(scr);
   scr.userData.dev = 'f754'; pickControls.push(scr);
   // recessed yellow jack panel: TC mini-socket on the left, then 3 jack columns (V Ω RTD source · shared mA · V measure)
@@ -1135,8 +1155,16 @@ const tex475 = new THREE.CanvasTexture($('c475')); tex475.anisotropy = 4;
   c.fillStyle = '#2f77d6'; rrect(c, F.X(-1.05), F.Y(-2.96), F.L(2.1), F.L(0.2), F.L(0.04)); c.fill();
   faceText(F, 0, -3.06, '475  FIELD COMMUNICATOR', '#fff', 0.1, 700);
   F.T.t.needsUpdate = true;
+  faceHot(F, 'h475', [
+    [-0.98, -0.02, 0.56, 0.46, 'PWR', 'Power'], [0.98, -0.02, 0.56, 0.46, null, 'Backlight'],
+    [0, -0.68, 0.42, 0.42, 'ENTER', 'Enter'],
+    [0, -0.36, 0.5, 0.3, 'UP', '▲'], [0, -1.0, 0.5, 0.3, 'DOWN', '▼'],
+    [-0.39, -0.68, 0.36, 0.6, 'LEFT', '◀ Back'], [0.39, -0.68, 0.36, 0.6, 'RIGHT', '▶ Select'],
+    [-0.92, -1.28, 0.44, 0.36, null, 'Tab'], [0.92, -1.27, 0.44, 0.38, null, 'Fn'],
+    ...'123456789.0-'.split('').map((d, i) => [-0.6 + (i % 3)*0.6, -1.7 - Math.floor(i/3)*0.36, 0.52, 0.32, d, d])
+  ]);
   const scr = texPlane(2.9, 2.25, tex475, {emissive:0x1a1a1a, roughness:.4}); scr.position.set(0, 1.9, 0.59); H475T.add(scr);
-  scr.userData.dev = 'h475'; pickControls.push(scr);
+  scr.userData.dev = 'h475'; scr.userData.screen475 = true; pickControls.push(scr);
   // wrist strap on the left side
   const strap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-1.62, 0.2, 0), new THREE.Vector3(-2.15, -0.3, 0.05), new THREE.Vector3(-2.3, -1.4, 0.05), new THREE.Vector3(-1.85, -2.3, 0), new THREE.Vector3(-1.55, -2.0, 0)], true), 40, 0.08, 6, true), mat(0x17191c, {roughness:.8}));
   strap.castShadow = true; H475T.add(strap);
@@ -2268,7 +2296,7 @@ function h475Key(k){
       draw475(); return;
     }
     if(d.input){
-      if(/^[0-9]$/.test(k)){ $('hEdit').value += k; draw475(); return; }
+      if(/^[0-9.\-]$/.test(k)){ $('hEdit').value += k; draw475(); return; }
       if(k === 'ENTER') return d.buttons[d.buttons.length-1][1]();
       if(k === 'LEFT'){ const v = $('hEdit').value; if(v) { $('hEdit').value = v.slice(0, -1); draw475(); } else if(d.esc) d.esc(); return; }
       return;
@@ -3011,8 +3039,27 @@ function pick(e){
   ndc.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
   ray.setFromCamera(ndc, camera);
   const hits = ray.intersectObjects([...pickJacks, ...pickPorts, ...pickControls, ...leadGroup.children, ...hoseGroup.children, ...p04CableGroup.children], false);
-  for(const h of hits){ if(h.object.visible && (!h.object.parent || h.object.parent.visible)) return h.object; }
+  pick.hit = null;
+  for(const h of hits){ if(h.object.visible && (!h.object.parent || h.object.parent.visible)){ pick.hit = h; return h.object; } }
   return null;
+}
+// translucent overlay that highlights the hovered physical key
+const keyHL = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.22, depthWrite:false}));
+keyHL.visible = false;
+function showKeyHL(obj, q){
+  if(!q){ keyHL.visible = false; return; }
+  if(keyHL.parent !== obj) obj.add(keyHL);
+  keyHL.position.set(q.x, q.y, 0.004); keyHL.scale.set(q.w, q.h, 1); keyHL.visible = true;
+}
+function hit475Screen(hit){
+  if(!hit || !hit.object.userData.screen475 || !hit.uv) return null;
+  const c = $('c475'), x = hit.uv.x * c.width, y = (1 - hit.uv.y) * c.height;
+  return S.h.on ? S.h.hits.find(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null : null;
+}
+function pressFaceKey(dev, q){
+  keyHL.material.opacity = 0.55; setTimeout(() => { keyHL.material.opacity = 0.22; }, 120);
+  if(!q.k) return toast(`${q.label} isn't used in this practical.`);
+  if(dev === 'f754') f754Key(q.k); else h475Key(q.k);
 }
 let down = null;
 renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
@@ -3023,6 +3070,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   if(moved > 6 || !S.mode) return;
   const o = pick(e); if(!o) return;
   const u = o.userData;
+  if(u.keys){ const q = keyAt(pick.hit); if(q) return pressFaceKey(u.keyDev, q); }
+  if(u.screen475){ if(!S.h.on) return toast('Press ⏻ to turn the 475 on.'); const t = hit475Screen(pick.hit); if(t) return t.fn(); }
   if(u.valve) return toggleValve(u.valve);
   if(u.reg){ S.regSel = u.reg; updateHud(); toast(`${REGS[u.reg].name} selected. Scroll on the knob or use the right panel.`); return; }
   if(u.jack && !u.lead) return clickJack(u.jack);
@@ -3045,7 +3094,11 @@ renderer.domElement.addEventListener('pointermove', e => {
   const r = host.getBoundingClientRect();
   let txt = '', cur = '', hl = null;
   hoverKnob = null;
-  if(o){
+  const q = o && keyAt(pick.hit);
+  showKeyHL(o, q);
+  if(q){ txt = `${o.userData.keyDev === 'f754' ? 'Fluke 754' : '475'} · ${q.label}${q.k ? '' : ' (not used)'}`; cur = 'pointer'; }
+  else if(o && hit475Screen(pick.hit)){ txt = '475 touchscreen (tap)'; cur = 'pointer'; }
+  else if(o){
     const u = o.userData;
     if(u.valve){ txt = `${VALVES[u.valve].n}: ${S.valves[u.valve] ? 'OPEN' : 'CLOSED'} (click to toggle)`; cur = 'pointer'; }
     else if(u.reg){ hoverKnob = u.reg; txt = `${REGS[u.reg].name} · ${S.reg[u.reg].toFixed(3)} psi · scroll to adjust (Shift = fine)`; cur = 'ns-resize'; }
@@ -3056,8 +3109,8 @@ renderer.domElement.addEventListener('pointermove', e => {
     else if(u.hose){ txt = cableDesc(u) + (S.tool === 'remove' ? ' · click to coil it up' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; hl = {hose: u.hose}; }
     else if(u.lead){ txt = cableDesc(u) + (S.tool === 'remove' ? ' · click to unplug' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; hl = {lead: u.lead}; }
     else if(u.p04cable){ txt = S.p04.cable ? 'P04 cable → 754 pressure-module port (click to disconnect)' : 'P04 module cable (click to connect to the 754)'; cur = 'pointer'; hl = {p04: true}; }
-    else if(u.dev === 'f754'){ txt = `Fluke 754 DPC · S/N ${S.ids.f754} (use the keypad in the right panel)`; cur = 'pointer'; }
-    else if(u.dev === 'h475'){ txt = 'Emerson 475 Field Communicator (use the keypad in the right panel)'; cur = 'pointer'; }
+    else if(u.dev === 'f754'){ txt = `Fluke 754 DPC · S/N ${S.ids.f754} (click its keys, or use the right panel)`; cur = 'pointer'; }
+    else if(u.dev === 'h475'){ txt = 'Emerson 475 Field Communicator (click its keys, or use the right panel)'; cur = 'pointer'; }
     else if(u.dev === 'sheet'){ txt = 'Calibration sheet (click to open)'; cur = 'pointer'; }
     else if(u.dev === 'nameplate' || u.dev === 'tx'){ txt = `Rosemount ${S.ids.model} · S/N ${S.ids.tx}`; }
     else if(u.dev === 'p04'){ txt = `Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04}`; }
@@ -3068,7 +3121,7 @@ renderer.domElement.addEventListener('pointermove', e => {
   else tip.hidden = true;
   renderer.domElement.style.cursor = cur;
 });
-renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; controls.enableZoom = true; if(cableHL) setCableHL(null); });
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; keyHL.visible = false; controls.enableZoom = true; if(cableHL) setCableHL(null); });
 renderer.domElement.addEventListener('wheel', e => {
   if(!hoverKnob || !S.mode) return;
   e.preventDefault();
