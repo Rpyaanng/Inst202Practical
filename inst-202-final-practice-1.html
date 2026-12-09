@@ -62,13 +62,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 
 /* panels */
-.panel{position:absolute;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(20,30,40,.14);overflow:auto}
+.panel{position:absolute;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(20,30,40,.14);overflow:auto;scrollbar-width:thin;scrollbar-color:#b9c1c7 transparent}
 .panel.left{left:16px;top:60px;width:352px;max-height:calc(100% - 76px)}
 .panel.right{right:16px;top:60px;width:318px;max-height:calc(100% - 76px)}
 .sec{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .sec:last-child{border-bottom:0}
 .lbl{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .lbl .r{font-family:var(--f-mono);font-size:11px;letter-spacing:0;text-transform:none}
+#inst .lbl .r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lbl.tog{cursor:pointer;user-select:none;justify-content:flex-start;white-space:nowrap}
+.lbl.tog::before{content:'';flex:none;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-right:3px;transition:transform .15s}
+.lbl.tog .r{margin-left:auto}
+.lbl.tog:hover{color:var(--ink)}
+.sec.collapsed{gap:0}
+.sec.collapsed>.lbl.tog::before{transform:translateY(0) rotate(-45deg)}
+.sec.collapsed>:not(.lbl){display:none!important}
 h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0;line-height:1.5}
 .muted{color:var(--muted)}
@@ -82,7 +90,7 @@ kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border
 .seg button.on{background:var(--ink);color:var(--paper)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tool{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px 8px;cursor:pointer;text-align:left;font-size:12.5px;display:flex;gap:6px;align-items:center;line-height:1.2}
-.tool small{display:block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.tool small{display:block;font-size:11px;color:var(--muted)}
 .tool.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .tool.on small{color:#c9d0d6}
 .tool.used{border-style:dashed}
@@ -92,6 +100,8 @@ kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border
 .readout{font-family:var(--f-mono);font-variant-numeric:tabular-nums;background:#1d1414;color:#ff6a4f;border-radius:4px;padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .readout .big{font-size:21px;font-weight:500;letter-spacing:.02em}
 .readout .unit{font-size:12px;opacity:.85}
+.readout .nw{white-space:nowrap}
+.readout .fixw{display:inline-block;text-align:right}
 
 /* regulators */
 .regchips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -165,10 +175,8 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .rectbl tr.got td{color:var(--ok)}
 
 /* 475 communicator dock */
-.hartdock{position:absolute;z-index:6;left:384px;top:60px;width:340px;background:#2a5db0;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(10,20,40,.35);display:flex;flex-direction:column;gap:7px;color:#fff}
-.hartdock .hhead{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;cursor:move;user-select:none}
-.hartdock .hhead button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:0 7px;cursor:pointer}
-.hartdock canvas{width:100%;height:auto;display:block;border-radius:4px;background:#cfe0d0;cursor:pointer}
+.hartbox{background:#2a5db0;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;color:#fff;box-shadow:inset 0 0 0 2px #1d4a93}
+.hartbox canvas{width:100%;height:auto;display:block;border-radius:4px;background:#cfe0d0;cursor:pointer}
 .hkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .hk{border:0;border-radius:4px;background:#14213a;color:#fff;font-size:12px;font-weight:600;padding:6px 2px;cursor:pointer;box-shadow:0 2px 0 #08101e}
 .hk:active{transform:translateY(1px);box-shadow:none}
@@ -199,7 +207,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .sheetnote{font-size:11.5px;color:var(--muted);margin-top:6px}
 
 /* tooltip / toast */
-.tip{position:absolute;z-index:8;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;padding:4px 8px;border-radius:3px;white-space:nowrap;transform:translate(12px,12px)}
+.tip{position:absolute;z-index:8;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;padding:5px 9px;border-radius:4px;max-width:420px;line-height:1.35;transform:translate(14px,14px);box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .toast{position:absolute;z-index:9;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;font-size:13.5px;max-width:min(560px,calc(100% - 32px));box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .25s}
 .toast.bad{background:var(--bad)}
 .toast.good{background:var(--ok)}
@@ -233,7 +241,6 @@ details.sect .fb{margin-top:8px}
   .dock{width:min(520px,calc(100% - 32px));min-width:0}
   .panel.left{width:300px}
   .panel.right{width:290px}
-  .hartdock{left:16px}
   .sheetpanel{width:calc(100% - 32px)}
 }
 @media (max-width: 920px){
@@ -245,7 +252,6 @@ details.sect .fb{margin-top:8px}
   .panel{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important;max-height:none;margin-inline:16px}
   .panel.right{order:3}.panel.left{order:4}
   .sheetpanel{order:1}
-  .hartdock{position:fixed;left:16px!important;right:16px;width:auto;bottom:16px;top:auto!important}
   .toast{position:fixed}.tip{display:none}
   .choices{grid-template-columns:1fr}
   .sheet h1{font-size:32px}
@@ -267,7 +273,6 @@ details.sect .fb{margin-top:8px}
       <button data-v="h475">475</button>
     </div>
     <button class="btn sm" id="sheetBtn">Cal sheet</button>
-    <button class="btn sm" id="hartBtn">475</button>
     <button class="btn sm primary" id="callBtn" hidden>Call instructor</button>
     <div class="chip" id="modeChip">—</div>
     <div class="chip" id="timer" hidden>90:00</div>
@@ -280,7 +285,7 @@ details.sect .fb{margin-top:8px}
 
   <aside class="panel right" id="inst">
     <div class="sec">
-      <div class="lbl">Leads &amp; Hoses <span class="r" id="invCount"></span></div>
+      <div class="lbl tog" data-sec="leads">Leads &amp; Hoses <span class="r" id="invCount"></span></div>
       <div class="tools">
         <button class="tool" data-tool="lead" data-c="red"><span class="dot" style="background:#c92f27"></span><span>Red lead<small id="cntred">2 left</small></span></button>
         <button class="tool" data-tool="lead" data-c="black"><span class="dot" style="background:#24272b"></span><span>Black lead<small id="cntblack">2 left</small></span></button>
@@ -297,22 +302,22 @@ details.sect .fb{margin-top:8px}
     </div>
 
     <div class="sec">
-      <div class="lbl">Bench Regulators <span class="r">scroll on knob · or below</span></div>
+      <div class="lbl tog" data-sec="regs">Regulators &amp; Gauges <span class="r">or scroll knobs in 3D</span></div>
       <div class="regchips" id="regChips"></div>
       <div class="readout"><span class="unit" id="regName">Reg 2 · 0–15 psi</span><span><span class="big" id="regVal">0.000</span> <span class="unit">psi</span></span></div>
-      <div class="readout" style="background:#13202c;color:#cfe1ec" title="Mirror of the Fluke 754 display"><span class="unit">754 shows</span><span><span class="big" id="lrMA" style="font-size:17px">—</span> <span class="unit">mA</span>&nbsp;&nbsp;<span class="big" id="lrP" style="font-size:17px">—</span> <span class="unit" id="lrU">psi</span></span></div>
+      <div class="readout" style="background:#13202c;color:#cfe1ec" title="Mirror of the Fluke 754 display"><span class="unit">754</span><span class="nw"><span class="big fixw" id="lrMA" style="font-size:17px;min-width:6ch">—</span> <span class="unit">mA</span>&nbsp;&nbsp;<span class="big fixw" id="lrP" style="font-size:17px;min-width:8ch">—</span> <span class="unit" id="lrU" style="display:inline-block;min-width:5ch">psi</span></span></div>
       <input type="range" id="regSlider" min="0" max="15" step="0.001" value="0" aria-label="Regulator setpoint">
       <div class="nudge" id="regNudge"></div>
       <div class="gaugerow" id="gaugeRow"></div>
     </div>
 
     <div class="sec">
-      <div class="lbl">5-Valve Manifold <span class="r">click handle in 3D or here</span></div>
+      <div class="lbl tog" data-sec="mani">5-Valve Manifold <span class="r">click to open/close</span></div>
       <div class="valves" id="valveGrid"></div>
     </div>
 
     <div class="sec">
-      <div class="lbl">Fluke 754 DPC <span class="r" id="p04State">P04 not connected</span></div>
+      <div class="lbl tog" data-sec="f754">Fluke 754 DPC <span class="r" id="p04State">P04 not connected</span></div>
       <div class="flukebox">
         <canvas id="c754" width="560" height="400"></canvas>
         <div class="fkeys">
@@ -335,28 +340,25 @@ details.sect .fb{margin-top:8px}
       <div class="row"><button class="btn sm" id="p04Btn">Connect P04 cable to 754</button></div>
     </div>
 
-    <div class="sec">
-      <div class="lbl">HART 475 Communicator <span class="r" id="hartState">off</span></div>
-      <button class="btn" id="hartOpen">Open 475 communicator</button>
+    <div class="sec" id="hartSec">
+      <div class="lbl tog" data-sec="h475">HART 475 <span class="r" id="hartState">off</span></div>
+      <div class="hartbox">
+        <canvas id="c475" width="480" height="372"></canvas>
+        <div class="hedit" id="hEditRow" hidden><input id="hEdit" autocomplete="off" spellcheck="false"><button class="hk nav" id="hEditOk">ENTER</button></div>
+        <div class="hkeys">
+          <button class="hk pwr" data-hk="PWR">⏻</button>
+          <button class="hk nav" data-hk="LEFT" title="Back">◀</button>
+          <button class="hk nav" data-hk="UP">▲</button>
+          <button class="hk nav" data-hk="DOWN">▼</button>
+          <button class="hk nav" data-hk="RIGHT" title="Select">▶</button>
+          <button class="hk" data-hk="1">1</button><button class="hk" data-hk="2">2</button><button class="hk" data-hk="3">3</button><button class="hk" data-hk="4">4</button><button class="hk" data-hk="5">5</button>
+          <button class="hk" data-hk="6">6</button><button class="hk" data-hk="7">7</button><button class="hk" data-hk="8">8</button><button class="hk" data-hk="9">9</button><button class="hk nav" data-hk="ENTER">ENTER</button>
+        </div>
+      </div>
     </div>
   </aside>
 
   <div class="dock" id="dock"></div>
-
-  <div class="hartdock" id="hartDock" hidden>
-    <div class="hhead" id="hartHead"><span>Emerson 475 · HART</span><button id="hartClose" title="Hide 475">✕</button></div>
-    <canvas id="c475" width="480" height="372"></canvas>
-    <div class="hedit" id="hEditRow" hidden><input id="hEdit" autocomplete="off" spellcheck="false"><button class="hk nav" id="hEditOk">ENTER</button></div>
-    <div class="hkeys">
-      <button class="hk pwr" data-hk="PWR">⏻</button>
-      <button class="hk nav" data-hk="LEFT" title="Back">◀</button>
-      <button class="hk nav" data-hk="UP">▲</button>
-      <button class="hk nav" data-hk="DOWN">▼</button>
-      <button class="hk nav" data-hk="RIGHT" title="Select">▶</button>
-      <button class="hk" data-hk="1">1</button><button class="hk" data-hk="2">2</button><button class="hk" data-hk="3">3</button><button class="hk" data-hk="4">4</button><button class="hk" data-hk="5">5</button>
-      <button class="hk" data-hk="6">6</button><button class="hk" data-hk="7">7</button><button class="hk" data-hk="8">8</button><button class="hk" data-hk="9">9</button><button class="hk nav" data-hk="ENTER">ENTER</button>
-    </div>
-  </div>
 
   <div class="tip" id="tip" hidden></div>
   <div class="toast" id="toast" hidden></div>
@@ -571,6 +573,9 @@ const JACKS = [], JIDX = {}, JMAP = {}, pickJacks = [];
 const PORTS = [], PMAP = {}, pickPorts = [];
 const pickControls = [];
 const valveVis = {}, knobVis = {}, needleVis = {}, dgVis = {}, coilMeshes = {};
+// equipment footprints on the bench (rectangles in a parent's local x/z) that cables route around
+const OBST = [];
+function addObst(parent, cx, cz, hw, hd){ OBST.push({parent, cx, cz, hw, hd}); }
 
 function worldOf(parent, localPos, localNormal){
   parent.updateWorldMatrix(true, false);
@@ -766,42 +771,104 @@ for(const x of [-15.6, 0, 15.6]){ const p = box(0.6, 14, 0.6, 0x356bb0); p.posit
   const op = texPlane(32, 1.3, OT.t); op.position.set(0, 0.65, -8.795); scene.add(op);
 }
 
+// ================= outline helpers (handheld silhouettes) =================
+// side = right half of an outline, bottom-centre -> top-centre; mirrored into a smooth closed shape
+function mirrorShape(side){
+  const all = [...side, ...side.slice(1, -1).reverse().map(([x, y]) => [-x, y])].map(([x, y]) => new THREE.Vector2(x, y));
+  const sh = new THREE.Shape(); sh.moveTo(all[0].x, all[0].y); sh.splineThru([...all.slice(1), all[0].clone()]);
+  return sh;
+}
+function insetSide(side, sx, sy, cy){ return side.map(([x, y]) => [x*sx, cy + (y - cy)*sy]); }
+function extrudeOutline(shape, depth, bev, color, o){
+  const g = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:4, curveSegments:6});
+  g.translate(0, 0, -depth/2);
+  const m = new THREE.Mesh(g, mat(color, o)); m.castShadow = true; m.receiveShadow = true; return m;
+}
+// flat face in the shape of an outline, with a canvas texture laid out in the same units
+function outlineFace(shape, ppu, o){
+  const g = new THREE.ShapeGeometry(shape, 8); g.computeBoundingBox();
+  const bb = g.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
+  const uv = g.attributes.uv, pos = g.attributes.position;
+  for(let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) - bb.min.x)/w, (pos.getY(i) - bb.min.y)/h);
+  uv.needsUpdate = true;
+  const T = canvasTex(Math.round(w*ppu), Math.round(h*ppu));
+  const X = x => (x - bb.min.x)*ppu, Y = y => (bb.max.y - y)*ppu, L = v => v*ppu;
+  const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial(Object.assign({map:T.t, roughness:.6, metalness:0}, o)));
+  mesh.receiveShadow = true;
+  return {mesh, T, ctx:T.ctx, X, Y, L};
+}
+// rounded key centred on (x, y) in face units
+function faceKey(F, x, y, w, h, fill, text, tcol='#fff', fs=0.16, r=0.07){
+  const c = F.ctx; c.fillStyle = fill; rrect(c, F.X(x - w/2), F.Y(y + h/2), F.L(w), F.L(h), F.L(r)); c.fill();
+  if(text){ c.fillStyle = tcol; c.font = `600 ${Math.round(F.L(fs))}px "IBM Plex Sans",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, F.X(x), F.Y(y)); }
+}
+function faceText(F, x, y, text, col, fs, weight=600, align='center', family='"IBM Plex Sans",sans-serif'){
+  const c = F.ctx; c.fillStyle = col; c.font = `${weight} ${Math.round(F.L(fs))}px ${family}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(text, F.X(x), F.Y(y));
+}
+
 // ================= Rosemount 3051CD + 5-valve manifold =================
+// Coplanar 3051: blue dual-compartment housing facing front with an LCD cover, stainless sensor module,
+// coplanar flange, then a long 5-valve manifold with V-pairs of valves angled up at each end.
 const TX = new THREE.Group();
 TX.position.set(-7.2, 0, 1.4);
 TX.rotation.y = 0.12;
 scene.add(TX);
 {
+  const SS = {metalness:.25, roughness:.38}, BLUE = 0x5f97cc;
   const base = box(6.2, 0.5, 4.0, 0x2b2e31, {roughness:.7}); base.position.set(0, 0.25, 0.1); TX.add(base);
-  base.userData.dev = 'tx'; pickControls.push(base);
-  const mani = box(5.0, 1.6, 2.0, 0xc9cdd1, {metalness:.55, roughness:.32}); mani.position.set(0, 1.3, -0.4); TX.add(mani);
-  mani.userData.dev = 'tx'; pickControls.push(mani);
-  for(const x of [-1.6, 1.6]) for(const z of [-1.0, 0.2]){ const b = cyl(0.18, 0.18, 0.3, 0xb39025, 6, {metalness:.6}); b.position.set(x, 2.2, z); TX.add(b); }
-  const flange = box(3.2, 0.5, 1.8, 0xaeb3b8, {metalness:.5, roughness:.35}); flange.position.set(0, 2.35, -0.4); TX.add(flange);
-  const neck = cyl(0.95, 1.05, 1.1, 0x6b8fae, 28); neck.position.set(0, 3.15, -0.4); TX.add(neck);
-  const housing = cyl(1.45, 1.45, 3.6, 0x6d9cc6, 36, {roughness:.45}); housing.rotation.z = Math.PI/2; housing.position.set(0, 4.55, -0.4); TX.add(housing);
-  for(const x of [-1.95, 1.95]){ const cap = cyl(1.56, 1.56, 0.42, 0x5b88b2, 36, {roughness:.45}); cap.rotation.z = Math.PI/2; cap.position.set(x, 4.55, -0.4); TX.add(cap); }
-  const boss = cyl(0.42, 0.42, 0.6, 0x5b88b2, 18); boss.position.set(-0.9, 6.05, -0.4); TX.add(boss);
-  const plug = cyl(0.3, 0.3, 0.16, 0xc9a43a, 6, {metalness:.6}); plug.position.set(-0.9, 6.4, -0.4); TX.add(plug);
-  [neck, housing].forEach(m => { m.userData.dev = 'tx'; pickControls.push(m); });
-  // nameplate
+  // manifold body (with chamfered top edges)
+  const mani = box(5.2, 1.0, 1.7, 0xc9cdd1, SS); mani.position.set(0, 1.2, -0.4); TX.add(mani);
+  const maniTop = box(4.9, 0.12, 1.45, 0xd3d6d9, SS); maniTop.position.set(0, 1.74, -0.4); TX.add(maniTop);
+  for(const sx of [-1, 1]){ const boss = cyl(0.42, 0.42, 0.3, 0xc2c6ca, 6, SS); boss.rotation.z = Math.PI/2; boss.position.set(sx*2.72, 1.2, -0.4); TX.add(boss); }
+  // coplanar flange + bolts
+  const flange = box(2.7, 0.55, 1.75, 0xb7bcc1, SS); flange.position.set(0, 2.08, -0.4); TX.add(flange);
+  const bolts = [];
+  for(const x of [-1.05, 1.05]) for(const z of [-1.0, 0.2]){ const b = cyl(0.17, 0.17, 0.22, 0xdfe2e5, 6, {metalness:.75, roughness:.25}); b.position.set(x, 2.46, z); TX.add(b); bolts.push(b); }
+  // sensor module (stainless) with a flat nameplate boss
+  const module = cyl(0.98, 1.02, 1.25, 0xc4c8cc, 32, SS); module.position.set(0, 2.98, -0.4); TX.add(module);
+  const npBoss = box(1.42, 0.86, 0.36, 0xbcc1c5, SS); npBoss.position.set(0, 2.98, 0.45); TX.add(npBoss);
   const NT = canvasTex(512, 300); S._nameTex = NT;
-  const np = texPlane(1.75, 1.03, NT.t, {metalness:.4, roughness:.35}); np.position.set(0.15, 4.55, 1.06); TX.add(np);
+  const np = texPlane(1.32, 0.78, NT.t, {metalness:.4, roughness:.35}); np.position.set(0, 2.98, 0.635); TX.add(np);
   np.userData.dev = 'nameplate'; pickControls.push(np);
-  // manifold labels
-  const LT = canvasTex(512, 96); const lc = LT.ctx;
-  lc.fillStyle = '#c9cdd1'; lc.fillRect(0, 0, 512, 96); lc.fillStyle = '#1b2127'; lc.font = '700 56px "IBM Plex Mono",monospace'; lc.textAlign = 'center'; lc.textBaseline = 'middle';
-  lc.fillText('H', 92, 52); lc.fillText('L', 420, 52); lc.font = '600 26px "IBM Plex Mono",monospace'; lc.fillText('EQUAL', 256, 22);
-  const lp = texPlane(5.0, 0.94, LT.t, {metalness:.4, roughness:.4}); lp.position.set(0, 1.62, 0.605); TX.add(lp);
-  // valves
-  addValve('HB', TX, new THREE.Vector3(-2.5, 1.65, -0.2), new THREE.Vector3(-1, 0, 0), 0x2f6fd6, false);
-  addValve('HV', TX, new THREE.Vector3(-2.5, 0.95, -1.0), new THREE.Vector3(-1, 0, 0), 0xc42f27, true);
-  addValve('LB', TX, new THREE.Vector3(2.5, 1.65, -0.2), new THREE.Vector3(1, 0, 0), 0x2f6fd6, false);
-  addValve('LV', TX, new THREE.Vector3(2.5, 0.95, -1.0), new THREE.Vector3(1, 0, 0), 0xc42f27, true);
-  addValve('EQ', TX, new THREE.Vector3(0, 1.45, 0.6), new THREE.Vector3(0, 0.25, 1), 0x2f9a4f, false);
+  // neck: hex, blue band, short stainless stem
+  const hex = cyl(0.62, 0.62, 0.22, 0xc9cdd1, 6, SS); hex.position.set(0, 3.72, -0.4); TX.add(hex);
+  const stem = cyl(0.45, 0.5, 0.3, 0xc9cdd1, 20, SS); stem.position.set(0, 3.95, -0.4); TX.add(stem);
+  const band = cyl(0.52, 0.52, 0.12, 0x2c63c9, 24); band.position.set(0, 4.12, -0.4); TX.add(band);
+  // electronics housing, axis front-to-back
+  const housing = cyl(1.25, 1.25, 2.0, BLUE, 40, {roughness:.45}); housing.rotation.x = Math.PI/2; housing.position.set(0, 5.35, -0.4); TX.add(housing);
+  const rib = cyl(1.32, 1.32, 0.22, 0x5389bd, 40, {roughness:.45}); rib.rotation.x = Math.PI/2; rib.position.set(0, 5.35, -0.4); TX.add(rib);
+  const capF = cyl(1.36, 1.36, 0.38, 0x5389bd, 40, {roughness:.45}); capF.rotation.x = Math.PI/2; capF.position.set(0, 5.35, 0.79); TX.add(capF);
+  const capB = cyl(1.36, 1.36, 0.38, 0x5389bd, 40, {roughness:.45}); capB.rotation.x = Math.PI/2; capB.position.set(0, 5.35, -1.59); TX.add(capB);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.09, 10, 40), mat(0x4a7fb3, {roughness:.4})); bezel.position.set(0, 5.35, 0.99); TX.add(bezel);
+  const LCD = canvasTex(256, 160); const lcx = LCD.ctx;
+  lcx.fillStyle = '#9fae9a'; lcx.fillRect(0, 0, 256, 160);
+  lcx.fillStyle = 'rgba(30,40,30,.12)'; lcx.font = '600 64px "IBM Plex Mono",monospace'; lcx.textAlign = 'center'; lcx.textBaseline = 'middle'; lcx.fillText('88888', 128, 72);
+  lcx.fillStyle = 'rgba(30,40,30,.55)'; lcx.font = '600 20px "IBM Plex Sans",sans-serif'; lcx.fillText('ROSEMOUNT 3051', 128, 136);
+  const lcd = texPlane(1.15, 0.72, LCD.t, {roughness:.35}); lcd.position.set(0, 5.35, 0.985); TX.add(lcd);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.88, 40), new THREE.MeshStandardMaterial({color:0x1d2a33, roughness:.08, metalness:.2, transparent:true, opacity:.28})); glass.position.set(0, 5.35, 0.99); TX.add(glass);
+  // conduit entries on both sides with plugs
+  const conduits = [];
+  for(const sx of [-1, 1]){
+    const ce = cyl(0.32, 0.32, 0.4, 0x5389bd, 18); ce.rotation.z = Math.PI/2; ce.position.set(sx*1.35, 5.35, -0.4); TX.add(ce);
+    const pl = cyl(0.24, 0.24, 0.14, 0xc9a43a, 6, {metalness:.6}); pl.rotation.z = Math.PI/2; pl.position.set(sx*1.6, 5.35, -0.4); TX.add(pl);
+    conduits.push(ce, pl);
+  }
+  [base, mani, maniTop, flange, module, npBoss, hex, stem, band, housing, rib, capF, capB, bezel, lcd, glass, ...bolts, ...conduits].forEach(m => { m.userData.dev = 'tx'; pickControls.push(m); });
+  // manifold front label
+  const LT = canvasTex(512, 40); const lc = LT.ctx;
+  lc.fillStyle = '#c9cdd1'; lc.fillRect(0, 0, 512, 40); lc.fillStyle = '#1b2127'; lc.textAlign = 'center'; lc.textBaseline = 'middle';
+  lc.font = '700 30px "IBM Plex Mono",monospace'; lc.fillText('H', 106, 21); lc.fillText('L', 406, 21);
+  lc.font = '600 18px "IBM Plex Mono",monospace'; lc.fillText('EQUAL', 256, 21);
+  const lp = texPlane(5.0, 0.39, LT.t, {metalness:.4, roughness:.4}); lp.position.set(0, 1.48, 0.456); TX.add(lp);
+  // valves: block (blue ring) and vent (red ring) in a V at each end, equalizer front-centre
+  addValve('HB', TX, new THREE.Vector3(-2.6, 1.3, -0.1), new THREE.Vector3(-1, 0.5, 0.42), 0x2f6fd6, false);
+  addValve('HV', TX, new THREE.Vector3(-2.6, 1.2, -0.75), new THREE.Vector3(-1, 0.5, -0.45), 0xc42f27, true);
+  addValve('LB', TX, new THREE.Vector3(2.6, 1.3, -0.1), new THREE.Vector3(1, 0.5, 0.42), 0x2f6fd6, false);
+  addValve('LV', TX, new THREE.Vector3(2.6, 1.2, -0.75), new THREE.Vector3(1, 0.5, -0.45), 0xc42f27, true);
+  addValve('EQ', TX, new THREE.Vector3(0, 1.1, 0.45), new THREE.Vector3(0, 0.3, 1), 0x2f9a4f, true);
   // process inlets (quick-connects, open to atmosphere when no hose)
-  addPort('MH', '3051 manifold HIGH (H) process inlet', TX, new THREE.Vector3(-1.55, 0.9, 0.6), new THREE.Vector3(0, 0, 1));
-  addPort('ML', '3051 manifold LOW (L) process inlet', TX, new THREE.Vector3(1.55, 0.9, 0.6), new THREE.Vector3(0, 0, 1));
+  addPort('MH', '3051 manifold HIGH (H) process inlet', TX, new THREE.Vector3(-1.6, 1.0, 0.45), new THREE.Vector3(0, 0, 1));
+  addPort('ML', '3051 manifold LOW (L) process inlet', TX, new THREE.Vector3(1.6, 1.0, 0.45), new THREE.Vector3(0, 0, 1));
   // loop terminals on the stand
   addJack('tx_p', '3051 PWR/COMM + (red)', TX, new THREE.Vector3(-0.45, 0.5, 1.55), UP.clone(), 0xc42f27);
   addJack('tx_n', '3051 PWR/COMM − (black)', TX, new THREE.Vector3(0.45, 0.5, 1.55), UP.clone(), 0x222222);
@@ -809,6 +876,7 @@ scene.add(TX);
   tc.fillStyle = '#2b2e31'; tc.fillRect(0, 0, 256, 64); tc.fillStyle = '#fff'; tc.font = '700 40px "IBM Plex Mono",monospace'; tc.textAlign = 'center'; tc.textBaseline = 'middle';
   tc.fillText('+', 82, 34); tc.fillText('−', 174, 34);
   const tp = texPlane(1.6, 0.4, TT.t); tp.rotation.x = -Math.PI/2; tp.position.set(0, 0.505, 1.0); TX.add(tp);
+  addObst(TX, 0, 0.1, 3.65, 2.0);
 }
 function drawNameplate(){
   const {ctx, t} = S._nameTex;
@@ -837,72 +905,180 @@ F754T.position.z = -0.4;
 F754.add(F754T);
 const tex754 = new THREE.CanvasTexture($('c754')); tex754.anisotropy = 4;
 {
-  const body = box(4.6, 8.6, 1.7, 0xf1c12e, {roughness:.6}); body.position.set(0, 4.3, 0); F754T.add(body);
-  body.userData.dev = 'f754'; pickControls.push(body);
-  const stand = box(3.4, 6.2, 0.2, 0x2a2e33); stand.position.set(0, 3.0, -1.5); stand.rotation.x = 0.55; F754T.add(stand);
-  const FT = canvasTex(410, 655);
-  const c = FT.ctx;
-  c.fillStyle = '#2f353b'; rrect(c, 0, 0, 410, 655, 26); c.fill();
-  c.fillStyle = '#f1a81e'; c.fillRect(18, 16, 110, 30); c.fillStyle = '#1b2127'; c.font = '800 24px "IBM Plex Sans",sans-serif'; c.textBaseline = 'middle'; c.fillText('FLUKE', 26, 32);
-  c.fillStyle = '#fff'; c.font = '600 16px "IBM Plex Sans",sans-serif'; c.fillText('754 DOCUMENTING PROCESS CALIBRATOR', 136, 32);
-  const key = (x, y, w, h, col, txt, tc='#1b2127') => { c.fillStyle = col; rrect(c, x, y, w, h, 9); c.fill(); c.fillStyle = tc; c.font = '600 15px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText(txt, x+w/2, y+h/2+1); c.textAlign = 'left'; };
-  for(let i = 0; i < 4; i++) key(22 + i*96, 300, 80, 24, '#8da7b8', 'F' + (i+1));
-  key(26, 352, 56, 46, '#2b9a4a', '⏻', '#fff'); key(96, 352, 64, 40, '#cfd4d8', 'mA'); key(170, 352, 64, 40, '#cfd4d8', 'VDC'); key(244, 352, 64, 40, '#cfd4d8', 'TC'); key(318, 352, 64, 40, '#cfd4d8', '◎');
-  key(26, 412, 96, 44, '#cfd4d8', 'MEAS/SRC'); key(134, 412, 64, 40, '#cfd4d8', 'VAC'); key(208, 412, 64, 40, '#cfd4d8', 'Ω'); key(282, 412, 64, 40, '#e97b18', 'HART', '#fff'); key(330, 462, 64, 36, '#1e2226', 'SETUP', '#fff');
-  for(let r = 0; r < 4; r++) for(let k = 0; k < 3; k++) key(30 + k*64, 476 + r*44, 48, 34, '#1e2226', '789456123±0.'[r*3+k], '#fff');
-  key(240, 520, 120, 34, '#7fa4c0', '▲ ▼ ◀ ▶'); key(240, 566, 74, 34, '#7fa4c0', 'ENTER'); key(320, 566, 74, 34, '#cfd4d8', 'CLEAR');
-  const face = texPlane(4.1, 6.55, FT.t); face.position.set(0, 5.075, 0.855); F754T.add(face);
-  face.userData.dev = 'f754'; pickControls.push(face);
-  const scr = texPlane(3.5, 2.5, tex754, {emissive:0x222222, roughness:.4}); scr.position.set(0, 6.6, 0.862); F754T.add(scr);
+  // yellow holster: near-rectangular, big rounded corners, a touch narrower at the bottom
+  const side = [[0,0.22],[1.55,0.22],[1.93,0.3],[2.04,0.62],[2.07,1.6],[2.12,4.0],[2.17,6.4],[2.2,7.85],[2.12,8.26],[1.75,8.38],[0,8.38]];
+  const holster = extrudeOutline(mirrorShape(side), 1.26, 0.22, 0xf2b631, {roughness:.72}); F754T.add(holster);
+  holster.userData.dev = 'f754'; pickControls.push(holster);
+  // dark grey grips on both sides of the display section
+  for(const sx of [-1, 1]){
+    const grip = rslab(2.1, 1.0, 0.3, 0.3, 0x2c3035, {roughness:.8}); grip.rotation.z = sx*Math.PI/2; grip.position.set(sx*2.5, 7.0, -0.1);
+    F754T.add(grip); grip.userData.dev = 'f754'; pickControls.push(grip);
+  }
+  const back = box(3.4, 6.6, 0.2, 0x3a4046, {roughness:.6}); back.position.set(0, 4.5, -0.86); F754T.add(back);
+  const stand = box(3.0, 5.6, 0.18, 0x2a2e33); stand.position.set(0, 3.0, -1.4); stand.rotation.x = 0.55; F754T.add(stand);
+  const rectShape = (x0, y0, x1, y1, r) => { const sh = new THREE.Shape(); sh.moveTo(x0+r, y0); sh.lineTo(x1-r, y0); sh.quadraticCurveTo(x1, y0, x1, y0+r); sh.lineTo(x1, y1-r); sh.quadraticCurveTo(x1, y1, x1-r, y1); sh.lineTo(x0+r, y1); sh.quadraticCurveTo(x0, y1, x0, y1-r); sh.lineTo(x0, y0+r); sh.quadraticCurveTo(x0, y0, x0+r, y0); return sh; };
+  // dark grey front panel (display + keys)
+  const F = outlineFace(rectShape(-1.98, 2.03, 1.98, 8.29, 0.24), 110);
+  F.mesh.position.z = 0.856; F754T.add(F.mesh);
+  F.mesh.userData.dev = 'f754'; pickControls.push(F.mesh);
+  const c = F.ctx;
+  c.fillStyle = '#3b4046'; c.fillRect(0, 0, F.T.c.width, F.T.c.height);
+  c.fillStyle = '#2a2e33'; rrect(c, F.X(-1.86), F.Y(8.22), F.L(3.72), F.L(2.72), F.L(0.08)); c.fill();
+  c.fillStyle = '#f2b631'; c.fillRect(F.X(-1.72), F.Y(8.19), F.L(0.62), F.L(0.15));
+  faceText(F, -1.41, 8.115, 'FLUKE', '#1b2127', 0.12, 800);
+  faceText(F, -1.02, 8.115, '754  DOCUMENTING PROCESS CALIBRATOR', '#e8eaec', 0.115, 600, 'left');
+  // soft keys
+  [-1.44, -0.47, 0.5, 1.47].forEach((x, i) => faceKey(F, x, 5.31, 0.58, 0.19, '#7f9db5', 'F' + (i+1), '#eef3f7', 0.1, 0.04));
+  // round power + backlight, rectangular function keys
+  const roundKey = (x, y, r, fill, ring, txt, tcol, fs) => { c.fillStyle = ring; c.beginPath(); c.arc(F.X(x), F.Y(y), F.L(r + 0.04), 0, Math.PI*2); c.fill(); c.fillStyle = fill; c.beginPath(); c.arc(F.X(x), F.Y(y), F.L(r), 0, Math.PI*2); c.fill(); if(txt) faceText(F, x, y, txt, tcol, fs, 700); };
+  roundKey(-1.5, 4.7, 0.18, '#2b9a6a', '#1e2226', '⏻', '#fff', 0.2);
+  roundKey(1.48, 4.7, 0.18, '#2f343a', '#1e2226', '☼', '#e8eaec', 0.2);
+  const gk = (x, y, w, t, fill='#c9cbc8', tcol='#1b2127', fs=0.1) => faceKey(F, x, y, w, 0.27, fill, t, tcol, fs, 0.04);
+  gk(-0.84, 4.7, 0.4, 'mA'); gk(-0.28, 4.7, 0.4, 'VDC'); gk(0.28, 4.7, 0.4, 'TC/RTD', undefined, undefined, 0.075); gk(0.86, 4.7, 0.4, '◎');
+  gk(-0.91, 4.19, 0.5, 'MEAS/SRC', undefined, undefined, 0.075); gk(-0.28, 4.19, 0.4, 'VAC Hz', undefined, undefined, 0.075); gk(0.28, 4.19, 0.4, 'Ω'); gk(0.86, 4.19, 0.42, 'HART', '#ef8a1d', '#fff', 0.1); gk(1.48, 4.19, 0.52, 'SETUP', '#25292e', '#fff', 0.1);
+  // round numeric keys
+  '789456123±0.'.split('').forEach((d, i) => roundKey(-1.48 + (i % 3)*0.5, 3.69 - Math.floor(i/3)*0.44, 0.15, '#25292e', '#1a1d21', d, '#f2f3f4', 0.13));
+  // arrow keys
+  const ak = (x, y, w, h, t) => faceKey(F, x, y, w, h, '#7f9db5', t, '#fff', 0.13, 0.11);
+  ak(0.86, 3.7, 0.52, 0.24, '▲'); ak(0.86, 3.12, 0.52, 0.24, '▼'); ak(0.35, 3.41, 0.24, 0.46, '◀'); ak(1.37, 3.41, 0.24, 0.46, '▶');
+  faceKey(F, 0.52, 2.63, 0.52, 0.27, '#7f9db5', 'ENTER', '#e0533d', 0.085, 0.04);
+  faceKey(F, 1.2, 2.63, 0.52, 0.27, '#7f9db5', 'CLEAR', '#fff', 0.085, 0.04);
+  faceText(F, 1.2, 2.46, '(ZERO)', '#cfd8e0', 0.055, 600);
+  F.T.t.needsUpdate = true;
+  const scr = texPlane(3.32, 2.37, tex754, {emissive:0x222222, roughness:.4}); scr.position.set(0, 6.8, 0.862); F754T.add(scr);
   scr.userData.dev = 'f754'; pickControls.push(scr);
-  // jack area labels
-  const JT = canvasTex(410, 140); const jc = JT.ctx;
-  jc.fillStyle = '#f1c12e'; jc.fillRect(0, 0, 410, 140);
-  jc.fillStyle = '#e8b41a'; rrect(jc, 8, 6, 394, 128, 12); jc.fill();
-  jc.fillStyle = '#b32118'; jc.font = '700 15px "IBM Plex Sans",sans-serif'; jc.textAlign = 'center';
-  jc.fillText('V Ω RTD', 55, 20); jc.fillText('mA (LOOP)', 200, 20); jc.fillText('V', 345, 20);
-  jc.fillText('SOURCE', 92, 130); jc.fillText('MEASURE', 300, 130);
-  jc.fillStyle = '#1b2127'; jc.fillText('COM', 103, 92); jc.fillText('COM', 222, 120);
-  const jp = texPlane(4.1, 1.4, JT.t); jp.position.set(0, 1.05, 0.856); F754T.add(jp);
-  addJack('f_sv',   '754 SOURCE V Ω RTD (+)', F754T, new THREE.Vector3(-1.5, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
-  addJack('f_scom', '754 SOURCE COM (−)',     F754T, new THREE.Vector3(-1.5, 0.62, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
-  addJack('f_ma',   '754 mA (+) · loop power 24 V', F754T, new THREE.Vector3(-0.05, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
-  addJack('f_mcom', '754 MEASURE COM (−)',    F754T, new THREE.Vector3(0.7, 0.62, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
-  addJack('f_mv',   '754 MEASURE V (+)',      F754T, new THREE.Vector3(1.5, 1.3, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
-  const sock = cyl(0.3, 0.3, 0.4, 0x1d2024, 18); sock.position.set(1.65, 8.75, -0.2); F754T.add(sock);
-  sock.userData.p04cable = true; pickControls.push(sock);
+  // recessed yellow jack panel: TC mini-socket on the left, then 3 jack columns (V Ω RTD source · shared mA · V measure)
+  const J = outlineFace(rectShape(-1.94, 0.14, 2.14, 1.86, 0.2), 120, {roughness:.75});
+  J.mesh.position.z = 0.852; F754T.add(J.mesh);
+  J.mesh.userData.dev = 'f754'; pickControls.push(J.mesh);
+  const jc = J.ctx;
+  jc.fillStyle = '#e6a72a'; jc.fillRect(0, 0, J.T.c.width, J.T.c.height);
+  jc.strokeStyle = 'rgba(120,80,10,.45)'; jc.lineWidth = J.L(0.02); rrect(jc, J.X(-1.9), J.Y(1.82), J.L(4.0), J.L(1.64), J.L(0.18)); jc.stroke();
+  jc.fillStyle = '#eaae36'; rrect(jc, J.X(-1.88), J.Y(0.98), J.L(0.98), J.L(0.8), J.L(0.08)); jc.fill();
+  jc.strokeStyle = 'rgba(120,80,10,.4)'; jc.stroke();
+  jc.fillStyle = '#25292e'; rrect(jc, J.X(-1.68), J.Y(0.69), J.L(0.56), J.L(0.13), J.L(0.06)); jc.fill();
+  jc.fillStyle = '#e9eaec'; jc.fillRect(J.X(-1.6), J.Y(0.64), J.L(0.4), J.L(0.03));
+  faceText(J, -1.4, 0.84, 'TC', '#6b4d10', 0.09, 600); faceText(J, -1.78, 0.63, '+', '#6b4d10', 0.09, 700); faceText(J, -1.02, 0.63, '−', '#6b4d10', 0.09, 700);
+  faceText(J, -0.6, 1.66, 'VΩ', '#c42f27', 0.11, 700); faceText(J, -0.6, 1.55, 'RTD', '#c42f27', 0.09, 700);
+  faceText(J, 0.17, 1.66, 'mA', '#c42f27', 0.1, 700); faceText(J, 0.66, 1.66, 'mA Ω', '#1b2127', 0.09, 700); faceText(J, 0.66, 1.56, 'RTD', '#1b2127', 0.08, 700);
+  faceText(J, 1.52, 1.66, 'V', '#1b2127', 0.11, 700);
+  [[-0.6, '30 V', '#d6452c'], [0.18, '50 V', '#d6452c'], [0.63, '50 V', '#1b2127'], [1.6, '300 V', '#1b2127']].forEach(([x, t, col]) => {
+    jc.fillStyle = col; jc.fillRect(J.X(x - 0.14), J.Y(1.1), J.L(0.28), J.L(0.17));
+    faceText(J, x, 1.05, t, '#fff', 0.055, 700); faceText(J, x, 0.98, 'MAX', '#fff', 0.05, 700);
+  });
+  faceText(J, -0.32, 0.27, '⚠ SOURCE', '#c9361f', 0.12, 700);
+  faceText(J, 0.95, 0.27, '⚠ MEASURE', '#1b2127', 0.12, 700);
+  J.T.t.needsUpdate = true;
+  addJack('f_sv',   '754 SOURCE V Ω RTD (+)', F754T, new THREE.Vector3(-0.6, 1.32, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  addJack('f_scom', '754 SOURCE COM (−)',     F754T, new THREE.Vector3(-0.6, 0.66, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
+  addJack('f_ma',   '754 mA (+) · loop power 24 V', F754T, new THREE.Vector3(0.4, 1.32, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  addJack('f_mcom', '754 mA COM (−)',         F754T, new THREE.Vector3(0.4, 0.66, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
+  addJack('f_mv',   '754 MEASURE V (+)',      F754T, new THREE.Vector3(1.38, 1.32, 0.85), new THREE.Vector3(0, 0, 1), 0xc42f27);
+  addJack('f_vcom', '754 MEASURE V COM (−)',  F754T, new THREE.Vector3(1.38, 0.66, 0.85), new THREE.Vector3(0, 0, 1), 0x222222);
+  // two connectors on the right side near the top; the pressure module plugs into the lower one
+  for(const [y, isP] of [[7.55, false], [6.8, true]]){
+    const sock = cyl(0.17, 0.17, 0.22, 0x1d2024, 18, {roughness:.5}); sock.rotation.z = -Math.PI/2; sock.position.set(2.58, y, -0.1); F754T.add(sock);
+    const rim = cyl(0.12, 0.12, 0.04, 0xbfc4c8, 18, {metalness:.7, roughness:.3}); rim.rotation.z = -Math.PI/2; rim.position.set(2.7, y, -0.1); F754T.add(rim);
+    const pin = cyl(0.07, 0.07, 0.02, 0x0d0f11, 12); pin.rotation.z = -Math.PI/2; pin.position.set(2.72, y, -0.1); F754T.add(pin);
+    if(isP){ [sock, rim, pin].forEach(m => { m.userData.p04cable = true; pickControls.push(m); }); }
+    else [sock, rim, pin].forEach(m => { m.userData.dev = 'f754'; pickControls.push(m); });
+  }
 }
-const SOCK754 = (() => { const w = worldOf(F754T, new THREE.Vector3(1.65, 8.95, -0.2), UP.clone()); return w; })();
+addObst(F754, 0, -1.4, 2.7, 2.0);
+const SOCK754 = worldOf(F754T, new THREE.Vector3(2.72, 6.8, -0.1), new THREE.Vector3(1, 0, 0));
 
 // ================= Fluke 700P04 pressure module =================
+// Lies flat on the bench like the real module: grey rubber boot, label plate on top,
+// the cable wrapped round the body, and stainless + brass fittings out each side (H left, L right).
 const P04G = new THREE.Group();
-P04G.position.set(-2.3, 0, 3.7);
-P04G.rotation.y = 0.3;
+P04G.position.set(-4.3, 0, 6.7);
+P04G.rotation.y = 0.1;
 scene.add(P04G);
-const P04T = canvasTex(256, 320);
+const P04T = canvasTex(320, 166);
+const P04S = canvasTex(320, 44);
+function rslab(w, d, h, r, c, o){
+  const bev = Math.min(0.09, h/4), W = w - 2*bev, D = d - 2*bev, R = Math.max(0.01, Math.min(r, W/2, D/2) - bev/2);
+  const sh = new THREE.Shape(), x = -W/2, y = -D/2;
+  sh.moveTo(x+R, y); sh.lineTo(x+W-R, y); sh.quadraticCurveTo(x+W, y, x+W, y+R);
+  sh.lineTo(x+W, y+D-R); sh.quadraticCurveTo(x+W, y+D, x+W-R, y+D);
+  sh.lineTo(x+R, y+D); sh.quadraticCurveTo(x, y+D, x, y+D-R);
+  sh.lineTo(x, y+R); sh.quadraticCurveTo(x, y, x+R, y);
+  const g = new THREE.ExtrudeGeometry(sh, {depth: h - 2*bev, bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:3, curveSegments:10});
+  g.rotateX(-Math.PI/2); g.translate(0, bev, 0);
+  const m = new THREE.Mesh(g, mat(c, o)); m.castShadow = true; m.receiveShadow = true; return m;
+}
 {
-  const body = box(2.1, 1.2, 3.0, 0x59616a, {roughness:.55}); body.position.set(0, 0.6, 0); P04G.add(body);
-  const band = box(2.14, 1.24, 0.55, 0xf1c12e); band.position.set(0, 0.6, 1.25); P04G.add(band);
-  const lab = texPlane(1.85, 2.3, P04T.t); lab.rotation.x = -Math.PI/2; lab.position.set(0, 1.205, 0.05); P04G.add(lab);
-  [body, band, lab].forEach(m => { m.userData.dev = 'p04'; pickControls.push(m); });
-  addPort('P04H', 'P04 pressure module HIGH port', P04G, new THREE.Vector3(-0.45, 1.2, -1.05), UP.clone());
-  addPort('P04L', 'P04 LOW (reference) port — leave vented', P04G, new THREE.Vector3(0.5, 1.2, -1.05), UP.clone());
-  const sk = box(0.7, 0.55, 0.3, 0x1d2024); sk.position.set(0, 0.6, -1.6); P04G.add(sk);
+  const RUB = {roughness:.85, metalness:0};
+  const head = rslab(1.5, 1.4, 0.95, 0.3, 0x3a3e42, RUB); head.position.z = -0.85; P04G.add(head);
+  const mid = rslab(1.62, 1.9, 0.9, 0.2, 0x313539, RUB); mid.position.z = 0.25; P04G.add(mid);
+  const bump = rslab(1.85, 0.8, 1.0, 0.38, 0x2a2d30, RUB); bump.position.z = 1.3; P04G.add(bump);
+  const lip = rslab(1.7, 0.2, 0.08, 0.06, 0x232629, RUB); lip.position.set(0, 1.0, 1.12); P04G.add(lip);
+  const screws = [-0.48, 0.48].map(x => { const s = cyl(0.11, 0.11, 0.04, 0x15171a, 14); s.position.set(x, 0.96, -1.38); P04G.add(s); return s; });
+  const lab = texPlane(1.2, 0.62, P04T.t, {roughness:.5}); lab.rotation.x = -Math.PI/2; lab.position.set(0, 0.958, -0.95); P04G.add(lab);
+  const strip = texPlane(1.3, 0.18, P04S.t, {roughness:.8}); strip.rotation.x = -Math.PI/2; strip.position.set(0, 0.958, -0.47); P04G.add(strip);
+  // cable wound round the body (loops in the x-y plane, stacked toward the bumper)
+  const CAB = mat(0x141618, {roughness:.55});
+  const coils = [];
+  for(let i = 0; i < 6; i++){
+    const z = -0.3 + i*0.2, hw = 0.88 + (i%2)*0.02, top = 0.98, bot = 0.03;
+    const pts = [];
+    for(let k = 0; k < 48; k++){
+      const t = k/48*Math.PI*2, cx = Math.cos(t), cy = Math.sin(t);
+      const ex = Math.sign(cx)*Math.pow(Math.abs(cx), 0.35), ey = Math.sign(cy)*Math.pow(Math.abs(cy), 0.35);
+      pts.push(new THREE.Vector3(ex*hw, (top+bot)/2 + ey*(top-bot)/2, z + Math.sin(t*2 + i)*0.025));
+    }
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, 0.06, 8, true), CAB);
+    tube.castShadow = true; P04G.add(tube); coils.push(tube);
+  }
+  // loose strands running down each side, as in the photo
+  for(const sx of [-1, 1]){
+    const pts = [new THREE.Vector3(sx*0.78, 0.55, -1.25), new THREE.Vector3(sx*0.98, 0.5, -0.6), new THREE.Vector3(sx*0.99, 0.45, 0.6), new THREE.Vector3(sx*0.95, 0.5, 1.15)];
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.045, 6, false), CAB);
+    tube.castShadow = true; P04G.add(tube); coils.push(tube);
+  }
+  // fittings: stainless hex -> brass adapter -> quick-connect port, same on both sides
+  const SS = {metalness:.8, roughness:.22}, BR = {metalness:.7, roughness:.3};
+  const fittings = [];
+  for(const sx of [-1, 1]){
+    const ss = cyl(0.27, 0.27, 0.32, 0xc9cdd1, 6, SS); ss.rotation.z = Math.PI/2; ss.position.set(sx*0.9, 0.48, -0.95); P04G.add(ss);
+    const nk = cyl(0.17, 0.17, 0.14, 0xb5babf, 16, SS); nk.rotation.z = Math.PI/2; nk.position.set(sx*1.12, 0.48, -0.95); P04G.add(nk);
+    const br = cyl(0.31, 0.31, 0.42, 0xc8962f, 6, BR); br.rotation.z = Math.PI/2; br.position.set(sx*1.4, 0.48, -0.95); P04G.add(br);
+    fittings.push(ss, nk, br);
+  }
+  [head, mid, bump, lip, lab, strip, ...screws, ...coils, ...fittings].forEach(m => { m.userData.dev = 'p04'; pickControls.push(m); });
+  addPort('P04H', 'P04 pressure module HIGH port', P04G, new THREE.Vector3(-1.61, 0.48, -0.95), new THREE.Vector3(-1, 0, 0));
+  addPort('P04L', 'P04 LOW (reference) port — leave open or on an open-ended hose', P04G, new THREE.Vector3(1.61, 0.48, -0.95), new THREE.Vector3(1, 0, 0));
+  // cable exit / strain relief at the back of the head (click to connect)
+  const sk = cyl(0.16, 0.2, 0.4, 0x15171a, 14, {roughness:.6}); sk.rotation.x = Math.PI/2; sk.position.set(0, 0.5, -1.72); P04G.add(sk);
   sk.userData.p04cable = true; pickControls.push(sk);
 }
 function drawP04Label(){
-  const c = P04T.ctx;
-  c.fillStyle = '#d9dcde'; c.fillRect(0, 0, 256, 320);
-  c.fillStyle = '#f1a81e'; c.fillRect(0, 0, 256, 46);
-  c.fillStyle = '#1b2127'; c.font = '800 30px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FLUKE', 128, 24);
-  c.font = '700 34px "IBM Plex Mono",monospace'; c.fillText('700P04', 128, 92);
-  c.font = '500 22px "IBM Plex Mono",monospace'; c.fillText('0 to 15 psig', 128, 136); c.fillText('0 to 100 kPa', 128, 166);
-  c.fillText('GAUGE', 128, 196);
-  c.font = '500 19px "IBM Plex Mono",monospace'; c.fillText('S/N ' + S.ids.p04, 128, 246);
-  c.font = '600 18px "IBM Plex Sans",sans-serif'; c.fillText('H          L', 128, 292);
+  const c = P04T.ctx, W = 320, H = 166;
+  c.fillStyle = '#2f3337'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#4a4f54'; rrect(c, 6, 6, W-12, H-12, 8); c.fill();
+  c.fillStyle = '#3d4247'; c.fillRect(14, 12, W-28, 74);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#f1c12e'; c.beginPath(); c.moveTo(76, 18); c.lineTo(90, 42); c.lineTo(62, 42); c.closePath(); c.fill();
+  c.fillStyle = '#1b2127'; c.font = '800 16px "IBM Plex Sans",sans-serif'; c.fillText('!', 76, 34);
+  c.fillStyle = '#eef0f1'; c.font = '700 22px "IBM Plex Sans",sans-serif'; c.fillText('CAUTION', 172, 30);
+  c.font = '500 15px "IBM Plex Sans",sans-serif'; c.fillText('NONCORROSIVE', 160, 55); c.fillText('DRY GASES ONLY', 160, 73);
+  c.fillStyle = '#e9eaeb'; c.fillRect(16, 92, W-32, 60);
+  c.fillStyle = '#1b2127';
+  const sn = String((S.ids && S.ids.p04) || '0000000');
+  let x = 26, seed = 7;
+  for(let i = 0; i < 200; i++){ seed = (seed*31 + sn.charCodeAt(i % sn.length) + i) % 97; const w = 1 + seed % 3; if(x + w > W-26) break; c.fillRect(x, 96, w, 22); x += w + 1 + (seed % 2); }
+  c.fillStyle = '#6a6e72'; c.font = 'italic 800 19px "IBM Plex Sans",sans-serif'; c.textAlign = 'left'; c.fillText('FLUKE', 26, 136);
+  c.fillStyle = '#1b2127'; c.font = '500 16px "IBM Plex Mono",monospace'; c.textAlign = 'right'; c.fillText('S/N ' + sn, W-26, 136);
   P04T.t.needsUpdate = true;
+  const d = P04S.ctx;
+  d.fillStyle = '#3a3e42'; d.fillRect(0, 0, 320, 44);
+  d.fillStyle = '#d4d7d9'; d.textBaseline = 'middle';
+  d.font = '700 24px "IBM Plex Sans",sans-serif'; d.textAlign = 'left'; d.fillText('H', 8, 23); d.textAlign = 'right'; d.fillText('L', 312, 23);
+  d.font = '600 17px "IBM Plex Mono",monospace'; d.textAlign = 'center'; d.fillText('700P04 · 0–15 psig', 160, 23);
+  P04S.t.needsUpdate = true;
 }
-const SOCKP04 = worldOf(P04G, new THREE.Vector3(0, 0.6, -1.75), new THREE.Vector3(0, 0, -1));
+addObst(P04G, 0, 0, 1.0, 1.75); addObst(P04G, 0, -0.95, 2.3, 0.35);
+const SOCKP04 = worldOf(P04G, new THREE.Vector3(0, 0.5, -1.92), new THREE.Vector3(0, 0, -1));
 const p04CableGroup = new THREE.Group(); scene.add(p04CableGroup);
 
 // ================= Emerson 475 communicator =================
@@ -916,22 +1092,57 @@ H475T.position.y = 1.5;
 H475.add(H475T);
 const tex475 = new THREE.CanvasTexture($('c475')); tex475.anisotropy = 4;
 {
-  const body = box(3.8, 7.2, 1.3, 0x2c5fb2, {roughness:.55}); H475T.add(body);
-  body.userData.dev = 'h475'; pickControls.push(body);
-  const KT = canvasTex(380, 720); const c = KT.ctx;
-  c.fillStyle = '#16233f'; rrect(c, 0, 0, 380, 720, 30); c.fill();
-  c.fillStyle = '#ffd200'; c.fillRect(30, 18, 180, 34); c.fillStyle = '#16233f'; c.font = '800 24px "IBM Plex Mono",monospace'; c.textBaseline = 'middle'; c.fillText('SAIT-KR21', 40, 36);
-  c.fillStyle = '#9ab8e8'; c.font = '600 18px "IBM Plex Sans",sans-serif'; c.fillText('475 FIELD COMMUNICATOR', 30, 360);
-  const k = (x, y, w, h, col, t) => { c.fillStyle = col; rrect(c, x, y, w, h, 10); c.fill(); c.fillStyle = '#fff'; c.font = '600 20px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText(t, x+w/2, y+h/2+1); c.textAlign = 'left'; };
-  k(140, 390, 100, 46, '#1f6fd1', '▲'); k(40, 446, 90, 46, '#1f6fd1', '◀'); k(250, 446, 90, 46, '#1f6fd1', '▶'); k(140, 502, 100, 46, '#1f6fd1', '▼'); k(140, 446, 100, 46, '#ffd200', 'ENTER');
-  for(let r = 0; r < 3; r++) for(let q = 0; q < 3; q++) k(48 + q*100, 566 + r*48, 84, 40, '#2a3550', String(r*3+q+1));
-  k(30, 390, 70, 40, '#2b9a4a', '⏻');
-  const face = texPlane(3.5, 6.6, KT.t); face.position.set(0, 0, 0.655); H475T.add(face);
-  face.userData.dev = 'h475'; pickControls.push(face);
-  const scr = texPlane(2.9, 2.25, tex475, {emissive:0x1a1a1a, roughness:.4}); scr.position.set(0, 1.75, 0.662); H475T.add(scr);
+  // blue rubber boot: wide screen section, pinched hand-grip waist, slight flare at the bottom
+  const side = [[0,-3.45],[1.0,-3.45],[1.38,-3.38],[1.52,-3.1],[1.5,-2.6],[1.4,-1.8],[1.36,-1.0],[1.42,-0.4],[1.62,0.15],[1.82,0.6],[1.88,1.2],[1.88,2.4],[1.86,3.05],[1.72,3.38],[1.3,3.45],[0,3.45]];
+  const boot = extrudeOutline(mirrorShape(side), 0.85, 0.15, 0x2d6fd0, {roughness:.65}); H475T.add(boot);
+  boot.userData.dev = 'h475'; pickControls.push(boot);
+  // black bezel face with the grey keypad plate drawn on it
+  const F = outlineFace(mirrorShape(insetSide(side, 0.9, 0.965, 0)), 110, {color:0xb4b4b4});
+  F.mesh.position.z = 0.582; H475T.add(F.mesh);
+  F.mesh.userData.dev = 'h475'; pickControls.push(F.mesh);
+  const c = F.ctx;
+  c.fillStyle = '#1b1e22'; c.fillRect(0, 0, F.T.c.width, F.T.c.height);
+  // grey keypad plate following the waist
+  c.save(); c.beginPath(); c.rect(0, F.Y(0.6), F.T.c.width, F.T.c.height); c.clip();
+  c.fillStyle = '#aeb7bf'; c.beginPath();
+  mirrorShape(insetSide(side, 0.79, 0.93, 0)).getPoints(12).forEach((pt, i) => i ? c.lineTo(F.X(pt.x), F.Y(pt.y)) : c.moveTo(F.X(pt.x), F.Y(pt.y)));
+  c.closePath(); c.fill(); c.restore();
+  c.fillStyle = '#2a2f35'; rrect(c, F.X(-1.55), F.Y(3.15), F.L(3.1), F.L(2.5), F.L(0.1)); c.fill();
+  // asset tag
+  c.fillStyle = '#ffd200'; c.fillRect(F.X(0.45), F.Y(3.29), F.L(0.95), F.L(0.13));
+  faceText(F, 0.92, 3.225, 'SAIT-KR21', '#16233f', 0.1, 800, 'center', '"IBM Plex Mono",monospace');
+  faceText(F, 0.55, 0.38, 'HART', '#d6332a', 0.18, 800);
+  // power and backlight
+  faceKey(F, -0.98, -0.02, 0.56, 0.46, '#2f77d6', '⏻', '#fff', 0.2, 0.08); faceText(F, -0.98, -0.18, 'Power', '#dbe7f7', 0.07, 600);
+  faceKey(F, 0.98, -0.02, 0.56, 0.46, '#2f77d6', '☼', '#fff', 0.22, 0.08); faceText(F, 0.98, -0.18, 'Backlight', '#dbe7f7', 0.07, 600);
+  // round D-pad with Enter
+  c.fillStyle = '#2f77d6'; c.beginPath(); c.arc(F.X(0), F.Y(-0.68), F.L(0.6), 0, Math.PI*2); c.fill();
+  c.fillStyle = '#aeb7bf'; c.beginPath(); c.arc(F.X(0), F.Y(-0.68), F.L(0.25), 0, Math.PI*2); c.fill();
+  c.fillStyle = '#2f77d6'; c.beginPath(); c.arc(F.X(0), F.Y(-0.68), F.L(0.21), 0, Math.PI*2); c.fill();
+  faceText(F, 0, -0.68, '↵', '#fff', 0.2, 700);
+  const tri = (x, y, a) => { c.save(); c.translate(F.X(x), F.Y(y)); c.rotate(a); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, -F.L(0.1)); c.lineTo(F.L(0.09), F.L(0.07)); c.lineTo(-F.L(0.09), F.L(0.07)); c.closePath(); c.fill(); c.restore(); };
+  tri(0, -0.27, 0); tri(0.41, -0.68, Math.PI/2); tri(0, -1.09, Math.PI); tri(-0.41, -0.68, -Math.PI/2);
+  faceKey(F, -0.92, -1.28, 0.44, 0.36, '#2f77d6', '⇥', '#fff', 0.18, 0.06);
+  c.strokeStyle = '#2f77d6'; c.lineWidth = F.L(0.03); rrect(c, F.X(0.7), F.Y(-1.08), F.L(0.44), F.L(0.38), F.L(0.06)); c.stroke();
+  faceText(F, 0.92, -1.27, 'Fn', '#2f77d6', 0.15, 600);
+  // numeric keypad
+  const sub = ['#%&', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ', '', '', ''];
+  '123456789.0-'.split('').forEach((d, i) => {
+    const x = -0.6 + (i % 3)*0.6, y = -1.7 - Math.floor(i/3)*0.36;
+    faceKey(F, x, y, 0.5, 0.3, '#6f7b86', null);
+    faceText(F, x, y - 0.03, d, '#ffffff', 0.18, 700); if(sub[i]) faceText(F, x, y + 0.1, sub[i], '#e9eef2', 0.065, 600);
+  });
+  c.fillStyle = '#2f77d6'; rrect(c, F.X(-1.05), F.Y(-2.96), F.L(2.1), F.L(0.2), F.L(0.04)); c.fill();
+  faceText(F, 0, -3.06, '475  FIELD COMMUNICATOR', '#fff', 0.1, 700);
+  F.T.t.needsUpdate = true;
+  const scr = texPlane(2.9, 2.25, tex475, {emissive:0x1a1a1a, roughness:.4}); scr.position.set(0, 1.9, 0.59); H475T.add(scr);
   scr.userData.dev = 'h475'; pickControls.push(scr);
+  // wrist strap on the left side
+  const strap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-1.62, 0.2, 0), new THREE.Vector3(-2.15, -0.3, 0.05), new THREE.Vector3(-2.3, -1.4, 0.05), new THREE.Vector3(-1.85, -2.3, 0), new THREE.Vector3(-1.55, -2.0, 0)], true), 40, 0.08, 6, true), mat(0x17191c, {roughness:.8}));
+  strap.castShadow = true; H475T.add(strap);
   addJack('h_p', '475 HART lead jack (+)', H475T, new THREE.Vector3(-0.55, 3.6, 0), UP.clone(), 0xc42f27);
   addJack('h_n', '475 HART lead jack (−)', H475T, new THREE.Vector3(0.55, 3.6, 0), UP.clone(), 0x222222);
+  addObst(H475, -0.15, 0, 2.3, 3.75);
 }
 
 // ================= calibration sheet, calculator & hose coils =================
@@ -949,7 +1160,7 @@ const SHEET3D = canvasTex(512, 390);
   c.fillStyle = '#2c63c9'; c.font = '600 16px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText('click to open', 256, 384);
   const pl = texPlane(4.6, 3.5, SHEET3D.t); pl.rotation.x = -Math.PI/2; pl.rotation.z = 0.12; pl.position.set(12.6, 0.03, 4.4); scene.add(pl);
   pl.receiveShadow = true; pl.userData.dev = 'sheet'; pickControls.push(pl);
-  const calc = box(2.3, 0.36, 4.1, 0x2a2d31); calc.position.set(13.2, 0.18, -1.6); calc.rotation.y = -0.3; scene.add(calc);
+  const calc = box(2.3, 0.36, 4.1, 0x2a2d31); calc.position.set(13.2, 0.18, -1.6); calc.rotation.y = -0.3; scene.add(calc); addObst(calc, 0, 0, 1.15, 2.05);
   const CT = canvasTex(230, 410); const cc = CT.ctx;
   cc.fillStyle = '#2a2d31'; cc.fillRect(0, 0, 230, 410); cc.fillStyle = '#9fb59a'; cc.fillRect(20, 24, 190, 70);
   for(let r = 0; r < 7; r++) for(let q = 0; q < 5; q++){ cc.fillStyle = r < 2 ? '#4d535a' : '#d9dcde'; rrect(cc, 16 + q*42, 120 + r*40, 34, 28, 6); cc.fill(); }
@@ -967,6 +1178,7 @@ for(const k in HOSES){
   const qc = cyl(0.2, 0.2, 0.5, 0x9aa0a6, 12, {metalness:.6}); qc.rotation.z = Math.PI/2; qc.position.set(1.1, 0.12, 0.2); g.add(qc);
   scene.add(g);
   coilMeshes[k] = g;
+  addObst(g, 0.2, 0, 1.4, 1.1);
 }
 
 // ================= leads, hoses & P04 cable meshes =================
@@ -981,8 +1193,217 @@ function stackAt(id){
 function disposeGroup(g){
   while(g.children.length){ const o = g.children.pop(); o.traverse(m => { if(m.geometry) m.geometry.dispose(); }); }
 }
-function rebuildLeads(){
-  disposeGroup(leadGroup);
+// ================= cable routing =================
+// Every lead, hose and the P04 cable leaves its terminal along the terminal's normal, drops to the bench
+// and follows an A* path on a grid that goes around equipment footprints. Cables already laid add cost,
+// so later ones run alongside instead of on top. All three groups are rebuilt together.
+const RT = {x0:-16, x1:16, z0:-8.3, z1:10.4, h:0.25, CL:0.28};
+RT.nx = Math.round((RT.x1 - RT.x0)/RT.h) + 1; RT.nz = Math.round((RT.z1 - RT.z0)/RT.h) + 1;
+let RG = null;
+function routeGrid(){
+  if(RG) return RG;
+  scene.updateMatrixWorld(true);
+  const N = RT.nx*RT.nz, block = new Uint8Array(N), near = new Float32Array(N);
+  const inv = OBST.map(o => ({o, m: new THREE.Matrix4().copy(o.parent.matrixWorld).invert()}));
+  const v = new THREE.Vector3();
+  for(let iz = 0; iz < RT.nz; iz++) for(let ix = 0; ix < RT.nx; ix++){
+    const i = iz*RT.nx + ix;
+    for(const {o, m} of inv){
+      v.set(RT.x0 + ix*RT.h, 0.1, RT.z0 + iz*RT.h).applyMatrix4(m);
+      const dx = Math.abs(v.x - o.cx) - o.hw, dz = Math.abs(v.z - o.cz) - o.hd, d = Math.max(dx, dz);
+      if(d <= RT.CL){ block[i] = 1; break; }
+      if(d <= RT.CL + 0.7) near[i] = Math.max(near[i], 0.6*(1 - (d - RT.CL)/0.7));
+    }
+  }
+  RG = {block, near, used: new Float32Array(N)};
+  return RG;
+}
+const rcIdx = (x, z) => {
+  const ix = Math.round((x - RT.x0)/RT.h), iz = Math.round((z - RT.z0)/RT.h);
+  return [clamp(ix, 0, RT.nx-1), clamp(iz, 0, RT.nz-1)];
+};
+const rcPos = (ix, iz) => [RT.x0 + ix*RT.h, RT.z0 + iz*RT.h];
+// nearest free grid cell to a world x/z
+function freeCell(x, z){
+  const G = routeGrid(), [sx, sz] = rcIdx(x, z);
+  if(!G.block[sz*RT.nx + sx]) return [sx, sz];
+  for(let r = 1; r < 40; r++){
+    let best = null, bd = 1e9;
+    for(let dz = -r; dz <= r; dz++) for(let dx = -r; dx <= r; dx++){
+      if(Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+      const ix = sx + dx, iz = sz + dz;
+      if(ix < 0 || iz < 0 || ix >= RT.nx || iz >= RT.nz || G.block[iz*RT.nx + ix]) continue;
+      const d = dx*dx + dz*dz; if(d < bd){ bd = d; best = [ix, iz]; }
+    }
+    if(best) return best;
+  }
+  return [sx, sz];
+}
+function astar(s, t){
+  const G = routeGrid(), N = RT.nx*RT.nz, nx = RT.nx;
+  const g = new Float32Array(N).fill(Infinity), came = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
+  const si = s[1]*nx + s[0], ti = t[1]*nx + t[0];
+  const H = i => { const dx = Math.abs(i % nx - t[0]), dz = Math.abs(((i / nx) | 0) - t[1]); return (Math.max(dx, dz) + 0.414*Math.min(dx, dz)); };
+  const heap = [], push = (f, i) => { heap.push([f, i]); let k = heap.length - 1; while(k){ const q = (k - 1) >> 1; if(heap[q][0] <= heap[k][0]) break; [heap[q], heap[k]] = [heap[k], heap[q]]; k = q; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if(heap.length){ heap[0] = last; let k = 0; for(;;){ const l = 2*k + 1, r = l + 1; let m = k; if(l < heap.length && heap[l][0] < heap[m][0]) m = l; if(r < heap.length && heap[r][0] < heap[m][0]) m = r; if(m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
+  g[si] = 0; push(H(si), si);
+  const D = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+  while(heap.length){
+    const [, i] = pop();
+    if(closed[i]) continue; closed[i] = 1;
+    if(i === ti) break;
+    const ix = i % nx, iz = (i / nx) | 0;
+    for(const [dx, dz, c] of D){
+      const jx = ix + dx, jz = iz + dz;
+      if(jx < 0 || jz < 0 || jx >= nx || jz >= RT.nz) continue;
+      const j = jz*nx + jx;
+      if(closed[j] || (G.block[j] && j !== ti)) continue;
+      const ng = g[i] + c*(1 + G.near[j] + G.used[j]);
+      if(ng < g[j]){ g[j] = ng; came[j] = i; push(ng + H(j), j); }
+    }
+  }
+  if(came[ti] < 0 && si !== ti) return [s, t];
+  const out = []; for(let i = ti; i >= 0; i = came[i]){ out.push([i % nx, (i / nx) | 0]); if(i === si) break; }
+  return out.reverse();
+}
+function losFree(a, b){
+  const G = routeGrid(), [ax, az] = rcPos(...a), [bx, bz] = rcPos(...b);
+  const n = Math.ceil(Math.hypot(bx - ax, bz - az)/(RT.h*0.5));
+  for(let k = 1; k < n; k++){
+    const [ix, iz] = rcIdx(ax + (bx - ax)*k/n, az + (bz - az)*k/n), i = iz*RT.nx + ix;
+    if(G.block[i] || G.used[i] > 0.5 || G.near[i] > 0.35) return false;
+  }
+  return true;
+}
+// grid path -> smoothed floor points (string-pulled, then resampled)
+function floorPath(s, t, y){
+  const raw = astar(s, t), keep = [raw[0]];
+  let i = 0;
+  while(i < raw.length - 1){
+    let j = raw.length - 1;
+    while(j > i + 1 && !losFree(raw[i], raw[j])) j--;
+    keep.push(raw[j]); i = j;
+  }
+  const pts = [];
+  keep.forEach((c, k) => {
+    const [x, z] = rcPos(...c);
+    if(k){
+      const [px, pz] = rcPos(...keep[k-1]), d = Math.hypot(x - px, z - pz), n = Math.floor(d/1.6);
+      for(let q = 1; q <= n; q++) pts.push(new THREE.Vector3(px + (x - px)*q/(n + 1), y, pz + (z - pz)*q/(n + 1)));
+    }
+    pts.push(new THREE.Vector3(x, y, z));
+  });
+  return {pts, cells: raw};
+}
+// each cable adds a little cost along its path (once per cell, capped), so later cables run beside it
+// but a busy gap between two pieces of equipment is still cheaper than a long detour
+function markUsed(cells){
+  const G = routeGrid(), mine = new Set();
+  for(const [ix, iz] of cells) for(let dz = -1; dz <= 1; dz++) for(let dx = -1; dx <= 1; dx++){
+    const jx = ix + dx, jz = iz + dz; if(jx < 0 || jz < 0 || jx >= RT.nx || jz >= RT.nz) continue;
+    mine.add(jz*RT.nx + jx);
+  }
+  for(const i of mine) G.used[i] = Math.min(0.9, G.used[i] + 0.35);
+}
+// end = {p: point where the cable leaves the connector, n: outward normal}
+function endRun(end, out, y){
+  const E = end.p.clone().addScaledVector(end.n, out);
+  const c = freeCell(E.x, E.z), [fx, fz] = rcPos(...c);
+  const pts = [end.p.clone(), E];
+  const far = Math.hypot(fx - E.x, fz - E.z);
+  if(E.y > y + 0.3){
+    if(far > 0.35) pts.push(new THREE.Vector3(fx, E.y, fz));
+    pts.push(new THREE.Vector3(fx, y + Math.min(0.5, (E.y - y)*0.3), fz));
+  }
+  return {pts, cell: c, floor: new THREE.Vector3(fx, y, fz)};
+}
+function routeCable(A, B, opt){
+  const y = opt.r + 0.012 + (opt.lift || 0);
+  const ra = endRun(A, opt.out, y), rb = B.floorOnly ? {pts: [], cell: freeCell(B.p.x, B.p.z)} : endRun(B, opt.out, y);
+  const fp = floorPath(ra.cell, rb.cell, y);
+  markUsed(fp.cells);
+  return [...ra.pts, ...fp.pts, ...rb.pts.reverse()];
+}
+function cableTube(points, color, r, ud, group, segs){
+  const dedup = points.filter((p, i) => !i || p.distanceTo(points[i-1]) > 0.02);
+  const curve = new THREE.CatmullRomCurve3(dedup, false, 'centripetal');
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, segs || Math.max(40, Math.round(curve.getLength()*6)), r, 8, false), mat(color, {roughness:.5}));
+  m.castShadow = true; Object.assign(m.userData, ud); group.add(m); return m;
+}
+function freeEnd(p, dir, id){
+  const c = cyl(0.17, 0.17, 0.55, 0x9aa0a6, 12, {metalness:.6});
+  c.quaternion.setFromUnitVectors(UP, dir.clone().setY(0).normalize()); c.position.copy(p); c.userData.hose = id; hoseGroup.add(c);
+}
+function freeSpot(x, z){ const [fx, fz] = rcPos(...freeCell(clamp(x, RT.x0 + 1, RT.x1 - 1), clamp(z, RT.z0 + 1, RT.z1 - 1))); return new THREE.Vector3(fx, 0, fz); }
+
+function rebuildCables(){
+  disposeGroup(leadGroup); disposeGroup(hoseGroup); disposeGroup(p04CableGroup);
+  const G = routeGrid(); G.used.fill(0);
+  let lift = 0; const nextLift = () => (lift = (lift + 0.013) % 0.08);
+  // ---- hoses
+  for(const k in HOSES){
+    const ends = S.hoses[k].map(e => e ? PMAP[e] : null);
+    const att = ends.filter(Boolean);
+    coilMeshes[k].visible = att.length === 0;
+    if(!att.length) continue;
+    const col = HOSES[k].color, R = 0.1, opt = {r: R, out: 0.7, lift: nextLift()};
+    for(const p of att){
+      const c = cyl(0.25, 0.25, 0.55, 0x9aa0a6, 14, {metalness:.6, roughness:.3});
+      c.quaternion.setFromUnitVectors(UP, p.normal);
+      c.position.copy(p.tip).addScaledVector(p.normal, 0.05);
+      c.userData.hose = k; hoseGroup.add(c);
+    }
+    const tips = att.map(p => ({p: p.tip.clone().addScaledVector(p.normal, 0.32), n: p.normal}));
+    if(HOSES[k].ends === 2){
+      if(tips.length === 2) cableTube(routeCable(tips[0], tips[1], opt), col, R, {hose:k}, hoseGroup);
+      else {
+        const f0 = endRun(tips[0], opt.out, 0).floor, free = freeSpot(f0.x + 1.6, f0.z + 2.0);
+        const pts = routeCable(tips[0], {p: free, floorOnly: true}, opt);
+        cableTube(pts, col, R, {hose:k}, hoseGroup);
+        freeEnd(pts[pts.length - 1].clone().setY(0.17), pts[pts.length - 1].clone().sub(pts[pts.length - 2]), k);
+      }
+    } else {
+      // tee on the bench where the legs meet
+      const floors = tips.map(t => endRun(t, opt.out, 0).floor);
+      const c = floors.reduce((a, f) => a.add(f), new THREE.Vector3()).multiplyScalar(1/floors.length);
+      const T = freeSpot(c.x + (tips.length === 1 ? 1.4 : 0), c.z + (tips.length === 1 ? 1.4 : 0.6));
+      const y = R + 0.012 + opt.lift; T.y = y;
+      const legs = tips.map(t => routeCable(t, {p: T, floorOnly: true}, opt));
+      legs.forEach(pts => cableTube(pts, col, R, {hose:k}, hoseGroup));
+      for(let i = tips.length; i < 3; i++){
+        const free = freeSpot(T.x + (i === 2 ? 1.6 : -1.6), T.z + 1.3); free.y = y;
+        const fp = floorPath(freeCell(T.x, T.z), freeCell(free.x, free.z), y); markUsed(fp.cells);
+        const pts = [T.clone(), ...fp.pts];
+        cableTube(pts, col, R, {hose:k}, hoseGroup);
+        freeEnd(pts[pts.length - 1].clone().setY(0.17), pts[pts.length - 1].clone().sub(pts[Math.max(0, pts.length - 2)]), k);
+      }
+      const d = legs[0].length > 1 ? legs[0][legs[0].length - 1].clone().sub(legs[0][legs[0].length - 2]) : new THREE.Vector3(1, 0, 0);
+      const tee = cyl(0.24, 0.24, 0.7, 0xc79a3a, 10, {metalness:.6, roughness:.3});
+      tee.quaternion.setFromUnitVectors(UP, d.setY(0).lengthSq() ? d.normalize() : new THREE.Vector3(1, 0, 0));
+      tee.position.copy(T).setY(0.24); tee.userData.hose = k; hoseGroup.add(tee);
+    }
+  }
+  // ---- P04 cable
+  {
+    const A = {p: SOCKP04.pos.clone(), n: SOCKP04.normal}, opt = {r: 0.07, out: 0.6, lift: nextLift()};
+    if(S.p04.cable){
+      const B = SOCK754.pos.clone(), nb = SOCK754.normal;
+      const plugTip = B.clone().addScaledVector(nb, 0.75);
+      cableTube(routeCable(A, {p: plugTip, n: nb}, opt), 0x1d2024, 0.07, {p04cable: true}, p04CableGroup);
+      const plug = cyl(0.17, 0.17, 0.5, 0xc9cdd1, 18, {metalness:.8, roughness:.25});
+      plug.quaternion.setFromUnitVectors(UP, nb); plug.position.copy(B).addScaledVector(nb, 0.25); plug.userData.p04cable = true; p04CableGroup.add(plug);
+      const boot = cyl(0.12, 0.17, 0.3, 0x1d2024, 14);
+      boot.quaternion.setFromUnitVectors(UP, nb); boot.position.copy(B).addScaledVector(nb, 0.6); boot.userData.p04cable = true; p04CableGroup.add(boot);
+    } else {
+      const f0 = endRun(A, opt.out, 0).floor, end = freeSpot(f0.x + 0.8, f0.z - 1.2);
+      const pts = routeCable(A, {p: end, floorOnly: true}, opt);
+      cableTube(pts, 0x1d2024, 0.07, {p04cable: true}, p04CableGroup);
+      const e = pts[pts.length - 1], dir = e.clone().sub(pts[pts.length - 2]).setY(0).normalize();
+      const plug = cyl(0.17, 0.17, 0.5, 0xc9cdd1, 18, {metalness:.8, roughness:.25});
+      plug.quaternion.setFromUnitVectors(UP, dir); plug.position.copy(e).addScaledVector(dir, 0.25).setY(0.17); plug.userData.p04cable = true; p04CableGroup.add(plug);
+    }
+  }
+  // ---- banana leads (plugs stack on a jack, cable leaves from the top plug)
   const endPts = {}, counts = {};
   for(const L of S.leads){
     for(const end of ['a','b']){
@@ -998,89 +1419,37 @@ function rebuildLeads(){
     }
   }
   for(const L of S.leads){
-    const A = endPts[L.id+'a'], B = endPts[L.id+'b'];
-    const d = A.p.distanceTo(B.p);
-    const out = Math.min(1.4, 0.45 + d*0.08);
-    const a1 = A.p.clone().addScaledVector(A.n, out), b1 = B.p.clone().addScaledVector(B.n, out);
-    const mid = a1.clone().add(b1).multiplyScalar(0.5);
-    mid.z += Math.min(2.4, 0.4 + d*0.12);
-    mid.y = Math.max(0.12, mid.y - Math.min(1.9, 0.25 + d*0.1));
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([A.p, a1, mid, b1, B.p]), 44, 0.055, 8, false), mat(LEAD_COLORS[L.color], {roughness:.45}));
-    tube.castShadow = true; tube.userData = {lead:L.id};
-    leadGroup.add(tube);
+    const pts = routeCable(endPts[L.id+'a'], endPts[L.id+'b'], {r: 0.055, out: 0.45, lift: nextLift()});
+    cableTube(pts, LEAD_COLORS[L.color], 0.055, {lead: L.id}, leadGroup);
   }
+  setCableHL(cableHL);
 }
-function hoseTube(points, color, id, r=0.1){
-  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 56, r, 8, false), mat(color, {roughness:.5}));
-  m.castShadow = true; m.userData.hose = id; hoseGroup.add(m); return m;
+function rebuildLeads(){ rebuildCables(); }
+function rebuildHoses(){ rebuildCables(); }
+function rebuildP04Cable(){ if(S.leads && S.hoses) rebuildCables(); }
+
+// hover highlight so you can follow a cable from end to end
+let cableHL = null;
+function setCableHL(key){
+  cableHL = key;
+  for(const grp of [leadGroup, hoseGroup, p04CableGroup]) grp.children.forEach(m => {
+    if(!m.material || !m.material.emissive) return;
+    const u = m.userData, on = key && ((key.lead != null && u.lead === key.lead) || (key.hose && u.hose === key.hose) || (key.p04 && u.p04cable));
+    m.material.emissive.setHex(on ? 0x3a6fd8 : 0x000000);
+    m.material.emissiveIntensity = on ? 0.55 : 1;
+  });
 }
-function dropPt(a, b){
-  const m = a.clone().add(b).multiplyScalar(0.5), d = a.distanceTo(b);
-  m.y = Math.max(0.22, Math.min(a.y, b.y) - Math.min(3.2, 0.3 + d*0.12));
-  m.z += Math.min(2.2, 0.3 + d*0.07);
-  return m;
-}
-function freeEnd(p, id){
-  const c = cyl(0.17, 0.17, 0.55, 0x9aa0a6, 12, {metalness:.6}); c.rotation.z = Math.PI/2; c.position.copy(p); c.userData.hose = id; hoseGroup.add(c);
-}
-function rebuildHoses(){
-  disposeGroup(hoseGroup);
-  for(const k in HOSES){
-    const ends = S.hoses[k].map(e => e ? PMAP[e] : null);
-    const att = ends.filter(Boolean);
-    coilMeshes[k].visible = att.length === 0;
-    if(!att.length) continue;
-    const col = HOSES[k].color;
-    for(const p of att){
-      const c = cyl(0.25, 0.25, 0.55, 0x9aa0a6, 14, {metalness:.6, roughness:.3});
-      c.quaternion.setFromUnitVectors(UP, p.normal);
-      c.position.copy(p.tip).addScaledVector(p.normal, 0.05);
-      c.userData.hose = k; hoseGroup.add(c);
-    }
-    const tips = att.map(p => ({p: p.tip.clone().addScaledVector(p.normal, 0.32), n: p.normal}));
-    if(HOSES[k].ends === 2){
-      const A = tips[0], a1 = A.p.clone().addScaledVector(A.n, 1.0);
-      if(tips.length === 2){
-        const B = tips[1], b1 = B.p.clone().addScaledVector(B.n, 1.0);
-        hoseTube([A.p, a1, dropPt(a1, b1), b1, B.p], col, k);
-      } else {
-        const free = new THREE.Vector3(a1.x + 1.4, 0.17, clamp(a1.z + 2.2, -7, 9));
-        hoseTube([A.p, a1, dropPt(a1, free), free], col, k);
-        freeEnd(free, k);
-      }
-    } else {
-      const c = tips.reduce((s, t) => s.add(t.p), new THREE.Vector3()).multiplyScalar(1/tips.length);
-      const T = new THREE.Vector3(c.x + (tips.length === 1 ? 1.2 : 0), 0.24, clamp(c.z + 1.6, -6.5, 8.5));
-      const tee = cyl(0.24, 0.24, 0.7, 0xc79a3a, 10, {metalness:.6, roughness:.3}); tee.rotation.z = Math.PI/2; tee.position.copy(T); tee.userData.hose = k; hoseGroup.add(tee);
-      for(const t of tips){
-        const a1 = t.p.clone().addScaledVector(t.n, 1.0);
-        hoseTube([t.p, a1, dropPt(a1, T), T], col, k);
-      }
-      for(let i = tips.length; i < 3; i++){
-        const free = new THREE.Vector3(T.x + (i === 2 ? 1.5 : -1.5), 0.17, T.z + 1.1);
-        hoseTube([T, T.clone().lerp(free, 0.5).setY(0.16), free], col, k);
-        freeEnd(free, k);
-      }
-    }
+function cableDesc(u){
+  if(u.lead != null){
+    const L = S.leads.find(x => x.id === u.lead); if(!L) return '';
+    return `${L.color === 'red' ? 'Red' : 'Black'} lead: ${JMAP[L.a].label} ↔ ${JMAP[L.b].label}`;
   }
-}
-function rebuildP04Cable(){
-  disposeGroup(p04CableGroup);
-  const A = SOCKP04.pos.clone(), n = SOCKP04.normal;
-  let pts;
-  if(S.p04.cable){
-    const B = SOCK754.pos.clone();
-    const a1 = A.clone().addScaledVector(n, 0.8), b1 = B.clone().add(new THREE.Vector3(0, 0.9, 0));
-    const mid = a1.clone().add(b1).multiplyScalar(0.5); mid.y = Math.max(0.15, Math.min(a1.y, b1.y) - 0.6); mid.z -= 1.6;
-    pts = [A, a1, mid, b1, B];
-    const plug = cyl(0.22, 0.22, 0.45, 0x1d2024, 14); plug.position.copy(B).add(new THREE.Vector3(0, 0.2, 0)); plug.userData.p04cable = true; p04CableGroup.add(plug);
-  } else {
-    const end = A.clone().addScaledVector(n, 2.2); end.y = 0.14; end.x += 0.7;
-    pts = [A, A.clone().addScaledVector(n, 0.8).setY(0.4), end];
-    const plug = cyl(0.22, 0.22, 0.5, 0x1d2024, 14); plug.rotation.x = Math.PI/2; plug.position.copy(end); plug.userData.p04cable = true; p04CableGroup.add(plug);
+  if(u.hose){
+    const ends = S.hoses[u.hose].filter(Boolean).map(id => PMAP[id].label.replace(/ \(.*\)| —.*/g, ''));
+    const free = S.hoses[u.hose].filter(e => !e).length;
+    return `${HOSES[u.hose].name}: ${ends.join(' ↔ ')}${free ? ` (+${free} open end${free > 1 ? 's' : ''})` : ''}`;
   }
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.07, 8, false), mat(0x1d2024, {roughness:.6}));
-  tube.userData.p04cable = true; tube.castShadow = true; p04CableGroup.add(tube);
+  return '';
 }
 
 // ================= pneumatic network =================
@@ -1105,6 +1474,8 @@ function hoseOf(port){
 function solvePneu(){
   const {f, U} = uf(PNODES);
   for(const k in S.hoses) for(const e of S.hoses[k]) if(e) U('hose:'+k, e);
+  // a hose in use with an unplugged end is open to atmosphere at that end
+  for(const k in S.hoses) if(S.hoses[k].some(Boolean) && S.hoses[k].some(e => !e)) U('hose:'+k, 'ATM');
   const att = attachedPorts();
   // unplugged gauge / module / manifold ports are open to atmosphere; regulator outlets self-seal
   for(const p of ['G1','G2','G3','G4','P04H','P04L','MH','ML']) if(!att.has(p)) U(p, 'ATM');
@@ -1130,7 +1501,7 @@ function solvePneu(){
     for(const n of g) S.P[n] = p;
   }
   S.P.ATM = 0;
-  if(S.venting && !S._wasVenting) toast('Air is venting to atmosphere: a regulator is connected to an open vent or port.', 'bad');
+  if(S.venting && !S._wasVenting) toast('Air is venting to atmosphere: a regulator is connected to an open vent, port or hose end.', 'bad');
   S._wasVenting = S.venting;
   const pm = S.P.P04H - S.P.P04L;
   if(pm > P04_MAX + 0.05 && !S.p04.over){
@@ -1970,7 +2341,6 @@ function updateHud(){
   $('p04State').textContent = S.p04.cable ? `P04 connected · S/N ${S.ids.p04}` : 'P04 not connected';
   $('p04Btn').textContent = S.p04.cable ? 'Disconnect P04 cable' : 'Connect P04 cable to 754';
   $('hartState').textContent = !S.h.on ? 'off' : isOnline() ? (S.elec.hart ? 'online · ' + S.tx.cfg.tag : 'comm lost') : 'on · offline';
-  $('hartBtn').classList.toggle('on', !$('hartDock').hidden);
   $('sheetBtn').classList.toggle('on', S.sheetOpen);
   updateHighlights();
 }
@@ -2335,15 +2705,15 @@ const PSTEPS = [
     <div class="spec"><ol><li><b>Red</b>: 754 <b>mA</b> jack → 3051 <b>+</b></li><li><b>Black</b>: 3051 <b>−</b> → 754 <b>COM</b> (measure side)</li></ol></div><p class="hint">Pick a lead colour on the right, then click two jacks. Blue rings show where to plug in.</p>`, check: () => S.elec.fwd},
   {t:'Connect the 475 in parallel', jacks:['h_p','h_n'], body: () => `<p class="small">The communicator goes <b>across</b> the transmitter terminals. Banana plugs stack, so you can plug onto the 3051 jacks that already have leads.</p>
     <div class="spec"><ol><li><b>Red</b>: 475 + → 3051 +</li><li><b>Black</b>: 475 − → 3051 −</li></ol></div><p class="hint">The 754's internal 250 Ω HART resistor gives the loop enough resistance for HART.</p>`, check: () => S.elec.across},
-  {t:'Connect the P04 to the 754', body: () => `<p class="small">Plug the 700P04 module cable into the pressure-module port on the <b>top right</b> of the 754. Click the black socket on the back of the P04, or use the button under the 754 in the right panel.</p>`, check: () => S.p04.cable},
+  {t:'Connect the P04 to the 754', body: () => `<p class="small">Plug the 700P04 module cable into the pressure-module port on the <b>right side</b> of the 754 (the <b>lower</b> of the two sockets near the top). Click the cable exit on the back of the P04, the lower socket on the 754, or use the button under the 754 in the right panel.</p>`, check: () => S.p04.cable},
   {t:'Pneumatic hook-up', ports:['REG','P04H','MH'], body: () => `<p class="small">Use a <b>3-ended hose</b> to tee one bench regulator to the P04 <b>H</b> port and the 3051 manifold <b>H</b> inlet.</p>
-    <div class="spec"><ul><li>Pick a 0–15 psi regulator (R2/R3). The URV is only ${(S.sc.urv/PSI).toFixed(2)} psi, so it gives finer control.</li><li>Choose the 3-ended hose on the right, then click the three ports.</li><li>Leave the P04 <b>L</b> port and the manifold <b>L</b> inlet open to atmosphere.</li></ul></div>`, check: pneuOK},
+    <div class="spec"><ul><li>Pick a 0–15 psi regulator (R2/R3). The URV is only ${(S.sc.urv/PSI).toFixed(2)} psi, so it gives finer control.</li><li>Choose the 3-ended hose on the right, then click the three ports.</li><li>Leave the P04 <b>L</b> port and the manifold <b>L</b> inlet open to atmosphere: unplugged, or on a hose whose other end is open.</li></ul></div>`, check: pneuOK},
   {t:'Set the 5-valve manifold', body: () => `<p class="small">For a dry-leg calibration, pressure goes to the <b>high side</b> and the <b>low side is vented</b>.</p>
-    <div class="spec"><ul><li>H block: <b>open</b> · H vent: <b>closed</b></li><li>Equalizer: <b>closed</b></li><li>L side vented: open the <b>L vent</b>, or open the L block with the L inlet unplugged</li></ul></div><p class="hint">Click the valve handles in 3D or the buttons on the right. The manifold came with the equalizer open and the blocks closed.</p>`, check: manifoldOK},
+    <div class="spec"><ul><li>H block: <b>open</b> · H vent: <b>closed</b></li><li>Equalizer: <b>closed</b></li><li>L side vented: open the <b>L vent</b>, or open the L block with the L inlet unplugged (or on an open-ended hose)</li></ul></div><p class="hint">Click the valve handles in 3D or the buttons on the right. The manifold came with the equalizer open and the blocks closed.</p>`, check: manifoldOK},
   {t:'Power the 754 & enable loop power', body: () => `<div class="spec"><ol><li>Press <b>⏻</b>.</li><li>Press <b>SETUP</b>. Set <b>Loop Power → Enabled</b> (▲▼ then ENTER). Leave the HART resistor On.</li><li>Set <b>Pressure Units → inH2O</b>, then <b>F4 Done</b>.</li><li>Make sure the measure function is <b>mA</b>. The display should read about ${(txExpected(S.tx, 0, S.tx.cfg)).toFixed(1)} mA.</li></ol></div>`, check: () => S.f.on && S.f.loop && S.f.units === 'inH2O' && S.elec.powered},
   {t:'Split screen & zero the P04', body: () => `<div class="spec"><ol><li>Press <b>MEAS/SOURCE</b> until you see SOURCE. Press <b>◎ P</b> (pressure).</li><li>Press <b>MEAS/SOURCE</b> again for the <b>MEASURE/SOURCE</b> split: mA on top, "H2O below.</li><li>With <b>no pressure applied</b> (regulator at 0), press <b>CLEAR (ZERO)</b>.</li></ol></div><p class="hint">If you zero the module with pressure on it, every reading after that will be off by that amount.</p>`, check: () => S.f.mode === 'measrc' && S.f.measFn === 'mA' && S.f.srcFn === 'P' && S.p04.zeroed && !S.p04.zeroBad},
   {t:'Configure the 3051 with the 475', body: () => `<div class="spec"><ol><li>Open the 475 and press <b>⏻</b>, then <b>HART Application</b>. It goes online.</li><li><b>Configure → Manual Setup → Process Variable</b>: Units = <b>inH2O</b>, Damping = <b>${S.sc.damp}</b>, Transfer Function = <b>Linear</b></li><li><b>Analog Output</b>: LRV = <b>${S.sc.lrv.toFixed(1)}</b>, URV = <b>${S.sc.urv.toFixed(1)}</b></li><li><b>Device Information</b>: Tag = <b>${S.sc.tag}</b></li><li>Press <b>SEND</b>, then OK through the warnings.</li></ol></div><p class="hint">Edited values show in orange until you press SEND.</p>
-    <div class="row"><button class="btn sm primary" data-open-475>Open 475</button></div>`, check: configOK},
+    <div class="row"><button class="btn sm primary" data-open-475>Show 475 in right panel</button></div>`, check: configOK},
   {t:'Fill in the test points', body: () => `<p class="small">Columns 2–4 for all 10 rows. Rows 1–5 go upscale (0 → 100 %) and rows 6–10 go downscale.</p>
     <div class="spec">Input: <b>${S.sc.pts.map(x => x.toFixed(1)).join(' · ')}</b> "W.C.<br>Output: <b>4.000 · 8.000 · 12.000 · 16.000 · 20.000</b> mA<br>Allowable: <b>±${S.sc.allow.toFixed(3)}</b> mA</div>
     <div class="row"><button class="btn sm primary" data-open-sheet>Open calibration sheet</button></div>`,
@@ -2467,7 +2837,7 @@ function renderGuide(){
   bind('fNew', () => start('exam'));
   g.querySelectorAll('[data-calc]').forEach(x => x.oninput = () => { S.calc[x.dataset.calc] = x.value; });
   g.querySelectorAll('[data-open-sheet]').forEach(x => x.onclick = () => toggleSheet(true));
-  g.querySelectorAll('[data-open-475]').forEach(x => x.onclick = () => showHart(true));
+  g.querySelectorAll('[data-open-475]').forEach(x => x.onclick = () => showHart());
   updateStepState();
 }
 function renderDock(){
@@ -2628,9 +2998,10 @@ function toggleP04(){
   rebuildP04Cable(); recompute();
   toast(S.p04.cable ? 'P04 module connected to the 754.' : 'P04 module disconnected.');
 }
-function showHart(on){
-  $('hartDock').hidden = on === undefined ? !$('hartDock').hidden : !on;
-  draw475(); updateHud();
+function showHart(){
+  const sec = $('hartSec'); if(sec.classList.contains('collapsed')) sec.querySelector('.lbl.tog').click();
+  sec.scrollIntoView({behavior:'smooth', block:'nearest'});
+  draw475();
 }
 
 // raycasting, clicks, hover, wheel
@@ -2662,7 +3033,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   if(u.p04cable) return toggleP04();
   if(u.gauge){ if(GAUGES[u.gauge].kind === 'digital'){ S.dg[u.gauge] = DG_UNITS[(DG_UNITS.indexOf(S.dg[u.gauge]) + 1) % DG_UNITS.length]; recompute(); toast(`${GAUGES[u.gauge].name} → ${S.dg[u.gauge]}`); } return; }
   if(u.dev === 'f754') return goView('f754');
-  if(u.dev === 'h475'){ showHart(true); return; }
+  if(u.dev === 'h475'){ showHart(); return; }
   if(u.dev === 'sheet') return toggleSheet(true);
   if(u.dev === 'nameplate' || u.dev === 'tx') return toast(`ROSEMOUNT ${S.ids.model} · S/N ${S.ids.tx} · −250 to 250 inH2O · 4–20 mA HART`);
   if(u.dev === 'p04') return toast(`Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04} · ±0.05 % FS`);
@@ -2672,7 +3043,7 @@ renderer.domElement.addEventListener('pointermove', e => {
   const tip = $('tip');
   const o = pick(e);
   const r = host.getBoundingClientRect();
-  let txt = '', cur = '';
+  let txt = '', cur = '', hl = null;
   hoverKnob = null;
   if(o){
     const u = o.userData;
@@ -2682,21 +3053,22 @@ renderer.domElement.addEventListener('pointermove', e => {
     else if(u.port){ const k = hoseOf(u.port); txt = `${PMAP[u.port].label}${k ? ` · ${HOSES[k].name}` : ''} · ${(S.P[u.port]*1 || 0).toFixed(2)} psi`; cur = 'pointer'; }
     else if(u.gauge){ txt = GAUGES[u.gauge].name; cur = GAUGES[u.gauge].kind === 'digital' ? 'pointer' : ''; }
     else if(u.hoseCoil){ txt = `${HOSES[u.hoseCoil].name} (click to pick up)`; cur = 'pointer'; }
-    else if(u.hose){ txt = HOSES[u.hose].name + (S.tool === 'remove' ? ' · click to coil it up' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; }
-    else if(u.lead){ txt = S.tool === 'remove' ? 'Unplug this lead' : 'Banana lead'; cur = S.tool === 'remove' ? 'pointer' : ''; }
-    else if(u.p04cable){ txt = S.p04.cable ? 'P04 cable (click to disconnect)' : 'P04 module cable (click to connect to the 754)'; cur = 'pointer'; }
+    else if(u.hose){ txt = cableDesc(u) + (S.tool === 'remove' ? ' · click to coil it up' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; hl = {hose: u.hose}; }
+    else if(u.lead){ txt = cableDesc(u) + (S.tool === 'remove' ? ' · click to unplug' : ''); cur = S.tool === 'remove' ? 'pointer' : ''; hl = {lead: u.lead}; }
+    else if(u.p04cable){ txt = S.p04.cable ? 'P04 cable → 754 pressure-module port (click to disconnect)' : 'P04 module cable (click to connect to the 754)'; cur = 'pointer'; hl = {p04: true}; }
     else if(u.dev === 'f754'){ txt = `Fluke 754 DPC · S/N ${S.ids.f754} (use the keypad in the right panel)`; cur = 'pointer'; }
-    else if(u.dev === 'h475'){ txt = 'Emerson 475 Field Communicator (click to open)'; cur = 'pointer'; }
+    else if(u.dev === 'h475'){ txt = 'Emerson 475 Field Communicator (use the keypad in the right panel)'; cur = 'pointer'; }
     else if(u.dev === 'sheet'){ txt = 'Calibration sheet (click to open)'; cur = 'pointer'; }
     else if(u.dev === 'nameplate' || u.dev === 'tx'){ txt = `Rosemount ${S.ids.model} · S/N ${S.ids.tx}`; }
     else if(u.dev === 'p04'){ txt = `Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04}`; }
   }
   controls.enableZoom = !hoverKnob;
+  if(JSON.stringify(hl) !== JSON.stringify(cableHL)) setCableHL(hl);
   if(txt){ tip.hidden = false; tip.textContent = txt; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; }
   else tip.hidden = true;
   renderer.domElement.style.cursor = cur;
 });
-renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; controls.enableZoom = true; });
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; controls.enableZoom = true; if(cableHL) setCableHL(null); });
 renderer.domElement.addEventListener('wheel', e => {
   if(!hoverKnob || !S.mode) return;
   e.preventDefault();
@@ -2706,6 +3078,23 @@ renderer.domElement.addEventListener('wheel', e => {
 }, {passive:false});
 
 // right-panel bindings
+{ // collapsible sections (state remembered per browser)
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('inst202.secs') || '{}'); } catch(e){}
+  document.querySelectorAll('#inst .lbl.tog').forEach(l => {
+    const sec = l.parentElement, k = l.dataset.sec;
+    if(saved[k]) sec.classList.add('collapsed');
+    l.setAttribute('role', 'button'); l.tabIndex = 0;
+    const flip = () => {
+      sec.classList.toggle('collapsed'); saved[k] = sec.classList.contains('collapsed');
+      try { localStorage.setItem('inst202.secs', JSON.stringify(saved)); } catch(e){}
+      l.setAttribute('aria-expanded', String(!saved[k]));
+    };
+    l.setAttribute('aria-expanded', String(!saved[k]));
+    l.addEventListener('click', e => { if(e.target.closest('button,input,a')) return; flip(); });
+    l.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
+  });
+}
 document.querySelectorAll('#inst .tool').forEach(b => b.onclick = () => {
   S.tool = b.dataset.tool; S.pending = null;
   if(b.dataset.c) S.color = b.dataset.c;
@@ -2724,9 +3113,6 @@ $('regNudge').innerHTML = [-1, -0.1, -0.01, -0.001, 0.001, 0.01, 0.1, 1].map(d =
 $('regNudge').querySelectorAll('button').forEach(b => b.onclick = () => setReg(S.regSel, S.reg[S.regSel] + parseFloat(b.dataset.d)));
 document.querySelectorAll('.fk').forEach(b => b.onclick = () => f754Key(b.dataset.k));
 $('p04Btn').onclick = toggleP04;
-$('hartOpen').onclick = () => showHart(true);
-$('hartBtn').onclick = () => showHart();
-$('hartClose').onclick = () => showHart(false);
 $('sheetBtn').onclick = () => toggleSheet();
 $('callBtn').onclick = onCallInstructor;
 $('menuBtn').onclick = () => { $('startOv').hidden = false; };
@@ -2738,13 +3124,6 @@ $('c475').addEventListener('click', e => {
   const hit = S.h.hits.find(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
   if(hit) hit.fn();
 });
-{ // drag the 475 window
-  const head = $('hartHead'), dock = $('hartDock');
-  let drag = null;
-  head.addEventListener('pointerdown', e => { if(e.target.tagName === 'BUTTON') return; const r = dock.getBoundingClientRect(); drag = [e.clientX - r.left, e.clientY - r.top]; head.setPointerCapture(e.pointerId); });
-  head.addEventListener('pointermove', e => { if(!drag) return; const a = $('app').getBoundingClientRect(); dock.style.left = clamp(e.clientX - a.left - drag[0], 0, a.width - 60) + 'px'; dock.style.top = clamp(e.clientY - a.top - drag[1], 0, a.height - 60) + 'px'; dock.style.bottom = 'auto'; });
-  head.addEventListener('pointerup', () => drag = null);
-}
 $('goPractice').onclick = () => start('practice');
 $('goExam').onclick = () => start('exam');
 $('goSandbox').onclick = () => start('sandbox');
@@ -2803,7 +3182,6 @@ function start(mode, sc){
   $('resultOv').hidden = true;
   $('guide').hidden = false;
   $('dock').hidden = false;
-  showHart(false);
   hEditShow(null);
   drawNameplate(); drawP04Label();
   rebuildLeads(); rebuildHoses(); rebuildP04Cable();

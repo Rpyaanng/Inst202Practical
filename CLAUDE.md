@@ -39,7 +39,7 @@ damping 0.4 s → 34.0–199.5 "W.C., span 165.5, ±1.2 "W.C. = 0.70 % = ±0.112
 - No nodal solver: the loop is a single series circuit, so `evalElec()` uses union-find nets over leads
   (754 `f_ma` → `tx_p`, `tx_n` → `f_mcom`; 475 `h_p`/`h_n` across). `solvePneu()` uses union-find over pneumatic
   nodes (ports, hoses, manifold chambers `HC`/`LC`, `ATM`). Trapped volumes keep their pressure. Unplugged gauge,
-  P04 and manifold ports vent; regulator outlets self-seal.
+  P04 and manifold ports vent, and so does any hose in use with an unplugged end; regulator outlets self-seal.
 - Pneumatic ports: `addPort()` / `PORTS` / `PMAP`, hoses in `S.hoses` (`h2`, `h3a`, `h3b`), `clickPort()`.
 - 3051 model: `makeTx()` gives sensor gain/offset (`sg`, `so`), trim (`tk`, `tc`), D/A (`a`, `b`, `dg`, `dof`), damping
   filter in `txTick()`. As Found errors are designed to be out of tolerance. `S.txAF` snapshot grades As Found.
