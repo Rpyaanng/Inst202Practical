@@ -210,6 +210,16 @@ body.tut-mode .cal input{pointer-events:none}
 .tutbar .trow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tutbar .ttag{font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:#153b7a}
 .tutbar .tvals{font-size:12.5px;color:#1b2127;background:#fff;border:1px solid #d4e1f2;border-radius:4px;padding:6px 9px}
+.expbar{background:#f4f7fb;border:1.5px solid #96bae3;border-radius:5px;padding:8px 11px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.4}
+.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.exp-box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 8px;font-size:11.5px;line-height:1.4}
+.exp-box b{font-family:var(--f-mono);font-weight:600}
+.exp-tbl{width:100%;border-collapse:collapse;font-size:11px;background:#fff;border:1px solid var(--line)}
+.exp-tbl th,.exp-tbl td{border-bottom:1px solid var(--line);padding:2.5px 4px;text-align:center;font-family:var(--f-mono);white-space:nowrap}
+.exp-tbl th{font-family:var(--f-display);text-transform:uppercase;color:var(--muted);background:var(--paper-2);font-size:10.5px}
+.exp-tbl tr.out td{background:#fdeceb;color:var(--bad)}
+.exp-tbl tr.inok td{color:#175933}
+.exp-wrap{overflow-x:auto}
 
 /* dock (practice recording helper) */
 .dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 720px));min-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(20,30,40,.16);max-height:46%;overflow:auto}
@@ -605,7 +615,7 @@ const S = {
   log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
   step: 0, calc: {}, calcOK: false,
   attempts: 0, lastFb: null, fbTitle: '', result: null,
-  t0: 0, examEnd: 0, sheetOpen: false
+  t0: 0, examEnd: 0, sheetOpen: false, showExpected: false
 };
 
 // ================= three.js scene =================
@@ -2222,6 +2232,7 @@ function f754Key(k){
         F.zeroT = Date.now() + 1100;
         if(S.p04.zeroBad) toast('Zeroed with pressure applied! The module now reads low by ' + (applied*PSI).toFixed(1) + ' inH2O.', 'bad');
         else toast('Pressure module zeroed.', 'good');
+        refreshExpected();
       }
       break;
     case 'HART': toast('Use the 475 communicator for HART in this practical.'); break;
@@ -2481,7 +2492,7 @@ function mAbort(){
 const METHOD_TITLES = {zero:'Zero Trim', lower:'Lower Sensor Trim', upper:'Upper Sensor Trim', atrim:'Analog Trim', loopTest:'Loop Test', rangeApply:'Range by Applying Pressure'};
 const WARN = () => ({text:'WARN — Loop should be removed from automatic control.', buttons:[['ABORT', mAbort], ['OK', mNext]]});
 const RETURN = () => ({text:'NOTE — Loop may be returned to automatic control.', buttons:[['OK', mNext]]});
-function markTrim(){ if(!S.log.firstTrimAt) S.log.firstTrimAt = Date.now(); }
+function markTrim(){ if(!S.log.firstTrimAt) S.log.firstTrimAt = Date.now(); refreshExpected(); }
 function numStep(text, onVal){
   return v => ({text, buttons:[['ABORT', mAbort], ['ENTER', () => { const x = parseFloat($('hEdit').value); if(!isFinite(x)){ toast('Enter the value shown on the 754.', 'bad'); return; } onVal(x, v); }]],
     input:{value:'', type:'num', onEnter: () => S.h.dlg.buttons[1][1]()}});
@@ -2855,10 +2866,12 @@ function renderSheet(){
     </div>` : '';
   el.innerHTML = `
     ${tutBar}
-    ${isTut ? '' : `<div class="calhead">
+    ${isTut ? '' : `<div class="calhead"${S.showExpected ? ' style="float:none;margin:0 0 8px"' : ''}>
+      ${S.mode === 'exam' || S.mode === 'sandbox' || S.mode === 'free' ? `<button class="btn sm" id="sheetExpected">${S.showExpected ? 'Hide expected values' : 'Expected values'}</button>` : ''}
       ${S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
       <button class="btn sm primary" id="sheetClose">Back to bench</button>
     </div>`}
+    ${!isTut && S.showExpected ? `<div class="expbar" id="expBar">${expectedValuesHTML(true)}</div>` : ''}
     <div class="calwrap"><div class="calpaper">
     <div class="caltitle">Instrument Calibration Report</div>
     <table class="cal">
@@ -2929,8 +2942,9 @@ function renderSheet(){
     if(stn) stn.onclick = () => advancePractice();
     return;
   }
-  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { if(x.parentNode.classList.contains('pm') && /^\s*(±|\+-|\+\/-)/.test(x.value)) x.value = x.value.replace(/^\s*(±|\+-|\+\/-)\s*/, ''); setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); });
+  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { if(x.parentNode.classList.contains('pm') && /^\s*(±|\+-|\+\/-)/.test(x.value)) x.value = x.value.replace(/^\s*(±|\+-|\+\/-)\s*/, ''); setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); if(S.showExpected && isDW() && /\.in$/.test(x.dataset.k)){ const eb = $('expBar'); if(eb) eb.innerHTML = expectedValuesHTML(true); } });
   el.querySelectorAll('input[type=checkbox]').forEach(x => x.onchange = () => { setPath(x.dataset.k, x.checked); });
+  const se = $('sheetExpected'); if(se) se.onclick = () => { S.showExpected = !S.showExpected; renderSheet(); renderGuide(); };
   const scl = $('sheetClose'); if(scl) scl.onclick = () => toggleSheet(false);
   const sc = $('sheetCheck');
   if(sc) sc.onclick = () => {
@@ -3959,6 +3973,58 @@ function renderPills(){
     $('modeChip').textContent = S.mode === 'sandbox' ? 'Sandbox' : '—';
   }
 }
+function refreshExpected(){
+  if(!S.showExpected) return;
+  const eb = $('expBar'); if(eb) eb.innerHTML = expectedValuesHTML(true);
+  const eg = $('expGuide'); if(eg) eg.innerHTML = expectedValuesHTML(false);
+}
+function expectedValuesHTML(wide=false){
+  const sc = S.sc, trimmed = !!S.log.firstTrimAt;
+  const dwAcc = 0.0005 * sc.urv, dwAcc1 = r1(dwAcc);
+  const h0 = r1(sc.d1 + sc.d2), h1 = r1(h0 + sc.lvl);
+  const rowsHTML = R10.map(i => {
+    const inp = rowInput(i), req = rowReq(i), af = expectedAF(i), e1 = af - req;
+    const al = expectedAL(i), e3 = al - req;
+    const afOut = Math.abs(e1) > sc.allow;
+    const alOk = trimmed && Math.abs(e3) <= sc.allow;
+    return `<tr class="${trimmed ? (alOk ? 'inok' : 'out') : (afOut ? 'out' : '')}">
+      <td>${i+1}</td>
+      <td>${inp.toFixed(1)}</td>
+      <td>${req.toFixed(3)}</td>
+      ${wide ? `<td>±${sc.allow.toFixed(3)}</td>` : ''}
+      <td>${af.toFixed(3)}</td>
+      <td>${fmtSigned(e1, 3)}</td>
+      <td>${trimmed ? al.toFixed(3) : `≈${req.toFixed(3)}`}</td>
+      ${wide ? `<td>${trimmed ? fmtSigned(e3, 3) : '—'}</td>` : ''}
+    </tr>`;
+  }).join('');
+  const eqIn = isDW()
+    ? `Ametek <b>PK II</b> · S/N <b>${S.ids.dwt}</b> · <b>0–300 "W.C.</b> · ±<b>${dwAcc1.toFixed(1)} "W.C.</b> <span class="muted">(0.05 % × ${sc.urv.toFixed(1)} = ${dwAcc.toFixed(3)})</span>`
+    : `Fluke <b>700P04</b> · S/N <b>${S.ids.p04}</b> · <b>0–415.7 "W.C.</b> · ±<b>0.2 "W.C.</b>`;
+  const note = [
+    isDW() ? 'PK II rows use your valid Col 2 whole numbers (or suggested whole numbers if blank).' : null,
+    !isDW() && !S.p04.zeroed ? '700P04 is not zeroed yet — As Found includes current P04 drift.' : null,
+    !trimmed ? 'As Left shows target (≈ Col 3) until you trim the 3051; after trimming it shows the live calibrated output.' : null
+  ].filter(Boolean).join(' ');
+  if(wide){
+    return `<div class="exp-grid">
+      <div class="exp-box"><b>Range &amp; Suppression</b><br>LRV: <b>${sc.lrv.toFixed(1)} "W.C.</b> (${h0.toFixed(1)}×${sc.rd.toFixed(2)}) · <b>Suppression ✓</b><br>URV: <b>${sc.urv.toFixed(1)} "W.C.</b> (${h1.toFixed(1)}×${sc.rd.toFixed(2)})<br>Span: <b>${sc.span.toFixed(1)} "W.C.</b> · Out: <b>4.000–20.000 mA</b></div>
+      <div class="exp-box"><b>Accuracy &amp; 3051 Config</b><br>Tol: ±<b>${sc.tolWC1.toFixed(1)} "W.C.</b> (${sc.tolIn}×${sc.rd.toFixed(2)}=${sc.tolWC.toFixed(3)})<br>Tol %: <b>${sc.tolPct.toFixed(2)} %</b> of <b>Span</b> · Col 4: ±<b>${sc.allow.toFixed(3)} mA</b><br>Tag <b>${sc.tag}</b> · <b>inH2O</b> · Damp <b>${sc.damp} s</b> · <b>Linear</b></div>
+      <div class="exp-box"><b>Equipment &amp; Serials</b><br>3051CD S/N: <b>${S.ids.tx}</b> · Signature: <b>blank</b><br>In: ${eqIn}<br>Out: Fluke <b>754</b> · S/N <b>${S.ids.f754}</b> · <b>4–20.000 mA</b> · ±<b>0.007 mA</b></div>
+    </div>
+    <div class="exp-wrap"><table class="exp-tbl"><thead><tr><th>Row</th><th>Col 2 ("W.C.)</th><th>Col 3 (Req mA)</th><th>Col 4 (Allow)</th><th>Col 5 (As Found)</th><th>Col 6 (Err #1)</th><th>Col 10 (As Left)</th><th>Col 11 (AL Err)</th></tr></thead><tbody>${rowsHTML}</tbody></table></div>
+    ${note ? `<div class="small muted">${note}</div>` : ''}`;
+  }
+  return `<div class="spec" style="display:flex;flex-direction:column;gap:4px">
+    <div>LRV <b>${sc.lrv.toFixed(1)}</b> · URV <b>${sc.urv.toFixed(1)}</b> · Span <b>${sc.span.toFixed(1)}</b> "W.C. <span class="muted">(Suppression ✓)</span></div>
+    <div>Tol ±<b>${sc.tolWC1.toFixed(1)}</b> "W.C. (<b>${sc.tolPct.toFixed(2)} %</b> of Span) · Col 4 ±<b>${sc.allow.toFixed(3)} mA</b></div>
+    <div>3051CD S/N <b>${S.ids.tx}</b> · Tag <b>${sc.tag}</b> · Damp <b>${sc.damp} s</b> · <b>Linear</b></div>
+    <div>In: ${eqIn}</div>
+    <div>Out: Fluke <b>754</b> · S/N <b>${S.ids.f754}</b> · <b>4–20.000 mA</b> · ±<b>0.007 mA</b></div>
+  </div>
+  <div class="exp-wrap"><table class="exp-tbl"><thead><tr><th>#</th><th>Col 2</th><th>Col 3</th><th>AF (5)</th><th>Err (6)</th><th>AL (10)</th></tr></thead><tbody>${rowsHTML}</tbody></table></div>
+  ${note ? `<p class="hint">${note}</p>` : ''}`;
+}
 function renderGuide(){
   const g = $('guide');
   let h = '';
@@ -3981,7 +4047,9 @@ function renderGuide(){
   } else if(S.mode === 'exam'){
     h += `<div class="sec stepcard"><div class="stepno">FINAL PRACTICAL · 90 MIN · 2 CALLS</div><h2>Calibrate ${S.sc.tag}</h2>
       <p class="small">Calculate the range, set up the bench, configure the 3051, take As Found readings, calibrate if needed, take As Left readings and complete the sheet. Leave the signature blank. When you're done, <b>call the instructor</b>.</p>
-      <p class="hint">Do your calculations by hand. The sheet isn't checked until the instructor is called.</p></div>`;
+      <div class="row"><button class="btn sm" id="examAnsBtn">${S.showExpected ? 'Hide expected values' : 'Check expected values'}</button></div>
+      <p class="hint">Do your calculations by hand, or click <b>Check expected values</b> anytime to verify your numbers.</p></div>`;
+    if(S.showExpected) h += `<div class="sec"><div class="lbl">Expected values · ${S.sc.tag}</div><div id="expGuide">${expectedValuesHTML(false)}</div></div>`;
     h += scenarioCard(true);
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${S.lastFb}</div>`;
   } else if(S.mode === 'sandbox' || S.mode === 'free'){
@@ -4003,6 +4071,7 @@ function renderGuide(){
   bind('tutShowSheet', () => tutToggleSheet(false));
   bind('tutRestart', () => applyTutorialState(0));
   bind('toExam', () => start('exam'));
+  bind('examAnsBtn', () => { S.showExpected = !S.showExpected; renderGuide(); if(S.sheetOpen) renderSheet(); });
   bind('sbCheck', () => { const r = gradeAll(); S.result = S.mode === 'free' ? S.result : r; S.lastFb = resultsHTML(r); S.fbTitle = `Instructor check · ${fmtPts(r.score)}/50`; renderGuide(); });
   bind('sbRand', () => start('sandbox', randomSc()));
   bind('sbPrac', () => start('sandbox', deriveSc(PRACTICE_SC)));
@@ -4424,7 +4493,7 @@ function start(mode, sc){
     log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
     step: 0, calc: {}, calcOK: false,
     attempts: 0, lastFb: null, fbTitle: '', result: null,
-    t0: Date.now(), examEnd: Date.now() + EXAM_MS, sheetOpen: false
+    t0: Date.now(), examEnd: Date.now() + EXAM_MS, sheetOpen: false, showExpected: false
   });
   S.tx = makeTx(S.sc, prev);
   S.txAF = JSON.parse(JSON.stringify(S.tx));
