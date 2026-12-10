@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INST-202 Step-by-Step Calibration Guide (Printable)</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.45in;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #d8dde2;
+  color: #111;
+  font: 11px/1.42 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Screen toolbar (hidden when printing) */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #1b2127;
+  color: #fff;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar strong { font-size: 15px; }
+.toolbar .note { font-size: 12.5px; color: #c9d2da; }
+.toolbar .sp { flex: 1; }
+.tbtn {
+  font: 600 13px "Segoe UI", system-ui, sans-serif;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid #63707c;
+  background: #2f3942;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+.tbtn.pri { background: #1f6fd1; border-color: #1f6fd1; }
+
+/* Pages */
+.pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 12px 32px;
+}
+.page {
+  width: 8.5in;
+  height: 11in;
+  padding: 0.42in 0.45in;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow: hidden;
+}
+
+/* Clean, photocopy-friendly header */
+.hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid #111;
+  padding-bottom: 5px;
+}
+.hdr h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.hdr .pg {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* Step sections — light, airy, easy to scan */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid #222;
+  padding-bottom: 2px;
+}
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.8px solid #111;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 11px;
+  flex: none;
+}
+.step-h h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.step-h .sub {
+  margin-left: auto;
+  font-size: 10px;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Checklists */
+.chk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+.chk li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.cb {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1.3px solid #222;
+  border-radius: 1.5px;
+  flex: none;
+  margin-top: 2.5px;
+}
+
+/* Layouts */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc-row { display: grid; grid-template-columns: 2.1in 1fr; gap: 12px; align-items: start; }
+
+/* Light callout / split cards */
+.card {
+  border: 1px solid #888;
+  border-radius: 4px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-t {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 2px;
+  margin-bottom: 1px;
+}
+.rule {
+  border: 1px solid #666;
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 10.8px;
+}
+.math {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+.muted { color: #555; font-size: 10px; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.2px;
+}
+th, td {
+  border: 1px solid #777;
+  padding: 3.5px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #efefef;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* Manifold row */
+.valves {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.v {
+  border: 1.3px solid #333;
+  border-radius: 4px;
+  padding: 4px 4px;
+  text-align: center;
+  font-size: 10px;
+}
+.v b { display: block; font-size: 10.5px; }
+.v.open { background: #efefef; font-weight: 700; border-width: 1.8px; }
+
+/* Tank diagram */
+.tank {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+.foot {
+  margin-top: auto;
+  border-top: 1px solid #bbb;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #555;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .toolbar { display: none !important; }
+  .pages { padding: 0; gap: 0; display: block; }
+  .page {
+    width: auto;
+    height: 10.1in;
+    padding: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>INST-202 Calibration Guide (Printable)</strong>
+  <span class="note">2 pages (Front &amp; Back, US Letter) · Clean black-and-white print layout · Flip on long edge</span>
+  <span class="sp"></span>
+  <button class="tbtn pri" onclick="window.print()">Print / Save as PDF</button>
+  <a class="tbtn" href="inst-202-cheat-sheet.pdf" download="INST-202-Cheat-Sheet.pdf">Download PDF ↓</a>
+  <a class="tbtn" href="inst-202-final-practice-1.html">Open 3D Simulator</a>
+  <a class="tbtn" href="index.html">All Pages</a>
+</div>
+
+<div class="pages">
+
+<!-- ===================== PAGE 1 (FRONT) ===================== -->
+<section class="page">
+  <header class="hdr">
+    <h1>INST-202 · 3051CD Dry-Leg Level Calibration Checklist</h1>
+    <div class="pg">Page 1 of 2 (Front)</div>
+  </header>
+
+  <!-- STEP 1: DO THE MATH -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">1</span>
+      <h2>Do the Math</h2>
+      <span class="sub">Decimals: "W.C. = 1 decimal · mA = 3 decimals</span>
+    </div>
+
+    <div class="calc-row">
+      <svg class="tank" viewBox="0 0 230 205" role="img" aria-label="Dry-leg level tank diagram">
+        <style>
+          .k{stroke:#111;stroke-width:1.5;fill:none}
+          .d{stroke:#444;stroke-width:1;fill:none}
+          .t{font:700 9.5px "Segoe UI",Arial,sans-serif;fill:#111}
+          .s{font:500 8.5px "Segoe UI",Arial,sans-serif;fill:#333}
+        </style>
+        <!-- Tank body & liquid -->
+        <path class="k" d="M18 44 Q18 14 62 13 Q106 14 106 44 L106 150 L18 150 Z" fill="#fafafa"/>
+        <rect x="19" y="84" width="86" height="65" fill="#e9e9e9"/>
+        <!-- URV & LRV lines -->
+        <line x1="18" y1="52" x2="106" y2="52" stroke="#111" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <line x1="18" y1="120" x2="106" y2="120" stroke="#111" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text class="t" x="23" y="48">URV (100%)</text>
+        <text class="t" x="23" y="116">LRV (0%)</text>
+        <!-- Level Span arrow -->
+        <line class="k" x1="84" y1="56" x2="84" y2="116"/>
+        <path class="k" d="M80 62 L84 55 L88 62 M80 110 L84 117 L88 110"/>
+        <text class="t" x="24" y="86">Level Span</text>
+        <text class="s" x="30" y="99">RD = ?</text>
+        <!-- High side tap & impulse line -->
+        <path class="k" d="M106 140 L144 140 L144 172"/>
+        <!-- Dimension B (LRV down to bottom tap) -->
+        <line class="d" x1="108" y1="120" x2="128" y2="120"/>
+        <line class="d" x1="114" y1="140" x2="128" y2="140"/>
+        <line class="k" x1="121" y1="120" x2="121" y2="140"/>
+        <text class="t" x="129" y="133">B</text>
+        <!-- Dimension A (bottom tap down to transmitter H) -->
+        <line class="d" x1="148" y1="140" x2="165" y2="140"/>
+        <line class="d" x1="148" y1="172" x2="165" y2="172"/>
+        <line class="k" x1="158" y1="140" x2="158" y2="172"/>
+        <text class="t" x="165" y="159">A</text>
+        <!-- Dry leg to L -->
+        <path class="k" d="M90 18 L196 18 L196 181 L184 181"/>
+        <text class="t" x="200" y="92">DRY</text>
+        <text class="t" x="200" y="103">LEG</text>
+        <!-- Transmitter H / L -->
+        <rect x="130" y="172" width="27" height="19" class="k" fill="#fff"/>
+        <rect x="157" y="172" width="27" height="19" class="k" fill="#fff"/>
+        <text class="t" x="140" y="185">H</text>
+        <text class="t" x="167" y="185">L</text>
+        <!-- Legend -->
+        <text class="s" x="8" y="171">A = tx below tap</text>
+        <text class="s" x="8" y="183">B = tap below LRV</text>
+        <text class="s" x="8" y="195">Dry leg cancels gas P</text>
+      </svg>
+
+      <ul class="chk">
+        <li><span class="cb"></span><span><b>LRV (4 mA):</b> <span class="math">(A + B) × RD</span> → round to <b>1 dec</b>. <span class="muted">(If &gt; 0, tick Suppression)</span></span></li>
+        <li><span class="cb"></span><span><b>URV (20 mA):</b> <span class="math">(A + B + Level Span) × RD</span> → round to <b>1 dec</b>.</span></li>
+        <li><span class="cb"></span><span><b>Span ("W.C.):</b> <span class="math">URV − LRV</span> <span class="muted">(check: should ≈ Level Span × RD)</span></span></li>
+        <li><span class="cb"></span><span><b>Tolerance ("W.C.):</b> <span class="math">Level Tol × RD</span> → keep exact for next line, write <b>1 dec</b> on sheet.</span></li>
+        <li><span class="cb"></span><span><b>Tolerance (% of Span):</b> <span class="math">(exact Tol "W.C. ÷ Span) × 100</span> → <b>2 dec</b>.</span></li>
+        <li><span class="cb"></span><span><b>Allowable Error (mA):</b> <span class="math">(Tol % ÷ 100) × 16</span> → <b>3 dec</b> <span class="muted">(write as ± in Col 4)</span>.</span></li>
+      </ul>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="card-t">Test Points — If Using 700P04</div>
+        <div><b>Col 2 (Input, 1 dec):</b> <span class="math">LRV + (% × Span)</span> at 0, 25, 50, 75, 100 % (rows 1–5), then reverse (rows 6–10).</div>
+        <div><b>Col 3 (Required, 3 dec):</b> <span class="math">4.000, 8.000, 12.000, 16.000, 20.000</span> mA, then reverse.</div>
+      </div>
+      <div class="card">
+        <div class="card-t">Test Points — If Using PK II Deadweight</div>
+        <div><b>Col 2 (Input, 1 dec):</b> Pick <b>5 evenly spaced whole numbers</b> inside LRV–URV (≥ 4, write with <b>.0</b>), rising rows 1–5, reversed rows 6–10.</div>
+        <div><b>Col 3 (Required, 3 dec):</b> <span class="math">4 + 16 × (Input − LRV) ÷ Span</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: FILL OUT THE SHEET HEADER -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">2</span>
+      <h2>Fill Out the Calibration Sheet Header</h2>
+      <span class="sub">Before touching the bench</span>
+    </div>
+
+    <ul class="chk">
+      <li><span class="cb"></span><span><b>Top info:</b> Rosemount · <b>3051CD</b> · Serial (from 3051 nameplate) · Diff. Pressure Transmitter · Tag · Name · Date · <b>LEAVE Supervisor's Signature BLANK!</b></span></li>
+      <li><span class="cb"></span><span><b>Accuracy &amp; Ranges:</b> Write Tol %, <b>Span</b>, Tol "W.C. (1 dec). Input = LRV to URV <b>"W.C.</b> (tick <b>Suppression</b> if LRV &gt; 0). Output = <b>4.000</b> to <b>20.000 mA</b>.</span></li>
+      <li><span class="cb"></span><span><b>Table prep:</b> Fill <b>Col 2</b> (Input), <b>Col 3</b> (Required mA), and <b>Col 4</b> (± Allowable mA) for all 10 rows. Cross out <b>Trial #2 (Cols 8–9)</b> as <b>N/A</b>.</span></li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr><th>Equipment Row</th><th>Equipment / Make / Model</th><th>Serial No.</th><th>Range</th><th>Accuracy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Input (if P04)</b></td>
+          <td>Pressure Module · Fluke · <b>700P04</b></td>
+          <td>Off P04 label</td>
+          <td><span class="math">0–415.7 "W.C.</span></td>
+          <td><span class="math">±0.2 "W.C.</span> <span class="muted">(0.05% FS)</span></td>
+        </tr>
+        <tr>
+          <td><b>Input (if PK II)</b></td>
+          <td>Deadweight Tester · Ametek · <b>PK II</b></td>
+          <td>Off PK II plate</td>
+          <td><span class="math">0–300 "W.C.</span></td>
+          <td><span class="math">±(0.0005 × URV)</span> <span class="muted">(1 dec · 0.05% rdg)</span></td>
+        </tr>
+        <tr>
+          <td><b>Output (both)</b></td>
+          <td>Process Calibrator · Fluke · <b>754</b></td>
+          <td>Off 754 label</td>
+          <td><span class="math">4–20.000 mA</span></td>
+          <td><span class="math">±0.007 mA</span> <span class="muted">(.01% + 5µA)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- STEP 3: HOOK UP THE BENCH -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">3</span>
+      <h2>Connect Wires, Hoses &amp; Manifold</h2>
+      <span class="sub">Always Red = (+) and Black = (−)</span>
+    </div>
+
+    <div class="card">
+      <div class="card-t">3A. Electrical Leads (Same for both P04 &amp; PK II — 4 leads total)</div>
+      <div class="two" style="gap:8px">
+        <ul class="chk">
+          <li><span class="cb"></span><span><b>Red:</b> 754 <b>mA (+)</b> → 3051 <b>(+)</b></span></li>
+          <li><span class="cb"></span><span><b>Black:</b> 3051 <b>(−)</b> → 754 <b>COM</b> (measure side)</span></li>
+        </ul>
+        <ul class="chk">
+          <li><span class="cb"></span><span><b>Red:</b> 475 <b>(+)</b> → stack on 3051 <b>(+)</b></span></li>
+          <li><span class="cb"></span><span><b>Black:</b> 475 <b>(−)</b> → stack on 3051 <b>(−)</b></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="card-t">3B. Hoses — If Using 700P04</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>Plug P04 cable into <b>lower right port</b> on 754.</span></li>
+          <li><span class="cb"></span><span>Use a <b>3-ended hose</b>: <b>0–15 psi Reg</b> → <b>P04 H</b> → <b>3051 H</b>.</span></li>
+          <li><span class="cb"></span><span>Keep regulator at <b>0 psi</b>. Leave both <b>L</b> ports open.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-t">3B. Hoses — If Using PK II Deadweight</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>Put the <b>4 "W.C. carrier</b> on the ceramic ball <b>FIRST</b>.</span></li>
+          <li><span class="cb"></span><span>Hose 1: <b>0–30 psi Reg</b> → <b>PK II INLET</b>. Set to <b>30 psi</b>, turn <b>INLET ON</b>.</span></li>
+          <li><span class="cb"></span><span>Hose 2: <b>PK II OUTLET</b> → <b>3051 H</b>. Keep <b>OUTLET OFF</b>. Leave <b>L</b> open.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;font-size:10.5px;margin-bottom:4px">3C. Set the 5-Valve Manifold (Dry Leg — pressure on H, L vented to air):</div>
+      <div class="valves">
+        <div class="v open"><b>H BLOCK</b>OPEN</div>
+        <div class="v"><b>H VENT</b>CLOSED</div>
+        <div class="v"><b>EQUALIZER</b>CLOSED</div>
+        <div class="v open"><b>L VENT</b>OPEN</div>
+        <div class="v"><b>L BLOCK</b>CLOSED</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>SAIT · INST-202 · 3051CD Calibration Checklist</span>
+    <span>Flip over for Page 2: 754 Setup, 475 Config, As Found, Trims &amp; As Left</span>
+  </footer>
+</section>
+
+<!-- ===================== PAGE 2 (BACK) ===================== -->
+<section class="page">
+  <header class="hdr">
+    <h1>INST-202 · Running the Calibration (754, 475, As Found, Trims, As Left)</h1>
+    <div class="pg">Page 2 of 2 (Back)</div>
+  </header>
+
+  <!-- STEP 4 & 5: 754 & 475 -->
+  <div class="two">
+    <section class="step">
+      <div class="step-h">
+        <span class="num">4</span>
+        <h2>Set Up the Fluke 754</h2>
+      </div>
+      <ul class="chk">
+        <li><span class="cb"></span><span>Press <b>Power (⏻)</b> → press <b>SETUP</b>.</span></li>
+        <li><span class="cb"></span><span>Set <b>Loop Power → Enabled</b> (turns on 24 V).</span></li>
+        <li><span class="cb"></span><span>Keep <b>HART Resistor (250 Ω) → On</b>.</span></li>
+        <li><span class="cb"></span><span><i>(P04 only)</i> Set <b>Pressure Units → inH2O</b>.</span></li>
+        <li><span class="cb"></span><span>Press <b>F4 Done</b> → make sure it measures <b>mA</b>.</span></li>
+        <li><span class="cb"></span><span><i>(P04 only)</i> Press <b>MEAS/SOURCE</b> → <b>P (Pressure)</b> → <b>MEAS/SOURCE</b> (split screen: mA top, inH2O bottom).</span></li>
+        <li><span class="cb"></span><span><i>(P04 only)</i> At <b>0 psi</b>, press <b>CLEAR (ZERO)</b>. <i>Never zero under pressure!</i></span></li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="step-h">
+        <span class="num">5</span>
+        <h2>Program the 3051 (475)</h2>
+        <span class="sub">Before As Found!</span>
+      </div>
+      <ul class="chk">
+        <li><span class="cb"></span><span>Press <b>Power (⏻)</b> → open <b>HART Application</b> (Online).</span></li>
+        <li><span class="cb"></span><span>Go to <b>Configure → Manual Setup</b>:</span></li>
+        <li><span class="cb"></span><span><b>Process Variable:</b> Units = <b>inH2O</b> · Damping = <i>given</i> · Transfer Function = <b>Linear</b> <span class="muted">(never Square Root!)</span></span></li>
+        <li><span class="cb"></span><span><b>Analog Output:</b> enter your <b>URV</b> and <b>LRV</b>.</span></li>
+        <li><span class="cb"></span><span><b>Device Information:</b> enter your <b>Tag</b>.</span></li>
+        <li><span class="cb"></span><span><b>Tap SEND!</b> (Yellow button — orange changes aren't saved until you press SEND and OK the warnings.)</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- STEP 6: AS FOUND -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">6</span>
+      <h2>Take As Found Readings (Col 5 &amp; Col 6)</h2>
+      <span class="sub">Do BEFORE any trims!</span>
+    </div>
+
+    <ul class="chk">
+      <li><span class="cb"></span><span><b>Rows 1–5 (Go UP, 0% → 100%):</b> Apply each Col 2 pressure slowly without overshooting. Wait for mA to settle, write 754 reading in <b>Col 5</b> (3 dec).</span></li>
+      <li><span class="cb"></span><span><b>Rows 6–10 (Go DOWN, 100% → 0%):</b> Step smoothly back down without undershooting. Write 754 reading in <b>Col 5</b> (3 dec).</span></li>
+      <li><span class="cb"></span><span><b>PK II plate rule:</b> Before changing weights, turn <b>OUTLET OFF</b> → stack/remove plates (heaviest first) → turn <b>OUTLET OPEN</b> → wait for weights to float → read 754. <span class="muted">(Plates: 4 carrier + 100, 100, 50, 20, 10, 10, 5, 2, 2, 1)</span></span></li>
+      <li><span class="cb"></span><span><b>Calculate Col 6:</b> <span class="math">Col 6 = Col 5 − Col 3</span> (3 dec, <b>keep the + or − sign</b>). If <b>any</b> row is outside <b>± Allowable mA</b> → go to <b>Step 7 (Trims)</b>.</span></li>
+    </ul>
+  </section>
+
+  <!-- STEP 7: CALIBRATE (4 TRIMS) -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">7</span>
+      <h2>Calibrate — 4 Trims in Exact Order</h2>
+      <span class="sub">475: Service Tools → Maintenance</span>
+    </div>
+
+    <div class="two" style="gap:8px">
+      <div class="card">
+        <div class="card-t">7A. Zero Trim (at 0 "W.C.)</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>Make ΔP = 0: <i>P04:</i> Reg = 0 &amp; open <b>Equalizer</b>. <i>PK II:</i> <b>OUTLET → VENT</b>.</span></li>
+          <li><span class="cb"></span><span>475: <b>Pressure Calibration → Zero Trim</b> → OK prompts.</span></li>
+          <li><span class="cb"></span><span><b>Put valves back:</b> Equalizer CLOSED, H Block OPEN, L Vent OPEN <i>(PK II: OUTLET OFF)</i>.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-t">7B. Lower Sensor Trim</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>Apply low pressure: <i>P04:</i> set 754 to <b>LRV</b>. <i>PK II:</i> load <b>lowest test point</b> plates, OUTLET OPEN, wait for float.</span></li>
+          <li><span class="cb"></span><span>475: <b>Pressure Calibration → Lower Sensor Trim</b>.</span></li>
+          <li><span class="cb"></span><span>Type the exact pressure (<b>754 reading</b> or <b>plate load</b>).</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-t">7C. Upper Sensor Trim</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>Apply high pressure: <i>P04:</i> set 754 to <b>URV</b>. <i>PK II:</i> <b>OUTLET OFF</b>, load <b>highest test point</b> plates, <b>OUTLET OPEN</b>, wait for float.</span></li>
+          <li><span class="cb"></span><span>475: <b>Pressure Calibration → Upper Sensor Trim</b>.</span></li>
+          <li><span class="cb"></span><span>Type the exact pressure (<b>754 reading</b> or <b>plate load</b>).</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-t">7D. Analog Output Trim (4 &amp; 20 mA)</div>
+        <ul class="chk">
+          <li><span class="cb"></span><span>475: <b>Analog Calibration → Analog Trim</b>.</span></li>
+          <li><span class="cb"></span><span>At <b>4 mA</b>: enter what the <b>754 reads</b> → pick <b>Yes</b> once it reads 4.000 mA.</span></li>
+          <li><span class="cb"></span><span>At <b>20 mA</b>: enter what the <b>754 reads</b> → pick <b>Yes</b> once it reads 20.000 mA → OK.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8: AS LEFT & FINAL CHECK -->
+  <section class="step">
+    <div class="step-h">
+      <span class="num">8</span>
+      <h2>Take As Left Readings &amp; Final Check</h2>
+      <span class="sub">Go DOWN first, then UP</span>
+    </div>
+
+    <ul class="chk">
+      <li><span class="cb"></span><span><b>Rows 6–10 (Go DOWN first, 100% → 0%):</b> You are already at the top after Upper Trim! Step smoothly down (PK II: OUTLET OFF before swapping plates) and write 754 mA in <b>Col 10</b> (3 dec).</span></li>
+      <li><span class="cb"></span><span><b>Rows 1–5 (Go UP second, 0% → 100%):</b> Step smoothly back up and write 754 mA in <b>Col 10</b> (3 dec).</span></li>
+      <li><span class="cb"></span><span><b>Calculate Col 11:</b> <span class="math">Col 11 = Col 10 − Col 3</span> (3 dec, keep sign). <b>Every row must be within ± Allowable mA</b> — if not, redo Step 7.</span></li>
+    </ul>
+
+    <div class="rule">
+      <b>Before calling the instructor, double-check:</b> &nbsp;
+      ☐ Supervisor's Signature is <b>BLANK</b> &nbsp;·&nbsp;
+      ☐ Trial #2 crossed out <b>N/A</b> &nbsp;·&nbsp;
+      ☐ "W.C. = <b>1 dec</b>, mA = <b>3 dec</b> &nbsp;·&nbsp;
+      ☐ <b>Suppression</b> ticked &amp; <b>Linear</b> set &nbsp;·&nbsp;
+      ☐ 475 <b>SENT</b> &nbsp;·&nbsp;
+      ☐ Manifold: <b>H Block OPEN, Equalizer CLOSED, L Vent OPEN</b>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>SAIT · INST-202 · Print double-sided ("Flip on long edge")</span>
+    <span>Page 2 of 2 · Practice Simulator: rpyaanng.github.io/Inst202Practical</span>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

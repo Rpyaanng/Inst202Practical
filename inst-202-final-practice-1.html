@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chip{font-family:var(--f-mono);font-size:13px;background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:4px;font-variant-numeric:tabular-nums}
 .chip.low{border-color:var(--bad);color:var(--bad)}
 .btn{background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;font-weight:500}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);white-space:nowrap}
 .btn:hover{background:var(--paper-2)}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn.primary:hover{background:#333c45}
@@ -338,6 +339,7 @@ details.sect .fb{margin-top:8px}
       <button data-v="dwt" hidden>PK II</button>
     </div>
     <button class="btn sm" id="sheetBtn">Cal sheet</button>
+    <a class="btn sm" id="cheatBtn" href="inst-202-cheat-sheet.pdf" download="INST-202-Cheat-Sheet.pdf" target="_blank" rel="noopener" title="Download 2-page printable cheat sheet (PDF)">Cheat sheet ↓</a>
     <button class="btn sm primary" id="callBtn" hidden>Call instructor</button>
     <div class="chip" id="modeChip">—</div>
     <div class="chip" id="timer" hidden>90:00</div>
@@ -443,6 +445,8 @@ details.sect .fb{margin-top:8px}
     <div class="sheet">
       <nav class="navtabs" aria-label="Switch problem">
         <a href="inst-202-final-practice-1.html" class="cur" aria-current="page">Practice 1 · 3051 Dry-Leg Level</a>
+        <a href="inst-202-cheat-sheet.pdf" download="INST-202-Cheat-Sheet.pdf" target="_blank" rel="noopener">Cheat Sheet PDF ↓</a>
+        <a href="inst-202-cheat-sheet.html" target="_blank" rel="noopener">Print Cheat Sheet</a>
         <a href="index.html" class="home">All Pages ↗</a>
       </nav>
       <div class="lbl">SAIT · INST-202 · Final Practical · Practice 1</div>
