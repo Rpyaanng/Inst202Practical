@@ -57,6 +57,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn.primary:hover{background:#333c45}
 .btn.danger{border-color:var(--bad);color:var(--bad)}
 .btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.demo{border-color:var(--lead-blue);color:var(--lead-blue);background:#f3f7fe}
+.btn.demo:hover{background:var(--lead-blue);color:#fff}
 .btn.sm{padding:3px 8px;font-size:13px}
 .btn.on{background:var(--ink);color:var(--paper)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -87,6 +89,7 @@ kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border
 .seg{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
 .seg button{border:0;background:var(--paper);padding:4px 8px;cursor:pointer;font-weight:500;font-size:12.5px;border-right:1px solid var(--line);flex:1}
 .seg button:last-child{border-right:0}
+#camSeg button{white-space:nowrap}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tool{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px 8px;cursor:pointer;text-align:left;font-size:12.5px;display:flex;gap:6px;align-items:center;line-height:1.2}
@@ -123,6 +126,21 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .valve .st{font-family:var(--f-mono);font-size:10px;font-weight:600;color:var(--bad)}
 .valve.open{border-color:var(--ok);background:#e9f6ee}
 .valve.open .st{color:var(--ok)}
+
+/* PK II deadweight tester */
+.dwplates{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.dwp{border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:4px 0;cursor:pointer;font-family:var(--f-mono);font-size:12px;font-weight:600;line-height:1.1;text-align:center}
+.dwp small{display:block;font-size:9.5px;font-weight:500;color:var(--muted)}
+.dwp.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.dwp.on small{color:#c9d0d6}
+.dwp.base{cursor:default;background:var(--paper-2);border-style:dashed}
+.dwrow{display:grid;grid-template-columns:58px 1fr;gap:6px;align-items:center;font-size:12px}
+.dwrow b{font-family:var(--f-display);letter-spacing:.06em;font-weight:600;color:var(--muted)}
+.dwstat{font-family:var(--f-mono);font-size:11.5px;padding:4px 7px;border-radius:4px;background:var(--paper-2);color:var(--muted)}
+.dwstat.ok{background:#e6f6ec;color:#175933;font-weight:600}
+.dwstat.bad{background:#fdeceb;color:var(--bad)}
+.stdpick{display:flex;flex-direction:column;gap:6px}
+.stdpick .seg button{padding:7px 10px;font-size:13px}
 
 /* fluke keypad */
 .flukebox{background:#f1c12e;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 2px #d9a90f}
@@ -163,6 +181,34 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .chklist .box{font-family:var(--f-mono);font-weight:700;width:16px;flex:none;text-align:center}
 .stepstate{font-family:var(--f-mono);font-size:12px;padding:5px 8px;border-radius:4px;background:var(--paper-2);color:var(--muted)}
 .stepstate.ok{background:#e6f6ec;color:#175933;font-weight:600}
+.tutprog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.tutprog>span{display:block;height:100%;background:var(--lead-blue);transition:width .2s}
+.tuttop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stepjump{font-family:var(--f-body);font-size:11.5px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:2px 5px;max-width:168px;cursor:pointer}
+.why{font-size:12.5px;line-height:1.45;background:#eef4fb;border-left:3px solid var(--lead-blue);padding:7px 9px;border-radius:0 4px 4px 0;color:#1d2a38}
+.why b{color:#153b7a}
+.rvbox{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rvbox>div{background:#fff;border:1.5px solid var(--ink);border-radius:5px;padding:6px 5px;text-align:center}
+.rvbox small{display:block;font-family:var(--f-display);font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rvbox b{display:block;font-family:var(--f-mono);font-size:16px;color:var(--ink);margin-top:2px}
+.rvbox span{display:block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.rvbox>div.hi{border-color:var(--jack);background:#fff8db;box-shadow:0 0 0 2px rgba(196,47,39,.18)}
+.rvbox>div.dim{opacity:.42;border-style:dashed}
+.calc-hi{background:#fff8db;border:2px solid #d49617;border-radius:6px;padding:9px 11px;font-size:12.5px;line-height:1.5}
+.calc-hi .f{font-family:var(--f-mono);font-size:13px;font-weight:600;color:#1b2127;margin:4px 0}
+.calc-hi .ans{display:inline-block;background:var(--jack);color:#fff;font-family:var(--f-mono);font-weight:700;padding:1px 7px;border-radius:4px;font-size:13.5px}
+.tut-tbl{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tut-tbl th,.tut-tbl td{border-bottom:1px solid var(--line);padding:3px 5px;text-align:center;font-family:var(--f-mono)}
+.tut-tbl th{font-family:var(--f-display);text-transform:uppercase;color:var(--muted);background:var(--paper-2);font-size:11px}
+.tut-tbl tr.out td{background:#fdeceb;color:var(--bad);font-weight:600}
+.tut-tbl tr.inok td{color:#175933}
+body.tut-mode #inst{pointer-events:none}
+body.tut-mode #sheetBtn{display:none!important}
+body.tut-mode .cal input{pointer-events:none}
+.tutbar{background:#eef4fb;border:1.5px solid #96bae3;border-radius:5px;padding:9px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.42}
+.tutbar .trow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tutbar .ttag{font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:#153b7a}
+.tutbar .tvals{font-size:12.5px;color:#1b2127;background:#fff;border:1px solid #d4e1f2;border-radius:4px;padding:6px 9px}
 
 /* dock (practice recording helper) */
 .dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 720px));min-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(20,30,40,.16);max-height:46%;overflow:auto}
@@ -211,11 +257,14 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .cal td.sp{padding:0}
 .cal .split{display:flex;height:100%;min-height:19px}.cal .split>*{flex:1;display:flex;align-items:center;justify-content:center}.cal .split>*+*{border-left:1px solid #2a2f35}
 .cal tr.rh td.sp .split{height:72px}.cal td.sp .split span{font-size:11px}
-.cal input[type=text]{width:100%;border:0;background:transparent;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-mono);font-size:12px;height:18px;line-height:18px;padding:0 3px;color:#1a2a6c;min-width:0;text-align:left;display:block}
+.cal input[type=text]{width:100%;border:0;background:transparent;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",var(--f-mono);font-size:11px;height:18px;line-height:18px;padding:0 2px;color:#1a2a6c;min-width:0;text-align:left;display:block}
 .cal input[type=text]:focus{outline:2px solid #2c63c9;background:#fff}
 .cal .pm{display:flex;align-items:center;gap:2px}.cal .pm>i{font-style:normal;font-weight:700;color:#1b2127;padding-left:2px}
 .cal input.flag{background:#fde3e0}
 .cal input.okc{background:#e5f6ea}
+.cal td.tut-cell{background:#fff3b0!important;box-shadow:inset 0 0 0 2px #c42f27}
+.cal input.tut-focus{background:#fff3b0!important;color:#8a1c14!important;font-weight:700}
+.cal td.tut-cell input[type=checkbox]{outline:2px solid #c42f27;outline-offset:1px}
 .cal input[type=checkbox]{width:14px;height:14px;margin:0}
 .cal td.na2{position:relative;padding:0}.cal td.na2 svg{position:absolute;inset:0;width:100%;height:100%}.cal td.na2 line{stroke:#1a2a6c;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .cal td.na2 span{position:relative;display:inline-block;padding:2px 10px;background:#fff;font:700 30px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#1a2a6c;transform:rotate(-8deg)}
@@ -286,6 +335,7 @@ details.sect .fb{margin-top:8px}
       <button data-v="tx">3051</button>
       <button data-v="f754">754</button>
       <button data-v="h475">475</button>
+      <button data-v="dwt" hidden>PK II</button>
     </div>
     <button class="btn sm" id="sheetBtn">Cal sheet</button>
     <button class="btn sm primary" id="callBtn" hidden>Call instructor</button>
@@ -330,6 +380,16 @@ details.sect .fb{margin-top:8px}
     <div class="sec">
       <div class="lbl tog" data-sec="mani">5-Valve Manifold <span class="r">click to open/close</span></div>
       <div class="valves" id="valveGrid"></div>
+    </div>
+
+    <div class="sec" id="dwSec" hidden>
+      <div class="lbl tog" data-sec="dwt">Ametek PK II Deadweight <span class="r" id="dwState">—</span></div>
+      <div class="readout" style="background:#1b2228;color:#d6e6ef"><span class="unit">Plate load (carrier + plates)</span><span class="nw"><span class="big fixw" id="dwLoad" style="min-width:4ch">4</span> <span class="unit">"W.C.</span></span></div>
+      <div class="dwplates" id="dwPlates"></div>
+      <div class="dwrow"><b>INLET</b><div class="seg" id="dwIn"><button data-o="0">OFF</button><button data-o="1">ON</button></div></div>
+      <div class="dwrow"><b>OUTLET</b><div class="seg" id="dwOut"><button data-o="off">OFF</button><button data-o="open">OPEN</button><button data-o="vent">VENT</button></div></div>
+      <div class="dwstat" id="dwStat">—</div>
+      <div class="row"><button class="btn sm" id="dwClear">Remove all plates</button><span class="small muted">or click plates in 3D</span></div>
     </div>
 
     <div class="sec">
@@ -392,20 +452,25 @@ details.sect .fb{margin-top:8px}
         <b>The task (1.5 hours):</b>
         <ol>
           <li>Calculate the transmitter's <b>LRV, URV and span</b> in "W.C. from the tank drawing (h × RD). Convert the level tolerance to "W.C. and % of span.</li>
-          <li>Hook up the loop: 754 loop power, 475 in parallel, P04 module, and a regulator → P04 → 3051 high side.</li>
+          <li>Hook up the loop: 754 loop power, 475 in parallel, and the pressure standard: either a regulator → P04 → 3051 high side, or 30 psi → PK II deadweight tester → 3051 high side.</li>
           <li>Configure the 3051 with the 475: tag, units, LRV, URV, damping and a <b>linear</b> transfer function.</li>
-          <li>Record <b>As Found</b> values at 0, 25, 50, 75 and 100 % (up and down), then work out the errors.</li>
+          <li>Record <b>As Found</b> values at 0, 25, 50, 75 and 100 % (up and down), then work out the errors. With the deadweight tester, use whole-number points that the plates can make.</li>
           <li>If any point is out of tolerance, calibrate: <b>zero trim → lower/upper sensor trim → analog output trim</b>.</li>
           <li>Record <b>As Left</b> values (down and up), complete the calibration sheet (leave the signature blank) and call the instructor.</li>
         </ol>
       </div>
+      <div class="stdpick">
+        <div class="lbl">Input pressure standard</div>
+        <div class="seg" id="stdSeg"><button data-std="p04">Fluke 700P04 module + regulator</button><button data-std="dwt">Ametek PK II deadweight tester</button></div>
+        <p class="small muted" id="stdNote"></p>
+      </div>
       <div class="choices">
         <button class="choice" id="goPractice">
-          <span class="t">Practice</span>
+          <span class="t">Tutorial</span>
           <ul>
-            <li>Uses your worked example: LIT-638, RD 1.16, 34.0–199.5 "W.C.</li>
-            <li>20 guided steps, each with a live check</li>
-            <li>A recording helper for the As Found and As Left points</li>
+            <li>Guided slide-by-slide walkthrough (<span id="stepCountTxt">37</span> steps) — just press <b>Next</b> or <b>Back</b></li>
+            <li>Highlights every calculation (LRV, URV, span, tolerance &amp; test points) on the tank diagram</li>
+            <li>Fills the calibration sheet 1 by 1, connects the bench, and walks through every trim</li>
           </ul>
         </button>
         <button class="choice" id="goExam">
@@ -472,6 +537,18 @@ const VALVE_ORDER = ['HB','HV','EQ','LV','LB'];
 const EXAM_MS = 90*60*1000;
 const TX_URL = 250;      // 3051CD range 2 → −250 to 250 inH2O
 const P04_MAX = 15;      // psig
+// Ametek PK II (PK2-304WC-SS): 4 "W.C. weight carrier + ball, 10 plates (1, 2×2, 5, 2×10, 20, 50, 2×100 = 300 "W.C.) → every whole number 4–304
+const DW_BASE = 4;
+const DW_PLATES = [
+  {id:'p100a', v:100}, {id:'p100b', v:100}, {id:'p50', v:50}, {id:'p20', v:20}, {id:'p10a', v:10},
+  {id:'p10b', v:10},   {id:'p5', v:5},      {id:'p2a', v:2},  {id:'p2b', v:2},  {id:'p1', v:1}
+];
+const DW_THICK = {100:0.19, 50:0.13, 20:0.07, 10:0.05, 5:0.04, 2:0.03, 1:0.025};
+const DW_FLOAT_MARGIN = 2;   // psi of supply above the load the flow regulator needs to float the ball
+const newDw = () => ({carrier:false, inlet:false, outlet:'off', plates:{}, pInt:0, sup:0, float:false, leak:false, carY:0, rot:0});
+let stdChoice = 'p04';
+try { if(localStorage.getItem('inst202.std') === 'dwt') stdChoice = 'dwt'; } catch(e){}
+const isDW = () => S.std === 'dwt';
 
 // ================= scenario =================
 const PRACTICE_SC = {tag:'LIT-638', d1:18.5, d2:10.8, lvl:142.7, rd:1.16, tolIn:1.0, damp:0.4};
@@ -516,10 +593,11 @@ const S = {
   P: {}, venting: false, dualReg: false,
   dg: {G2:'psi', G3:'psi'},
   p04: {cable:false, drift:0.018, zc:0, zeroed:false, zeroBad:false, over:false},
+  std: 'p04', dw: newDw(),
   f: null, h: null, tx: null, txAF: null,
   sheet: null,
   elec: {powered:false, short:false, rev:false, hart:false, I:0},
-  ids: {tx:'', p04:'', f754:'', model:''},
+  ids: {tx:'', p04:'', f754:'', dwt:'', model:''},
   log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
   step: 0, calc: {}, calcOK: false,
   attempts: 0, lastFb: null, fbTitle: '', result: null,
@@ -592,7 +670,7 @@ const pickControls = [];
 const valveVis = {}, knobVis = {}, needleVis = {}, dgVis = {}, coilMeshes = {};
 // equipment footprints on the bench (rectangles in a parent's local x/z) that cables route around
 const OBST = [];
-function addObst(parent, cx, cz, hw, hd){ OBST.push({parent, cx, cz, hw, hd}); }
+function addObst(parent, cx, cz, hw, hd, cond){ OBST.push({parent, cx, cz, hw, hd, cond}); }
 
 function worldOf(parent, localPos, localNormal){
   parent.updateWorldMatrix(true, false);
@@ -1116,9 +1194,228 @@ function drawP04Label(){
   d.font = '600 17px "IBM Plex Mono",monospace'; d.textAlign = 'center'; d.fillText('700P04 · 0–15 psig', 160, 23);
   P04S.t.needsUpdate = true;
 }
-addObst(P04G, 0, 0, 1.0, 1.75); addObst(P04G, 0, -0.95, 2.3, 0.35);
+addObst(P04G, 0, 0, 1.0, 1.75, () => S.std !== 'dwt'); addObst(P04G, 0, -0.95, 2.3, 0.35, () => S.std !== 'dwt');
 const SOCKP04 = worldOf(P04G, new THREE.Vector3(1.22, 0.24, 1.38), new THREE.Vector3(1, 0, 0));
 const p04CableGroup = new THREE.Group(); scene.add(p04CableGroup);
+
+// ================= Ametek PK II pneumatic deadweight tester =================
+// Open carrying case on the front-left of the bench. Top plate: weight storage (left), ceramic-ball column
+// with the weight carrier and loaded plates (centre), INLET and OUTLET T-handle valves (right). The
+// quick-connect fittings come out of the right side wall under the valves (INLET behind, OUTLET in front).
+const DWG = new THREE.Group();
+DWG.position.set(-10.4, 0, 7.3);
+DWG.rotation.y = 0.24;
+DWG.visible = false;
+scene.add(DWG);
+const DWT = canvasTex(1060, 740);
+// layout on the 5.3 × 3.7 top plate (x right, z toward the handle), from photos of the SAIT unit
+const DW_COL = {x: -0.15, z: -0.05};           // ceramic ball + nozzle post (in the black panel)
+const DW_CS = {x: -1.05, z: -1.05};           // weight-carrier storage hole (back of the storage block)
+const DW_VALVE = {in: {x: 1.96, z: -0.42}, out: {x: 1.88, z: 0.8}};
+const DW_BULL = {x: 0.8, z: 0.22};
+const DW_TOP = 1.66;
+const DW_R = {100: 0.84, 50: 0.84, 20: 0.84, 10: 0.7, 5: 0.58, 2: 0.58, 1: 0.58};
+const DW_HOLE = 0.39;                        // plate bore: slides over the carrier tube (r 0.36)
+// carrier: open stainless tube (r 0.36) with a thick seat ring at the bottom that the plates rest on. Seated, it hangs
+// on the ceramic ball with the ball showing just inside the top of the tube.
+const DW_CAR_LEN = 1.3, DW_SEAT = 0.09;
+const DW_BALL_TOP = 1.39;                    // ball top above the plate (post 1.15 + ball r 0.24)
+// four fins inside the mouth of the tube carry the load onto the top of the ball; the ball shows between them
+const DW_FIN_BOT = DW_CAR_LEN - 0.075, DW_FIN_H = 0.055, DW_FIN_IN = 0.07;
+const DW_CAR_ON = DW_BALL_TOP + 0.002 - DW_FIN_BOT;  // seated: fin tips resting on the ball's crown
+const DW_CAR_HOLE = 0.4;                     // storage hole: just clears the tube (r 0.36)
+const DW_CAR_STORE = 0.04 + DW_SEAT;         // stored upside down: tube in the hole, seat ring resting on the rim
+const dwPlateVis = {};
+let dwCarrier = null, dwBallMesh = null;
+{
+  // low metalness: there is no environment map, so very metallic stainless renders almost black
+  const CASE = {roughness:.78, metalness:.05}, CHROME = {metalness:.55, roughness:.25}, SS = {metalness:.35, roughness:.3};
+  const body = box(5.6, 1.6, 4.0, 0x2b2e32, CASE); body.position.y = 0.8; DWG.add(body);
+  const trim = box(5.72, 0.12, 4.12, 0xc9ced3, CHROME); trim.position.y = 1.58; DWG.add(trim);
+  const plate = texPlane(5.3, 3.7, DWT.t, {roughness:.42, metalness:.35}); plate.rotation.x = -Math.PI/2; plate.position.y = DW_TOP; DWG.add(plate);
+  const plateBase = box(5.3, 0.04, 3.7, 0xb8bdc2, {metalness:.5, roughness:.4}); plateBase.position.y = DW_TOP - 0.03; DWG.add(plateBase);
+  // carry handle and latches on the front wall
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.1, 8, 20, Math.PI), mat(0x1c1e21, {roughness:.6}));
+  handle.rotation.x = Math.PI/2; handle.position.set(0, 0.95, 2.02); handle.castShadow = true; DWG.add(handle);
+  const latches = [-1.9, 1.9].map(x => { const l = box(0.55, 0.42, 0.12, 0xd2d6da, CHROME); l.position.set(x, 1.32, 2.04); DWG.add(l); return l; });
+  // lid, hinged along the back top edge and opened past vertical; foam and the operating instructions inside
+  const lidG = new THREE.Group(); lidG.position.set(0, 1.6, -2.0); lidG.rotation.x = -1.86; DWG.add(lidG);
+  const lid = box(5.6, 0.55, 4.0, 0x2b2e32, CASE); lid.position.set(0, 0.275, 2.0); lidG.add(lid);
+  const lidTrim = box(5.72, 0.1, 4.12, 0xc9ced3, CHROME); lidTrim.position.set(0, 0.07, 2.0); lidG.add(lidTrim);
+  const foam = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.6), mat(0x17191b, {roughness:.95})); foam.rotation.x = Math.PI/2; foam.position.set(0, -0.012, 2.0); lidG.add(foam);
+  const IT = canvasTex(300, 210);
+  {
+    const c = IT.ctx; c.fillStyle = '#eef0f2'; c.fillRect(0, 0, 300, 210);
+    c.fillStyle = '#1b2127'; c.font = '700 15px "IBM Plex Sans",sans-serif'; c.textAlign = 'center'; c.fillText('OPERATING INSTRUCTIONS', 150, 22);
+    c.font = '500 11px "IBM Plex Sans",sans-serif'; c.textAlign = 'left';
+    ['1  Slip the weight carrier over the ball.', '2  Supply 30 psig to INLET; turn INLET on.', '3  Add weights, heaviest first.', '4  Weights float freely: slow rotation only.', '5  OUTLET open to calibrate; VENT when done.'].forEach((t, i) => c.fillText(t, 16, 50 + i*22));
+    c.fillStyle = '#c42f27'; c.font = '800 16px "IBM Plex Sans",sans-serif'; c.textAlign = 'right'; c.fillText('AMETEK', 286, 196);
+    IT.t.needsUpdate = true;
+  }
+  const instr = texPlane(2.2, 1.55, IT.t, {roughness:.8}); instr.rotation.x = Math.PI/2; instr.position.set(0.9, -0.02, 1.7); lidG.add(instr);
+  // ceramic ball column: short stainless nozzle post with the white ceramic ball sitting on top
+  const post = cyl(0.3, 0.3, 1.15, 0xd2d6da, 28, SS); post.position.set(DW_COL.x, DW_TOP + 0.575, DW_COL.z); DWG.add(post);
+  const postRing = cyl(0.305, 0.305, 0.03, 0x9aa1a7, 28, SS); postRing.position.set(DW_COL.x, DW_TOP + 0.9, DW_COL.z); DWG.add(postRing);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 18), mat(0xf2efe4, {roughness:.22, metalness:0}));
+  ball.position.set(DW_COL.x, DW_TOP + DW_BALL_TOP - 0.24, DW_COL.z); ball.castShadow = true; DWG.add(ball); dwBallMesh = ball;
+  [post, postRing, ball].forEach(m => { m.userData.dev = 'dwt'; m.userData.dwBall = true; pickControls.push(m); });
+  // weight carrier: thick knurled seat ring at the bottom (the plates rest on it) and an open tube above it, so the
+  // ceramic ball shows inside the top when the carrier is hanging on it
+  dwCarrier = new THREE.Group(); DWG.add(dwCarrier);
+  const CSS = mat(0xdde0e3, Object.assign({side: THREE.DoubleSide}, SS));
+  // seat ring is hollow (bore r 0.33) so the carrier slides down over the nozzle post (r 0.3) and the ball
+  const seatGeo = new THREE.LatheGeometry([new THREE.Vector2(0.33, 0), new THREE.Vector2(0.46, 0), new THREE.Vector2(0.46, DW_SEAT), new THREE.Vector2(0.33, DW_SEAT), new THREE.Vector2(0.33, 0)], 40);
+  const seat = new THREE.Mesh(seatGeo, mat(0xd3d7db, Object.assign({side: THREE.DoubleSide}, SS))); seat.castShadow = true; dwCarrier.add(seat);
+  { const g = new THREE.Mesh(new THREE.CylinderGeometry(0.463, 0.463, 0.018, 40, 1, true), mat(0x8e959b, SS)); g.position.y = DW_SEAT/2; dwCarrier.add(g); }
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, DW_CAR_LEN - DW_SEAT, 32, 1, true), CSS);
+  tube.position.y = DW_SEAT + (DW_CAR_LEN - DW_SEAT)/2; tube.castShadow = true; dwCarrier.add(tube);
+  const bore = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, DW_CAR_LEN, 28, 1, true), mat(0x6f767c, Object.assign({side: THREE.BackSide}, SS)));
+  bore.position.y = DW_CAR_LEN/2; dwCarrier.add(bore);
+  const rim = new THREE.Mesh(new THREE.RingGeometry(0.33, 0.36, 32), mat(0xc9cdd1, Object.assign({side: THREE.DoubleSide}, SS)));
+  rim.rotation.x = -Math.PI/2; rim.position.y = DW_CAR_LEN; dwCarrier.add(rim);
+  for(let i = 0; i < 4; i++){
+    const a = Math.PI/4 + i*Math.PI/2, len = 0.34 - DW_FIN_IN;
+    const fin = box(len, DW_FIN_H, 0.045, 0xb4babf, SS);
+    fin.position.set(Math.cos(a)*(DW_FIN_IN + len/2), DW_FIN_BOT + DW_FIN_H/2, -Math.sin(a)*(DW_FIN_IN + len/2));
+    fin.rotation.y = a; dwCarrier.add(fin);
+  }
+  dwCarrier.traverse(m => { if(m.isMesh){ m.userData.dev = 'dwt'; m.userData.dwCarrier = true; pickControls.push(m); } });
+  // stainless rim of the carrier's storage hole
+  const holeRim = new THREE.Mesh(new THREE.TorusGeometry(DW_CAR_HOLE + 0.03, 0.035, 8, 36), mat(0xc9cdd1, SS));
+  holeRim.rotation.x = Math.PI/2; holeRim.position.set(DW_CS.x, DW_TOP + 0.02, DW_CS.z); DWG.add(holeRim);
+  holeRim.userData.dev = 'dwt'; holeRim.userData.dwCarrier = true; pickControls.push(holeRim);
+  // knurled levelling rods in the two left corners
+  for(const z of [-1.6, 1.55]){
+    const nut = cyl(0.2, 0.2, 0.08, 0xc9cdd1, 6, SS); nut.position.set(-2.42, DW_TOP + 0.04, z); DWG.add(nut);
+    const rod = cyl(0.07, 0.07, 0.55, 0xd2d6da, 12, SS); rod.position.set(-2.42, DW_TOP + 0.3, z); DWG.add(rod);
+  }
+  // plates: stainless rings (bore fits the carrier tube), value stamped on both faces
+  for(const P of DW_PLATES){
+    const R = DW_R[P.v], t = DW_THICK[P.v];
+    const T = canvasTex(256, 256), c = T.ctx;
+    const g = c.createRadialGradient(128, 128, 30, 128, 128, 128); g.addColorStop(0, '#e6e9ec'); g.addColorStop(1, '#bfc5ca');
+    c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+    c.strokeStyle = 'rgba(80,88,96,.18)'; c.lineWidth = 1; for(let r = 40; r < 128; r += 5){ c.beginPath(); c.arc(128, 128, r, 0, 7); c.stroke(); }
+    c.strokeStyle = '#8d949a'; c.lineWidth = 3; c.beginPath(); c.arc(128, 128, 122, 0, 7); c.stroke();
+    c.fillStyle = '#30363c'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `700 ${R > 0.8 ? 38 : 46}px "IBM Plex Mono",monospace`; c.fillText(String(P.v), 128, 128 - 128*0.66);
+    c.font = `600 ${R > 0.8 ? 20 : 24}px "IBM Plex Sans",sans-serif`; c.fillText('IN H2O', 128, 128 + 128*0.68);
+    T.t.needsUpdate = true;
+    const sh = new THREE.Shape(); sh.absarc(0, 0, R, 0, Math.PI*2, false);
+    const hole = new THREE.Path(); hole.absarc(0, 0, DW_HOLE, 0, Math.PI*2, true); sh.holes.push(hole);
+    const bev = Math.min(0.012, t/4);
+    const geo = new THREE.ExtrudeGeometry(sh, {depth: t - 2*bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 1, curveSegments: 40});
+    const uv = geo.attributes.uv, pos = geo.attributes.position;
+    for(let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i)/(2*R) + 0.5, pos.getY(i)/(2*R) + 0.5);
+    geo.rotateX(-Math.PI/2); geo.translate(0, bev, 0);           // thickness along +y, bottom face at y = 0
+    const m = new THREE.Mesh(geo, [new THREE.MeshStandardMaterial({map: T.t, metalness: .3, roughness: .32}), mat(0xd5d9dd, {metalness: .35, roughness: .3})]);
+    m.castShadow = true; m.receiveShadow = true;
+    m.userData.dev = 'dwt'; m.userData.dwPlate = P.id; pickControls.push(m);
+    dwPlateVis[P.id] = {m, t, R};
+  }
+  // storage: the four big plates stand on edge in the left slots, the smaller ones in the next row
+  let bx = -2.52, sx2 = -1.68;
+  for(const P of DW_PLATES){
+    const v = dwPlateVis[P.id];
+    if(v.R > 0.8){ v.slot = {x: bx + v.t/2, z: -0.05}; bx += v.t + 0.05; }
+    else { v.slot = {x: sx2 + v.t/2, z: 0.35}; sx2 += v.t + 0.05; }
+  }
+  // Swagelok-style pointer handles (tapered black knob, the point shows the position)
+  for(const k of ['in', 'out']){
+    const V = DW_VALVE[k];
+    const nut = cyl(0.24, 0.24, 0.14, 0xc8962f, 6, {metalness:.6, roughness:.3}); nut.position.set(V.x, DW_TOP + 0.07, V.z); DWG.add(nut);
+    const st = cyl(0.1, 0.1, 0.22, 0xb5babf, 12, SS); st.position.set(V.x, DW_TOP + 0.24, V.z); DWG.add(st);
+    const hg = new THREE.Group(); hg.position.set(V.x, DW_TOP + 0.38, V.z); hg.scale.setScalar(0.68); DWG.add(hg);
+    const KN = {roughness:.38, metalness:.05};
+    const body = cyl(0.17, 0.2, 0.62, 0x15171a, 6, KN); body.rotation.z = -Math.PI/2; body.position.x = 0.1; body.scale.set(1, 1, 1.35); hg.add(body);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 6), mat(0x15171a, KN)); tip.rotation.z = -Math.PI/2; tip.position.x = 0.56; tip.scale.set(1, 1, 1.35); tip.castShadow = true; hg.add(tip);
+    const butt = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), mat(0x15171a, KN)); butt.position.x = -0.2; butt.scale.set(0.6, 1, 1.15); hg.add(butt);
+    const arrow = box(0.22, 0.01, 0.05, 0x4a4f55); arrow.position.set(0.3, 0.205, 0); hg.add(arrow);
+    [nut, st, body, tip, butt, arrow].forEach(m => { m.userData.dev = 'dwt'; m.userData.dwValve = k; pickControls.push(m); });
+    DW_VALVE[k].g = hg;
+  }
+  [body, trim, plate, handle, ...latches, lid, foam, instr].forEach(m => { m.userData.dev = 'dwt'; pickControls.push(m); });
+  // fittings out the right side wall, under the valves
+  for(const z of [DW_VALVE.in.z, DW_VALVE.out.z]){ const f = cyl(0.22, 0.22, 0.3, 0xc8ccd0, 6, SS); f.rotation.z = Math.PI/2; f.position.set(2.95, 0.85, z); DWG.add(f); }
+  addPort('DWI', 'PK II INLET (30 psig supply)', DWG, new THREE.Vector3(3.1, 0.85, DW_VALVE.in.z), new THREE.Vector3(1, 0, 0));
+  addPort('DWO', 'PK II OUTLET (to the instrument)', DWG, new THREE.Vector3(3.1, 0.85, DW_VALVE.out.z), new THREE.Vector3(1, 0, 0));
+}
+function drawDwPlate(){
+  const c = DWT.ctx, W = 1060, H = 740, k = 200;   // 200 px per unit; plate is 5.3 × 3.7
+  const X = x => (x + 2.65)*k, Z = z => (z + 1.85)*k;
+  // brushed stainless plate
+  const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#b9bec3'); g.addColorStop(0.5, '#cdd1d5'); g.addColorStop(1, '#b4b9be');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.globalAlpha = 0.07; c.fillStyle = '#fff'; for(let y = 0; y < H; y += 3) c.fillRect(0, y, W, 1); c.globalAlpha = 1;
+  c.strokeStyle = '#1e2124'; c.lineWidth = 12; rrect(c, 6, 6, W-12, H-12, 30); c.stroke();
+  // black storage block with the plate slots
+  c.fillStyle = '#1b1c1e'; rrect(c, X(-2.6), Z(-1.62), 2.0*k, 2.74*k, 14); c.fill();
+  c.fillStyle = '#060607';
+  for(const P of DW_PLATES){ const v = dwPlateVis[P.id]; rrect(c, X(v.slot.x - v.t/2 - 0.03), Z(v.slot.z - v.R - 0.02), (v.t + 0.06)*k, (2*v.R + 0.04)*k, 4); c.fill(); }
+  // carrier storage hole
+  c.fillStyle = '#050506'; c.beginPath(); c.arc(X(DW_CS.x), Z(DW_CS.z), DW_CAR_HOLE*k, 0, 7); c.fill();
+  // black panel (rounded left end) carrying the ball post, the level and the valves
+  const pz0 = Z(-0.72), pz1 = Z(1.18), pr = (pz1 - pz0)/2, px0 = X(-0.55) + pr;
+  c.fillStyle = '#1c1d1f'; c.beginPath(); c.moveTo(W - 12, pz0); c.lineTo(px0, pz0); c.arc(px0, pz0 + pr, pr, -Math.PI/2, Math.PI/2, true); c.lineTo(W - 12, pz1); c.closePath(); c.fill();
+  c.strokeStyle = '#e9ebec'; c.lineWidth = 3; c.beginPath(); c.arc(px0, pz0 + pr, pr - 2, Math.PI*0.62, Math.PI*1.38); c.stroke();
+  c.fillStyle = '#0b0b0c'; c.beginPath(); c.arc(X(DW_COL.x), Z(DW_COL.z), 0.36*k, 0, 7); c.fill();
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  // AMETEK label (top right)
+  c.fillStyle = '#121314'; c.fillRect(X(0.25), Z(-1.5), 1.55*k, 0.24*k);
+  c.fillStyle = '#eceeef'; c.font = 'italic 800 34px Arial,sans-serif'; c.fillText('AMETEK', X(0.95), Z(-1.41));
+  c.fillStyle = '#c42f27'; c.beginPath(); c.moveTo(X(0.36), Z(-1.3)); c.lineTo(X(0.44), Z(-1.47)); c.lineTo(X(0.52), Z(-1.3)); c.closePath(); c.fill();
+  c.fillStyle = '#d4d6d8'; c.font = '600 11px Arial,sans-serif'; c.fillText('MANSFIELD & GREEN DIVISION', X(1.02), Z(-1.3));
+  c.fillStyle = '#25282b'; c.textAlign = 'left'; c.font = '500 26px Arial,sans-serif'; c.fillText('Model PK II', X(0.27), Z(-1.12));
+  c.font = '500 19px Arial,sans-serif'; c.fillText('Pneumatic Dead Weight Tester', X(0.27), Z(-0.96));
+  c.font = '500 15px "IBM Plex Mono",monospace'; c.fillText(`0–300 "W.C. · S/N ${String((S.ids && S.ids.dwt) || '000000')}`, X(0.27), Z(-0.82));
+  // valve markings (white on the black panel): OFF up, ON left, VENT right
+  c.textAlign = 'center'; c.fillStyle = '#eef0f1'; c.font = '700 17px Arial,sans-serif';
+  for(const kk of ['in', 'out']){
+    const V = DW_VALVE[kk];
+    c.fillText('OFF', X(V.x - 0.1), Z(V.z - 0.33)); c.fillText('ON', X(V.x - 0.6), Z(V.z + 0.05));
+  }
+  c.fillText('VENT', X(DW_VALVE.out.x + 0.52), Z(DW_VALVE.out.z + 0.03));
+  c.font = '700 21px Arial,sans-serif'; c.fillText('INLET', X(2.4), Z(DW_VALVE.in.z - 0.03)); c.fillText('OUTLET', X(2.38), Z(DW_VALVE.out.z + 0.3));
+  c.font = '700 13px Arial,sans-serif'; c.textAlign = 'left';
+  ['CAUTION:', 'clean or replace', 'filter periodically'].forEach((t, i) => c.fillText(t, X(2.08), Z(-0.1 + i*0.085)));
+  // calibration sticker (bottom right)
+  c.textAlign = 'center';
+  c.fillStyle = '#f2f2ef'; c.fillRect(X(1.45), Z(1.28), 0.95*k, 0.48*k);
+  c.fillStyle = '#f2d21b'; c.fillRect(X(1.47), Z(1.36), 0.91*k, 0.1*k);
+  c.fillStyle = '#1b2127'; c.font = '800 15px Arial,sans-serif'; c.fillText('CALIBRATED', X(1.92), Z(1.41));
+  c.font = '500 11px Arial,sans-serif'; c.fillText('N.I.S.T. TRACEABLE', X(1.92), Z(1.33)); c.fillText('DATE ___  DUE ___', X(1.92), Z(1.56)); c.fillText('TECH ___', X(1.92), Z(1.67));
+  // bull's-eye level
+  const bx = X(DW_BULL.x), bz = Z(DW_BULL.z);
+  c.fillStyle = '#c8ccd0'; c.beginPath(); c.arc(bx, bz, 30, 0, 7); c.fill();
+  c.fillStyle = '#e1e6da'; c.beginPath(); c.arc(bx, bz, 22, 0, 7); c.fill();
+  c.strokeStyle = '#3a4046'; c.lineWidth = 2; c.beginPath(); c.arc(bx, bz, 8, 0, 7); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.arc(bx + 1, bz - 1, 6, 0, 7); c.fill();
+  DWT.t.needsUpdate = true;
+}
+addObst(DWG, 0, 0, 2.85, 2.05, () => S.std === 'dwt'); addObst(DWG, 0, -2.35, 2.85, 0.4, () => S.std === 'dwt');
+// pointer angles (pointer is local +x): OFF → back, ON → left, VENT → right
+const DW_ANG = {in: {false: Math.PI/2, true: Math.PI}, out: {off: Math.PI/2, open: Math.PI, vent: 0}};
+// weight carrier seated on the ball (plates stack on its flange, heaviest at the bottom as the manual says) or in its
+// storage well; plates not on the carrier stand in their storage slots
+function dwLayout(){
+  const D = S.dw;
+  if(D.carrier){ dwCarrier.position.set(DW_COL.x, DW_TOP + DW_CAR_ON + (D.carY || 0), DW_COL.z); dwCarrier.rotation.x = 0; }
+  else { dwCarrier.position.set(DW_CS.x, DW_TOP + DW_CAR_STORE, DW_CS.z); dwCarrier.rotation.set(Math.PI, 0, 0); dwBallMesh.position.y = DW_TOP + DW_BALL_TOP - 0.24; }
+  let y = DW_SEAT;
+  for(const P of DW_PLATES){
+    const v = dwPlateVis[P.id];
+    if(D.carrier && D.plates[P.id]){
+      if(v.m.parent !== dwCarrier) dwCarrier.add(v.m);
+      v.m.rotation.set(0, 0, 0); v.m.position.set(0, y, 0); y += v.t + 0.004;
+    } else {
+      if(v.m.parent !== DWG) DWG.add(v.m);
+      // stored on edge, sunk to the centre line: only the top half shows above the plate
+      v.m.rotation.set(0, 0, Math.PI/2); v.m.position.set(v.slot.x + v.t/2, DW_TOP, v.slot.z);
+    }
+  }
+  DW_VALVE.in.g.rotation.y = DW_ANG.in[!!D.inlet];
+  DW_VALVE.out.g.rotation.y = DW_ANG.out[D.outlet];
+}
 
 // ================= Emerson 475 communicator =================
 const H475 = new THREE.Group();
@@ -1258,7 +1555,7 @@ function routeGrid(){
   if(RG) return RG;
   scene.updateMatrixWorld(true);
   const N = RT.nx*RT.nz, block = new Uint8Array(N), near = new Float32Array(N);
-  const inv = OBST.map(o => ({o, m: new THREE.Matrix4().copy(o.parent.matrixWorld).invert()}));
+  const inv = OBST.filter(o => !o.cond || o.cond()).map(o => ({o, m: new THREE.Matrix4().copy(o.parent.matrixWorld).invert()}));
   const v = new THREE.Vector3();
   for(let iz = 0; iz < RT.nz; iz++) for(let ix = 0; ix < RT.nx; ix++){
     const i = iz*RT.nx + ix;
@@ -1507,7 +1804,7 @@ function cableDesc(u){
 }
 
 // ================= pneumatic network =================
-const PNODES = ['R1','R2','R3','R4','G1','G2','G3','G4','P04H','P04L','MH','ML','HC','LC','ATM','hose:h2','hose:h2b','hose:h3a','hose:h3b'];
+const PNODES = ['R1','R2','R3','R4','G1','G2','G3','G4','P04H','P04L','MH','ML','HC','LC','ATM','DWI','DWO','DWS','hose:h2','hose:h2b','hose:h3a','hose:h3b'];
 const VOL = {HC:0.2, LC:0.2, 'hose:h2':1, 'hose:h2b':1, 'hose:h3a':1.2, 'hose:h3b':1.2};
 function uf(nodes){
   const par = {};
@@ -1539,6 +1836,12 @@ function solvePneu(){
   if(V.EQ) U('HC','LC');
   if(V.HV) U('HC','ATM');
   if(V.LV) U('LC','ATM');
+  // PK II: DWS is the tester's internal (regulated) chamber. OUTLET OPEN joins it to the outlet port, VENT dumps the
+  // outlet port to atmosphere, OFF seals the port. An open outlet with nothing plugged in blows the air away.
+  if(S.std === 'dwt'){
+    if(S.dw.outlet === 'open'){ U('DWO','DWS'); if(!att.has('DWO')) U('DWO','ATM'); }
+    else if(S.dw.outlet === 'vent') U('DWO','ATM');
+  }
   const groups = {};
   PNODES.forEach(n => (groups[f(n)] = groups[f(n)] || []).push(n));
   S.venting = false; S.dualReg = false;
@@ -1546,6 +1849,7 @@ function solvePneu(){
     const regs = g.filter(n => REGS[n]);
     let p;
     if(g.includes('ATM')){ p = 0; if(regs.some(r => S.reg[r] > 0.05)) S.venting = true; }
+    else if(g.includes('DWS')) p = Math.max(S.dw.pInt, ...regs.map(r => S.reg[r]));
     else if(regs.length){ p = Math.max(...regs.map(r => S.reg[r])); if(regs.length > 1) S.dualReg = true; }
     else {
       let sw = 0, sp = 0;
@@ -1555,6 +1859,14 @@ function solvePneu(){
     for(const n of g) S.P[n] = p;
   }
   S.P.ATM = 0;
+  if(S.std === 'dwt'){
+    // supply only counts when a regulator feeds the INLET fitting
+    const gi = groups[f('DWI')], ri = gi.filter(n => REGS[n]);
+    S.dw.sup = gi.includes('ATM') || !ri.length ? 0 : Math.max(...ri.map(r => S.reg[r]));
+    const leak = f('DWS') === f('ATM');
+    if(leak && !S.dw.leak && S.dw.inlet && S.dw.sup > 1) toast('The PK II OUTLET is open with nothing sealing it, so the air escapes and the weights drop. Plug in the outlet hose or turn the OUTLET off.', 'bad');
+    S.dw.leak = leak;
+  }
   if(S.venting && !S._wasVenting) toast('Air is venting to atmosphere: a regulator is connected to an open vent, port or hose end.', 'bad');
   S._wasVenting = S.venting;
   const pm = S.P.P04H - S.P.P04L;
@@ -1571,6 +1883,89 @@ function hoseNetwork(){
   const {f, U} = uf(PNODES);
   for(const k in S.hoses) for(const e of S.hoses[k]) if(e) U('hose:'+k, e);
   return f;
+}
+
+// ================= PK II deadweight tester =================
+const dwLoad = () => S.dw.carrier ? DW_BASE + DW_PLATES.reduce((a, P) => a + (S.dw.plates[P.id] ? P.v : 0), 0) : 0;   // "W.C.
+// The internal chamber follows the plate load when supply and inlet allow; the flow regulator fills it going up,
+// the floating ball relieves the excess going down. Returns true when the pressure moved (re-solve the network).
+function dwTick(dt){
+  const D = S.dw, load = dwLoad()/PSI;
+  let tgt, canFloat = false;
+  if(!D.inlet || D.leak || !D.carrier) tgt = 0;
+  else if(D.sup >= load + DW_FLOAT_MARGIN){ tgt = load; canFloat = true; }
+  else tgt = Math.min(D.sup, load);
+  const p0 = D.pInt, d = tgt - p0, tau = d > 0 ? 0.45 : 0.7;
+  // exponential approach with a minimum rate so the tail settles in a second or two
+  let step = d * (1 - Math.exp(-dt/tau));
+  if(Math.abs(step) < 0.25*dt) step = Math.sign(d) * Math.min(Math.abs(d), 0.25*dt);
+  D.pInt += step;
+  if(Math.abs(D.pInt - tgt) < 2e-5) D.pInt = tgt;
+  const fl = canFloat && D.pInt === tgt;
+  if(fl !== D.float){ D.float = fl; updateDwHud(); }
+  return Math.abs(D.pInt - p0) > 1e-7;
+}
+function dwStatusText(){
+  const D = S.dw, load = dwLoad();
+  if(!D.carrier) return ['Weight carrier is in storage. Slip it over the ceramic ball first (it is 4 "W.C. on its own).', 'bad'];
+  if(!D.inlet) return ['INLET off: no supply to the tester. Weights resting.', ''];
+  if(D.sup < 0.5) return ['No supply: connect a regulator to the PK II INLET and set it to 30 psi.', 'bad'];
+  if(D.leak) return ['OUTLET open to atmosphere: the air escapes and the weights can\'t float.', 'bad'];
+  if(D.sup < load/PSI + DW_FLOAT_MARGIN) return [`Supply ${D.sup.toFixed(1)} psi is too low to float ${load} "W.C.; use 30 psi.`, 'bad'];
+  if(!D.float) return ['Pressurising… weights lifting.', ''];
+  return [`FLOATING · ${load} "W.C. · outlet ${D.outlet.toUpperCase()}${D.outlet === 'open' ? '' : D.outlet === 'off' ? ' (port sealed)' : ' (port vented)'}`, 'ok'];
+}
+function updateDwHud(){
+  if(!$('dwSec') || $('dwSec').hidden) return;
+  const D = S.dw, load = dwLoad();
+  $('dwLoad').textContent = String(load);
+  $('dwState').textContent = `${D.float ? 'floating' : 'not floating'} · supply ${D.sup.toFixed(1)} psi`;
+  $('dwPlates').innerHTML = `<button class="dwp ${D.carrier ? 'on' : ''}" data-car="1" title="Weight carrier (4 &quot;W.C.): goes on the ball before any plates">4<small>carrier</small></button>` +
+    DW_PLATES.map(P => `<button class="dwp ${D.plates[P.id] ? 'on' : ''}" data-p="${P.id}" title="${P.v} &quot;W.C. plate">${P.v}<small>"W.C.</small></button>`).join('');
+  $('dwPlates').querySelectorAll('[data-p]').forEach(b => b.onclick = () => dwTogglePlate(b.dataset.p));
+  $('dwPlates').querySelector('[data-car]').onclick = dwToggleCarrier;
+  [...$('dwIn').children].forEach(b => b.classList.toggle('on', (b.dataset.o === '1') === !!D.inlet));
+  [...$('dwOut').children].forEach(b => b.classList.toggle('on', b.dataset.o === D.outlet));
+  const [t, k] = dwStatusText(); const st = $('dwStat'); st.textContent = t; st.className = 'dwstat ' + k;
+}
+function dwTogglePlate(id){
+  if(!S.mode || !isDW()) return;
+  const P = DW_PLATES.find(x => x.id === id); if(!P) return;
+  if(!S.dw.carrier){ toast('Put the weight carrier on the ceramic ball first. The plates slide over the carrier tube.', 'bad'); return; }
+  S.dw.plates[id] = !S.dw.plates[id];
+  dwLayout(); updateDwHud(); updateStepState();
+  toast(`${P.v} "W.C. plate ${S.dw.plates[id] ? 'loaded onto the carrier' : 'returned to storage'}: load ${dwLoad()} "W.C.`);
+}
+function dwToggleCarrier(){
+  if(!S.mode || !isDW()) return;
+  const D = S.dw;
+  if(D.carrier && DW_PLATES.some(P => D.plates[P.id])){ toast('Take the plates off before lifting the weight carrier off the ball.', 'bad'); return; }
+  D.carrier = !D.carrier; D.carY = 0;
+  dwLayout(); updateDwHud(); updateStepState();
+  toast(D.carrier ? 'Weight carrier slipped over the ceramic ball: load 4 "W.C. Now add plates, heaviest first.' : 'Weight carrier back in its storage well.');
+}
+function dwSetInlet(on){
+  if(!S.mode || !isDW()) return;
+  S.dw.inlet = on; dwLayout(); recompute(); updateDwHud();
+  toast(on && !S.dw.carrier ? 'PK II INLET ON, but the weight carrier isn\'t on the ball. Slip the carrier on first (manual step 1).' : `PK II INLET ${on ? 'ON' : 'OFF'}`, on && !S.dw.carrier ? 'bad' : '');
+}
+function dwSetOutlet(o){
+  if(!S.mode || !isDW()) return;
+  S.dw.outlet = o; dwLayout(); recompute(); updateDwHud();
+  toast(`PK II OUTLET ${o.toUpperCase()}${o === 'vent' ? ': the instrument side is vented to atmosphere' : o === 'off' ? ': the outlet port is sealed' : ''}`);
+}
+function applyStd(){
+  const dw = isDW();
+  DWG.visible = dw;
+  // the deadweight bench has no pressure module: hide the P04, its cable and its 754 controls
+  P04G.visible = !dw; p04CableGroup.visible = !dw;
+  if(dw) S.p04.cable = false;
+  $('p04Btn').parentElement.hidden = dw;
+  $('p04State').hidden = dw;
+  $('dwSec').hidden = !dw;
+  const cb = [...$('camSeg').children].find(b => b.dataset.v === 'dwt'); if(cb) cb.hidden = !dw;
+  RG = null;
+  dwLayout(); updateDwHud();
 }
 
 // ================= electrical loop (banana leads) =================
@@ -2102,8 +2497,8 @@ const METHODS = {
   ],
   lower: () => [
     WARN,
-    () => ({text:'Apply low pressure to the sensor (the LRV).\n\nPress OK when the pressure is stable.', buttons:[['ABORT', mAbort], ['OK', mNext]]}),
-    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n(read it from the 754 / P04):`, (x, v) => {
+    () => ({text:`Apply low pressure to the sensor (${isDW() ? 'your lowest test point' : 'the LRV'}).\n\nPress OK when the pressure is stable.`, buttons:[['ABORT', mAbort], ['OK', mNext]]}),
+    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n${isDW() ? '(the PK II load: carrier + plates)' : '(read it from the 754 / P04)'}:`, (x, v) => {
       const T = S.tx, dp = dpTrue(), raw = txRaw(T, dp), pv = T.tk*raw + T.tc, val = x*UNITS[T.cfg.units];
       v.ok = Math.abs(val - pv) <= 0.05*TX_URL;
       if(v.ok){ T.tc += val - pv; T.lo = {raw, val}; markTrim(); }
@@ -2115,8 +2510,8 @@ const METHODS = {
   ],
   upper: () => [
     WARN,
-    () => ({text:'Apply high pressure to the sensor (the URV).\n\nPress OK when the pressure is stable.', buttons:[['ABORT', mAbort], ['OK', mNext]]}),
-    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n(read it from the 754 / P04):`, (x, v) => {
+    () => ({text:`Apply high pressure to the sensor (${isDW() ? 'your highest test point' : 'the URV'}).\n\nPress OK when the pressure is stable.`, buttons:[['ABORT', mAbort], ['OK', mNext]]}),
+    numStep(`Enter applied pressure in ${S.tx.cfg.units}\n${isDW() ? '(the PK II load: carrier + plates)' : '(read it from the 754 / P04)'}:`, (x, v) => {
       const T = S.tx, dp = dpTrue(), raw = txRaw(T, dp), pv = T.tk*raw + T.tc, val = x*UNITS[T.cfg.units];
       const anchor = T.lo || {raw: -T.tc/T.tk, val: 0};
       v.err = '';
@@ -2403,10 +2798,10 @@ function updateHighlights(){
   for(const p of PORTS) p.ring.visible = false;
   if(S.pending && JMAP[S.pending]) JMAP[S.pending].ring.visible = true;
   if(S.mode === 'practice'){
-    const s = PSTEPS[S.step];
-    if(s && !s.check()){
-      (s.jacks || []).forEach(id => { if(JMAP[id] && !stackAt(id).length) JMAP[id].ring.visible = true; });
-      (s.ports || []).forEach(id => { const p = PMAP[id === 'REG' ? S.regSel : id]; if(p && !hoseOf(p.id)) p.ring.visible = true; });
+    const s = STEPS()[S.step];
+    if(s){
+      (s.jacks || []).forEach(id => { if(JMAP[id]) JMAP[id].ring.visible = true; });
+      (s.ports || []).forEach(id => { const p = PMAP[id === 'REG' ? S.regSel : id]; if(p) p.ring.visible = true; });
     }
   }
   if(S.tool === 'hose'){
@@ -2438,11 +2833,28 @@ function renderSheet(){
       ${W(inp(`r.${i}.in`))}${W(inp(`r.${i}.req`))}${W(pmInp(`r.${i}.allow`))}${W(inp(`r.${i}.af`))}${W(inp(`r.${i}.e1`))}
       ${i === 0 ? '<td class="na2" colspan="2" rowspan="10"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="2" y1="2" x2="98" y2="98"/><line x1="98" y1="2" x2="2" y2="98"/></svg><span>N/A</span></td>' : ''}
       <td class="lft">${inp(`r.${i}.al`)}</td>${W(inp(`r.${i}.e3`))}</tr>`).join('');
+  const isTut = S.mode === 'practice';
+  const list = isTut ? STEPS() : null;
+  const tutStep = isTut ? list[S.step] : null;
+  const pct = isTut ? Math.round(((S.step + 1) / list.length) * 100) : 0;
+  const tutBar = tutStep ? `<div class="tutbar">
+      <div class="tutprog"><span style="width:${pct}%"></span></div>
+      <div class="trow">
+        <span class="ttag">STEP ${S.step+1} OF ${list.length} · ${(tutStep.phase || 'CAL SHEET').toUpperCase()} — ${tutStep.t}</span>
+        <div class="row">
+          <button class="btn sm" id="shTutHide">Hide sheet</button>
+          ${S.step > 0 ? '<button class="btn sm" id="shTutPrev">← Back</button>' : ''}
+          ${!tutStep.end ? '<button class="btn sm primary" id="shTutNext">Next →</button>' : ''}
+        </div>
+      </div>
+      ${tutStep.sheetTip ? `<div class="tvals">${tutStep.sheetTip()}</div>` : ''}
+    </div>` : '';
   el.innerHTML = `
-    <div class="calhead">
-      ${S.mode === 'practice' || S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
+    ${tutBar}
+    ${isTut ? '' : `<div class="calhead">
+      ${S.mode === 'sandbox' || S.mode === 'free' ? '<button class="btn sm" id="sheetCheck">Check sheet</button><button class="btn sm" id="sheetClearFlags">Clear marks</button>' : ''}
       <button class="btn sm primary" id="sheetClose">Back to bench</button>
-    </div>
+    </div>`}
     <div class="calwrap"><div class="calpaper">
     <div class="caltitle">Instrument Calibration Report</div>
     <table class="cal">
@@ -2489,10 +2901,33 @@ function renderSheet(){
     </table>
     <div class="calfoot">Cal_Sheet-rev.2.xls</div>
     </div></div>
-    <p class="sheetnote">Leave the supervisor's signature blank. Use the same number of decimal places as your instruments: "W.C. to one decimal place (inputs, tolerance, P04 accuracy) and mA to three. Trial #2 (cols 8–9) is not used in this practical, so it's crossed out.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the P04 label. Hover over each device to read them.' : ''}</p>`;
-  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { if(x.parentNode.classList.contains('pm') && /^\s*(±|\+-|\+\/-)/.test(x.value)) x.value = x.value.replace(/^\s*(±|\+-|\+\/-)\s*/, ''); setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); if(S.mode === 'practice') updateStepState(); });
-  el.querySelectorAll('input[type=checkbox]').forEach(x => x.onchange = () => { setPath(x.dataset.k, x.checked); if(S.mode === 'practice') updateStepState(); });
-  $('sheetClose').onclick = () => toggleSheet(false);
+    <p class="sheetnote">${isDW()
+      ? `Leave the supervisor's signature blank. Deadweight tester: the input values are whole numbers of "W.C. that the plates can make (any points between the LRV and URV, rising in rows 1–5, then the same points falling), written to one decimal place. Col 3 is the mA each point should give, to three decimals. The tester's accuracy is ±0.05 % of reading. Trial #2 (cols 8–9) is not used in this practical, so it's crossed out.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the PK II top plate. Hover over each device to read them.' : ''}`
+      : `Leave the supervisor's signature blank. Use the same number of decimal places as your instruments: "W.C. to one decimal place (inputs, tolerance, P04 accuracy) and mA to three. Trial #2 (cols 8–9) is not used in this practical, so it's crossed out.${S.mode === 'practice' ? ' Serial numbers are on the 3051 nameplate and the P04 label. Hover over each device to read them.' : ''}`}</p>`;
+  if(isTut){
+    const focusSet = new Set((tutStep && tutStep.focus) || []);
+    el.querySelectorAll('input[type=text],input[type=checkbox]').forEach(x => {
+      x.disabled = true;
+      const k = x.dataset.k;
+      if(focusSet.has(k)){
+        x.classList.add('tut-focus');
+        const td = x.closest('td');
+        if(td) td.classList.add('tut-cell');
+      } else if((x.type === 'text' && String(x.value).trim()) || (x.type === 'checkbox' && x.checked)){
+        x.classList.add('okc');
+      }
+    });
+    const sth = $('shTutHide');
+    if(sth) sth.onclick = () => tutToggleSheet(true);
+    const stp = $('shTutPrev');
+    if(stp) stp.onclick = () => applyTutorialState(S.step - 1);
+    const stn = $('shTutNext');
+    if(stn) stn.onclick = () => advancePractice();
+    return;
+  }
+  el.querySelectorAll('input[type=text],textarea').forEach(x => x.oninput = () => { if(x.parentNode.classList.contains('pm') && /^\s*(±|\+-|\+\/-)/.test(x.value)) x.value = x.value.replace(/^\s*(±|\+-|\+\/-)\s*/, ''); setPath(x.dataset.k, x.value); x.classList.remove('flag','okc'); });
+  el.querySelectorAll('input[type=checkbox]').forEach(x => x.onchange = () => { setPath(x.dataset.k, x.checked); });
+  const scl = $('sheetClose'); if(scl) scl.onclick = () => toggleSheet(false);
   const sc = $('sheetCheck');
   if(sc) sc.onclick = () => {
     const g = gradeSheet();
@@ -2523,15 +2958,25 @@ function parseNum(s){
   return {v, dec: dot < 0 ? 0 : str.length - dot - 1};
 }
 const ROW_PCT = [0,1,2,3,4,4,3,2,1,0];
-const rowInput = i => S.sc.pts[ROW_PCT[i]];
-const rowReq = i => 4 + 4*ROW_PCT[i];
+// Deadweight mode: the student picks whole-number points in LRV–URV. Fallback (blank / invalid cell) is the nearest
+// whole number to the 0/25/50/75/100 % point, with the ends pulled inside the range.
+function dwSuggest(){ const sc = S.sc; return sc.pts.map((p, k) => k === 0 ? Math.ceil(sc.lrv - 1e-9) : k === 4 ? Math.floor(sc.urv + 1e-9) : Math.round(p)); }
+function dwRowVal(i){
+  const p = parseNum(S.sheet.r[i].in);
+  return p && Math.abs(p.v - Math.round(p.v)) < 1e-9 && p.v >= S.sc.lrv - 1e-9 && p.v <= S.sc.urv + 1e-9 ? p.v : null;
+}
+const reqFor = x => 4 + 16*(x - S.sc.lrv)/S.sc.span;
+const rowInput = i => isDW() ? (dwRowVal(i) ?? dwSuggest()[ROW_PCT[i]]) : S.sc.pts[ROW_PCT[i]];
+const rowReq = i => isDW() ? reqFor(rowInput(i)) : 4 + 4*ROW_PCT[i];
 function p04ResidualWC(){ return (S.p04.drift - S.p04.zc) * PSI; }
+// error of the reference the student reads the applied pressure from (the deadweight load is exact)
+const stdResidualWC = () => isDW() ? 0 : p04ResidualWC();
 function expectedAF(i){
-  const dp = rowInput(i) - p04ResidualWC();
+  const dp = rowInput(i) - stdResidualWC();
   return txExpected(S.txAF, dp, correctCfg());
 }
 function expectedAL(i){
-  const dp = rowInput(i) - p04ResidualWC();
+  const dp = rowInput(i) - stdResidualWC();
   return txExpected(S.tx, dp, S.tx.cfg);
 }
 function actualALerr(i){ return txExpected(S.tx, rowInput(i), S.tx.cfg) - rowReq(i); }
@@ -2582,10 +3027,26 @@ function gradeSheet(){
   // columns
   const colCheck = (key, fn) => { let n = 0; sh.r.forEach((r, i) => { const ok = fn(r[key], i, r); flags[`r.${i}.${key}`] = ok; if(ok) n++; }); return n; };
   let decBad = 0;
-  const c2 = colCheck('in', (s, i) => { const p = parseNum(s); if(p && p.dec !== 1) decBad++; return !!p && Math.abs(p.v - rowInput(i)) <= 0.06 && p.dec === 1; });
-  items.push(item('Col 2 · input values', scaled(2, c2, 10), 2, `${c2}/10 correct (${sc.pts.map(x => x.toFixed(1)).join(', ')} "W.C.).` + (decBad ? ` ${decBad} value(s) don't have exactly one decimal place.` : '')));
-  const c3 = colCheck('req', (s, i) => { const p = parseNum(s); return !!p && Math.abs(p.v - rowReq(i)) < 1e-6 && p.dec === 3; });
-  items.push(item('Col 3 · output as required', c3 === 10 ? 1 : c3 >= 7 ? 0.5 : 0, 1, `${c3}/10 correct. Write them as 4.000, 8.000, 12.000, 16.000 and 20.000 mA (three decimals).`));
+  if(isDW()){
+    // any whole numbers inside LRV–URV, rising in rows 1–5, the same points falling in rows 6–10
+    const pv = sh.r.map(r => parseNum(r.in)), ok1 = i => dwRowVal(i) != null;
+    const c2 = colCheck('in', (s, i) => {
+      const p = pv[i]; if(p && p.dec !== 1) decBad++;
+      if(!ok1(i) || p.dec !== 1) return false;
+      if(i >= 5) return ok1(9 - i) && pv[9 - i].v === p.v;
+      return (i === 0 || !ok1(i - 1) || p.v > pv[i - 1].v) && (i === 4 || !ok1(i + 1) || p.v < pv[i + 1].v);
+    });
+    const outR = sh.r.filter((r, i) => pv[i] && dwRowVal(i) == null).length;
+    items.push(item('Col 2 · input values', scaled(2, c2, 10), 2, `${c2}/10 OK. With the deadweight tester, the inputs are whole numbers of "W.C. between the LRV (${sc.lrv.toFixed(1)}) and URV (${sc.urv.toFixed(1)}), written with one decimal (e.g. ${dwSuggest()[1].toFixed(1)}). They rise in rows 1–5 and repeat in reverse in rows 6–10.` + (outR ? ` ${outR} value(s) aren't a whole number inside the range.` : '') + (decBad ? ` ${decBad} value(s) don't have exactly one decimal place.` : '')));
+    const c3 = colCheck('req', (s, i) => { const p = parseNum(s); return !!p && Math.abs(p.v - rowReq(i)) <= 0.0006 && p.dec === 3; });
+    const ex = rowInput(1);
+    items.push(item('Col 3 · output as required', c3 === 10 ? 1 : c3 >= 7 ? 0.5 : 0, 1, `${c3}/10 correct. Col 3 = 4 + 16 × (input − LRV) ÷ span, to three decimals. For example, row 2: 4 + 16 × (${ex.toFixed(1)} − ${sc.lrv.toFixed(1)}) ÷ ${sc.span.toFixed(1)} = ${reqFor(ex).toFixed(3)} mA.`));
+  } else {
+    const c2 = colCheck('in', (s, i) => { const p = parseNum(s); if(p && p.dec !== 1) decBad++; return !!p && Math.abs(p.v - rowInput(i)) <= 0.06 && p.dec === 1; });
+    items.push(item('Col 2 · input values', scaled(2, c2, 10), 2, `${c2}/10 correct (${sc.pts.map(x => x.toFixed(1)).join(', ')} "W.C.).` + (decBad ? ` ${decBad} value(s) don't have exactly one decimal place.` : '')));
+    const c3 = colCheck('req', (s, i) => { const p = parseNum(s); return !!p && Math.abs(p.v - rowReq(i)) < 1e-6 && p.dec === 3; });
+    items.push(item('Col 3 · output as required', c3 === 10 ? 1 : c3 >= 7 ? 0.5 : 0, 1, `${c3}/10 correct. Write them as 4.000, 8.000, 12.000, 16.000 and 20.000 mA (three decimals).`));
+  }
   const c4 = colCheck('allow', s => { const p = parseNum(s); return !!p && Math.abs(Math.abs(p.v) - sc.allow) <= 0.005 + sc.allow*0.04 && p.dec === 3; });
   items.push(item('Col 4 · allowable error', c4 === 10 ? 1 : c4 >= 7 ? 0.5 : 0, 1, `±${sc.allow.toFixed(3)} mA (${sc.tolPct.toFixed(2)} % × 16 mA) on every row. ${c4}/10 correct.`));
   const c5 = colCheck('af', (s, i) => { const p = parseNum(s); return !!p && p.dec === 3 && Math.abs(p.v - expectedAF(i)) <= 0.02; });
@@ -2601,7 +3062,12 @@ function gradeSheet(){
   // equipment
   const E = sh.eq;
   const ia = parseNum(E.ia);
-  const inRow = [
+  const dwAcc = 0.0005 * sc.urv, dwAcc1 = r1(dwAcc);
+  const inRow = isDW() ? [
+    ['eq.ie', okStr(E.ie, /dead\s*-?\s*weight|dwt|tester/i)], ['eq.im', okStr(E.im, /ametek/i)], ['eq.imo', okStr(E.imo, /pk|304|300/i)],
+    ['eq.is', String(E.is).replace(/\s/g, '') === S.ids.dwt], ['eq.ir', okStr(E.ir, /300|304/)],
+    ['eq.ia', !!ia && ((Math.abs(ia.v - 0.05) < 1e-6 && /%/.test(E.ia)) || (/w|h2o|"/i.test(E.ia) && (Math.abs(ia.v - dwAcc) <= 0.015 || (Math.abs(ia.v - dwAcc1) <= 0.051 && ia.dec === 1))))]
+  ] : [
     ['eq.ie', okStr(E.ie, /module|p04|pressure/i)], ['eq.im', okStr(E.im, /fluke/i)], ['eq.imo', okStr(E.imo, /p\s*0?4/i)],
     ['eq.is', String(E.is).replace(/\s/g, '') === S.ids.p04], ['eq.ir', okStr(E.ir, /15|41[45]/)],
     ['eq.ia', !!ia && ((Math.abs(ia.v - 0.2) < 0.051 && ia.dec === 1 && /w|h2o|"/i.test(E.ia)) || (Math.abs(ia.v - 0.05) < 1e-6 && /%/.test(E.ia)) || (Math.abs(ia.v - 0.0075) < 0.0006))]
@@ -2612,8 +3078,9 @@ function gradeSheet(){
   ];
   [...inRow, ...outRow].forEach(([k, ok]) => flags[k] = ok);
   const eqN = [...inRow, ...outRow].filter(x => x[1]).length;
-  items.push(item('Calibration equipment used', scaled(2, eqN, 12), 2,
-    `Input: Pressure Module · Fluke · 700P04 · S/N ${S.ids.p04} · 0–15 psig (0–415.6 "W.C.) · ±0.2 "W.C. (0.05 % FS = 0.0075 psi → one decimal). Output: Documenting Process Calibrator · Fluke · 754 · S/N ${S.ids.f754}.`));
+  items.push(item('Calibration equipment used', scaled(2, eqN, 12), 2, isDW() ?
+    `Input: Deadweight Tester · Ametek · PK II · S/N ${S.ids.dwt} · 0–300 "W.C. · ±${dwAcc1.toFixed(1)} "W.C. (0.05 % of reading at URV ${sc.urv.toFixed(1)} = ${dwAcc.toFixed(3)} → one decimal, or ±0.05 % of reading). Output: Process Calibrator · Fluke · 754 · S/N ${S.ids.f754} · 4–20.000 mA · ±0.007 mA.` :
+    `Input: Pressure Module · Fluke · 700P04 · S/N ${S.ids.p04} · 0–415.7 "W.C. (0–15 psig) · ±0.2 "W.C. (0.05 % FS → one decimal). Output: Process Calibrator · Fluke · 754 · S/N ${S.ids.f754} · 4–20.000 mA · ±0.007 mA.`));
   return {sec:{name:'Calibration sheet', max:20, items}, flags};
 }
 
@@ -2629,6 +3096,7 @@ function gradeSetup(){
     return false;
   }).length;
   items.push(item('Lead colours', S.leads.length && !badCol ? 1 : 0, 1, badCol ? `${badCol} lead(s) break the red = +, black = − convention.` : S.leads.length ? 'Red on +, black on −.' : 'No leads placed.'));
+  if(isDW()) return gradeSetupDW(items);
   const p = S.p04;
   items.push(item('P04 connected & zeroed', (p.cable ? 1 : 0) + (p.zeroed && !p.zeroBad ? 1 : 0) - (p.over ? 1 : 0), 2,
     (!p.cable ? 'The P04 cable isn\'t connected to the 754. ' : '') + (!p.zeroed ? 'The module was never zeroed (CLEAR/ZERO with no pressure applied). ' : p.zeroBad ? 'The module was zeroed with pressure applied. ' : 'Zeroed with no pressure applied. ') + (p.over ? 'The module was over-ranged (> 15 psi).' : '')));
@@ -2647,6 +3115,32 @@ function gradeSetup(){
   const fs = F.on && F.loop && F.mode === 'measrc' && F.measFn === 'mA' && F.srcFn === 'P';
   items.push(item('754 setup', (fs ? 1 : 0) + (F.units === 'inH2O' ? 1 : 0), 2,
     (fs ? 'Loop power on, MEASURE mA / SOURCE pressure split screen. ' : 'The 754 should have loop power on and show MEASURE mA with SOURCE pressure (P04). ') + `Pressure units: ${F.units}${F.units === 'inH2O' ? '.' : ' (should be inH2O).'}`));
+  return {name:'Setup & connections', max:12, items};
+}
+function dwHook(){
+  const hf = hoseNetwork();
+  const supReg = Object.keys(REGS).find(r => hf(r) === hf('DWI'));
+  const outMH = hf('DWO') === hf('MH');
+  const regOnTx = Object.keys(REGS).some(r => hf(r) === hf('MH'));
+  return {supReg, outMH, regOnTx};
+}
+function gradeSetupDW(items){
+  const D = S.dw, H = dwHook();
+  const supOk = !!H.supReg && S.reg[H.supReg] >= 29;
+  items.push(item('PK II supply', (H.supReg ? 1 : 0) + (supOk && D.inlet ? 1 : 0), 2,
+    !H.supReg ? 'No regulator is connected to the PK II INLET. Use a 0–30 psi regulator (R1 or R4) and a hose to the INLET fitting.'
+    : `${REGS[H.supReg].name} → PK II INLET at ${S.reg[H.supReg].toFixed(1)} psi${supOk ? '' : ' (supply 30 psi, the tester needs 30 psig for its full range)'}. INLET valve ${D.inlet ? 'on' : 'OFF'}.`));
+  items.push(item('Pneumatic hook-up', H.outMH && !H.regOnTx ? 2 : H.outMH ? 1 : 0, 2,
+    H.outMH ? (H.regOnTx ? 'The PK II OUTLET reaches the 3051 H inlet, but a regulator is also on that line. Only the tester should pressurise the transmitter.' : 'PK II OUTLET → 3051 manifold H inlet.') : 'Run a hose from the PK II OUTLET fitting to the 3051 manifold HIGH inlet.'));
+  const V = S.valves;
+  const hsOk = V.HB && !V.HV && !V.EQ;
+  const lVent = sameAir('LC', 'ATM') && !V.EQ;
+  items.push(item('Manifold valves', (hsOk ? 1 : 0) + (lVent ? 1 : 0), 2,
+    `H block ${V.HB ? 'open' : 'CLOSED'}, H vent ${V.HV ? 'OPEN' : 'closed'}, equalizer ${V.EQ ? 'OPEN' : 'closed'}, L side ${lVent ? 'vented' : 'NOT vented'}. For a dry leg, apply pressure to H with L vented to atmosphere.`));
+  const F = S.f;
+  const fs = F.on && F.loop && (F.mode === 'measure' || F.mode === 'measrc') && F.measFn === 'mA';
+  items.push(item('754 setup', (fs ? 1 : 0) + (F.hartRes ? 1 : 0), 2,
+    (fs ? 'Loop power on, measuring mA. ' : 'The 754 should have loop power on and be measuring mA. ') + (F.hartRes ? 'HART resistor on.' : 'Turn the 250 Ω HART resistor on in SETUP.')));
   return {name:'Setup & connections', max:12, items};
 }
 function gradeConfig(){
@@ -2668,11 +3162,12 @@ function gradeCal(){
   const zBad = L.zero.some(z => z.ok && Math.abs(z.dp) > 0.05);
   items.push(item('Zero trim at 0 "W.C.', zGood && !zBad ? 2 : zGood ? 1 : 0, 2, zGood ? (zBad ? 'A good zero trim was done, but another one was done with pressure applied.' : 'Done with ΔP = 0, either equalized or both sides vented.') : zBad ? `Zero trim was done with ${fmtNum(L.zero.find(z => z.ok).dp, 2)} inH2O applied, which shifts the whole calibration.` : L.zero.length ? 'Zero trim was attempted with pressure applied, so the 3051 rejected it (excess correction). Equalize or vent first.' : 'No zero trim performed.'));
   const lo = L.lo.filter(z => z.ok).pop(), hi = L.hi.filter(z => z.ok).pop();
-  const res = p04ResidualWC();
-  const loOk = lo && Math.abs(lo.dp + res - sc.lrv) <= 0.6 && Math.abs(lo.entered - (lo.dp + res)) <= 0.15;
-  const hiOk = hi && Math.abs(hi.dp + res - sc.urv) <= 0.6 && Math.abs(hi.entered - (hi.dp + res)) <= 0.15 && (!lo || hi.t > lo.t);
+  const res = stdResidualWC(), tLo = trimPt('lo'), tHi = trimPt('hi');
+  const loOk = lo && Math.abs(lo.dp + res - tLo) <= 0.6 && Math.abs(lo.entered - (lo.dp + res)) <= 0.15;
+  const hiOk = hi && Math.abs(hi.dp + res - tHi) <= 0.6 && Math.abs(hi.entered - (hi.dp + res)) <= 0.15 && (!lo || hi.t > lo.t);
   items.push(item('Lower & upper sensor trim', (loOk ? 1 : 0) + (hiOk ? 1 : 0), 2,
-    `Lower trim: ${lo ? `${fmtNum(lo.entered, 1)} entered at ${fmtNum(lo.dp, 1)} applied` : 'not done'}. Upper trim: ${hi ? `${fmtNum(hi.entered, 1)} entered at ${fmtNum(hi.dp, 1)} applied` : 'not done'}. Apply the LRV and the URV and enter what the P04 reads.`));
+    `Lower trim: ${lo ? `${fmtNum(lo.entered, 1)} entered at ${fmtNum(lo.dp, 1)} applied` : 'not done'}. Upper trim: ${hi ? `${fmtNum(hi.entered, 1)} entered at ${fmtNum(hi.dp, 1)} applied` : 'not done'}. ` +
+    (isDW() ? `Load the plates for your lowest (${tLo.toFixed(1)}) and highest (${tHi.toFixed(1)}) test points and enter the plate value.` : 'Apply the LRV and the URV and enter what the P04 reads.')));
   const at = L.atrim[L.atrim.length-1];
   items.push(item('Analog output trim', at ? (at.dacErr < 0.004 ? 2 : 1) : 0, 2, at ? `Output error at 4/20 mA after trim: ${at.dacErr.toFixed(4)} mA.` : 'No analog output (D/A) trim performed.'));
   let inTol = 0; const errs = [];
@@ -2680,6 +3175,8 @@ function gradeCal(){
   items.push(item('Transmitter As Left within tolerance', inTol === 10 ? 2 : inTol >= 8 ? 1 : 0, 2, `${inTol}/10 points within ±${sc.allow.toFixed(3)} mA (worst ${fmtNum(Math.max(...errs.map(Math.abs)), 3)} mA).`));
   return {name:'Calibration', max:10, items};
 }
+// sensor-trim targets: the LRV/URV, or with the deadweight tester the lowest/highest point on the sheet
+function trimPt(w){ return isDW() ? rowInput(w === 'lo' ? 0 : 4) : w === 'lo' ? S.sc.lrv : S.sc.urv; }
 function gradeAll(){
   const sh = gradeSheet();
   const secs = [gradeSetup(), gradeConfig(), gradeCal(), sh.sec];
@@ -2688,26 +3185,41 @@ function gradeAll(){
   return {secs, score: Math.round(score*2)/2, max:50, allPass: secs.every(s => s.items.every(i => i.pts >= i.max)), tot};
 }
 
-// ================= practice tutorial =================
-function tankSVG(sc){
+// ================= tutorial (locked 1-by-1 walkthrough: Next / Back only) =================
+function tankSVG(sc, hl=''){
+  const hiDry = hl === 'dryleg', hiLrv = hl === 'lrv', hiUrv = hl === 'urv', hiSpan = hl === 'span', hiTol = hl === 'tol';
+  const hiDims = hiLrv || hiUrv;
   return `<svg class="tank" viewBox="0 0 330 250" role="img" aria-label="Dry-leg tank diagram">
-    <style>.k{stroke:#1b2127;stroke-width:2;fill:none}.t{font:600 11px 'IBM Plex Mono',monospace;fill:#1b2127}.s{font:500 10px 'IBM Plex Sans',sans-serif;fill:#5b6670}.r{fill:#c42f27}</style>
+    <style>.k{stroke:#1b2127;stroke-width:2;fill:none}.t{font:600 11px 'IBM Plex Mono',monospace;fill:#1b2127}.s{font:500 10px 'IBM Plex Sans',sans-serif;fill:#5b6670}.r{fill:#c42f27}.hlb{fill:#fff3b0;stroke:#d49617;stroke-width:1.6}</style>
     <path class="k" d="M40 70 Q40 28 105 26 Q170 28 170 70 L170 200 L40 200 Z" fill="#f3f7fb"/>
-    <rect x="41" y="112" width="128" height="87" fill="#cfe0f2"/>
-    <line x1="40" y1="78" x2="170" y2="78" stroke="#c42f27" stroke-width="1.5" stroke-dasharray="5 3"/>
-    <line x1="40" y1="170" x2="170" y2="170" stroke="#c42f27" stroke-width="1.5" stroke-dasharray="5 3"/>
-    <text class="t r" x="46" y="74">URV (max)</text><text class="t r" x="46" y="166">LRV (min)</text>
-    <line class="k" x1="128" y1="82" x2="128" y2="166"/><path d="M124 88 L128 80 L132 88 M124 160 L128 168 L132 160" class="k"/>
-    <text class="t" x="80" y="128">${sc.lvl.toFixed(1)}"</text><text class="t" x="66" y="146">RD = ${sc.rd.toFixed(2)}</text>
-    <path class="k" d="M170 184 L196 184 L196 216"/>
-    <line x1="178" y1="170" x2="178" y2="184" stroke="#2c63c9" stroke-width="1.5"/><text class="t" x="181" y="180" style="fill:#2c63c9">${sc.d2.toFixed(1)}"</text>
-    <line x1="210" y1="184" x2="210" y2="218" stroke="#2c63c9" stroke-width="1.5"/><text class="t" x="213" y="204" style="fill:#2c63c9">${sc.d1.toFixed(1)}"</text>
-    <path class="k" d="M150 33 L290 33 L290 222 L262 222"/>
-    <text class="t" x="296" y="110">DRY</text><text class="t" x="296" y="124">LEG</text>
-    <rect x="186" y="216" width="38" height="22" class="k" fill="#fff"/><rect x="224" y="216" width="38" height="22" class="k" fill="#fff"/>
+    <rect x="41" y="${hiUrv ? 78 : hiLrv ? 170 : 112}" width="128" height="${hiUrv ? 121 : hiLrv ? 29 : 87}" fill="${hiSpan ? '#fde9a8' : '#cfe0f2'}"/>
+    ${hiSpan ? '<rect x="42" y="78" width="126" height="92" fill="rgba(255,228,128,.45)"/>' : ''}
+    <line x1="40" y1="78" x2="170" y2="78" stroke="#c42f27" stroke-width="${hiUrv || hiSpan ? 3 : 1.5}" stroke-dasharray="${hiUrv ? 'none' : '5 3'}"/>
+    <line x1="40" y1="170" x2="170" y2="170" stroke="#c42f27" stroke-width="${hiLrv || hiSpan ? 3 : 1.5}" stroke-dasharray="${hiLrv ? 'none' : '5 3'}"/>
+    ${hiUrv ? '<rect x="43" y="61" width="68" height="15" rx="3" class="hlb"/>' : ''}
+    ${hiLrv ? '<rect x="43" y="153" width="68" height="15" rx="3" class="hlb"/>' : ''}
+    <text class="t r" x="46" y="73">URV (max)</text><text class="t r" x="46" y="165">LRV (min)</text>
+    <line class="k" x1="128" y1="82" x2="128" y2="166" style="${hiUrv || hiSpan ? 'stroke:#c42f27;stroke-width:3' : ''}"/>
+    <path d="M124 88 L128 80 L132 88 M124 160 L128 168 L132 160" class="k" style="${hiUrv || hiSpan ? 'stroke:#c42f27;stroke-width:2.5' : ''}"/>
+    ${hiUrv || hiSpan ? '<rect x="74" y="114" width="48" height="18" rx="3" class="hlb"/>' : ''}
+    <text class="t" x="79" y="127" style="${hiUrv || hiSpan ? 'fill:#c42f27' : ''}">${sc.lvl.toFixed(1)}"</text>
+    ${hiTol ? '<rect x="61" y="133" width="68" height="18" rx="3" class="hlb"/>' : ''}
+    <text class="t" x="66" y="146" style="${hiTol ? 'fill:#c42f27' : ''}">RD = ${sc.rd.toFixed(2)}</text>
+    <path class="k" d="M170 184 L196 184 L196 216" style="${hiDry ? 'stroke:#2c63c9;stroke-width:3' : ''}"/>
+    <line x1="178" y1="170" x2="178" y2="184" stroke="${hiDims ? '#c42f27' : '#2c63c9'}" stroke-width="${hiDims ? 3 : 1.5}"/>
+    ${hiDims ? '<rect x="179" y="168" width="38" height="15" rx="3" class="hlb"/>' : ''}
+    <text class="t" x="181" y="180" style="fill:${hiDims ? '#c42f27' : '#2c63c9'}">${sc.d2.toFixed(1)}"</text>
+    <line x1="210" y1="184" x2="210" y2="218" stroke="${hiDims ? '#c42f27' : '#2c63c9'}" stroke-width="${hiDims ? 3 : 1.5}"/>
+    ${hiDims ? '<rect x="211" y="192" width="38" height="15" rx="3" class="hlb"/>' : ''}
+    <text class="t" x="213" y="204" style="fill:${hiDims ? '#c42f27' : '#2c63c9'}">${sc.d1.toFixed(1)}"</text>
+    <path class="k" d="M150 33 L290 33 L290 222 L262 222" style="${hiDry ? 'stroke:#c42f27;stroke-width:3.5' : ''}"/>
+    ${hiDry ? '<rect x="292" y="96" width="33" height="33" rx="3" class="hlb"/>' : ''}
+    <text class="t" x="296" y="110" style="${hiDry ? 'fill:#c42f27' : ''}">DRY</text><text class="t" x="296" y="124" style="${hiDry ? 'fill:#c42f27' : ''}">LEG</text>
+    <rect x="186" y="216" width="38" height="22" class="k" fill="${hiDry ? '#fff3b0' : '#fff'}"/><rect x="224" y="216" width="38" height="22" class="k" fill="${hiDry ? '#fff3b0' : '#fff'}"/>
     <text class="t" x="201" y="231">H</text><text class="t" x="239" y="231">L</text>
     <text class="t" x="150" y="248">${sc.tag}</text>
-    <text class="s" x="6" y="232">Tol ±${sc.tolIn}" level</text><text class="s" x="6" y="245">Damping ${sc.damp} s</text>
+    ${hiTol ? '<rect x="2" y="220" width="95" height="16" rx="3" class="hlb"/>' : ''}
+    <text class="s" x="6" y="232" style="${hiTol ? 'fill:#c42f27;font-weight:700' : ''}">Tol ±${sc.tolIn}" level</text><text class="s" x="6" y="245">Damping ${sc.damp} s</text>
   </svg>`;
 }
 function scenarioCard(showGiven=true){
@@ -2716,101 +3228,699 @@ function scenarioCard(showGiven=true){
     ${showGiven ? `<div class="kv"><span>Tag</span><span>${sc.tag}</span><span>Transmitter below tap</span><span>${sc.d1.toFixed(1)}"</span><span>Tap below LRV</span><span>${sc.d2.toFixed(1)}"</span><span>Level span</span><span>${sc.lvl.toFixed(1)}"</span><span>Process RD</span><span>${sc.rd.toFixed(2)}</span><span>Tolerance</span><span>±${sc.tolIn}" of level</span><span>Damping</span><span>${sc.damp} s</span></div>
     <p class="hint">Dry leg: the L side is at blanket pressure, which cancels out. The H side sees the liquid head. Use h × RD to get "W.C.</p>` : ''}</div>`;
 }
-function calcBody(){
-  const c = S.calc, sc = S.sc;
-  const f = (k, label) => `<span>${label}</span><input data-calc="${k}" value="${c[k] ?? ''}" class="${c['_' + k] === true ? 'good' : c['_' + k] === false ? 'badv' : ''}">`;
-  return `<p class="small">Work out the input range from the drawing, then check your answers.</p>
-    <div class="calcgrid">${f('lrv', 'LRV ("W.C.) — (d1 + d2) × RD')}${f('urv', 'URV ("W.C.) — (d1 + d2 + span) × RD')}${f('span', 'Span ("W.C.)')}${f('tol', 'Tolerance ("W.C., 1 decimal)')}${f('pct', 'Tolerance (% of span)')}${f('allow', 'Allowable error (mA)')}</div>
-    <div class="row"><button class="btn sm primary" id="calcCheck">Check</button><button class="btn sm" id="calcShow">Show worked solution</button></div>
-    ${c._show ? `<div class="spec">LRV = (${sc.d1.toFixed(1)} + ${sc.d2.toFixed(1)}) × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2)*sc.rd).toFixed(3)} → <b>${sc.lrv.toFixed(1)} "W.C.</b><br>
-      URV = (${r1(sc.d1+sc.d2).toFixed(1)} + ${sc.lvl.toFixed(1)}) × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2+sc.lvl)*sc.rd).toFixed(3)} → <b>${sc.urv.toFixed(1)} "W.C.</b><br>
-      Span = ${sc.urv.toFixed(1)} − ${sc.lrv.toFixed(1)} = <b>${sc.span.toFixed(1)} "W.C.</b> (LRV &gt; 0 → suppressed zero)<br>
-      Tolerance = ${sc.tolIn}" × ${sc.rd.toFixed(2)} = ${sc.tolWC.toFixed(3)} → <b>±${sc.tolWC1.toFixed(1)} "W.C.</b><br>
-      % of span = ${sc.tolWC.toFixed(3)} ÷ ${sc.span.toFixed(1)} × 100 = <b>${sc.tolPct.toFixed(2)} %</b><br>
-      Allowable = ${sc.tolPct.toFixed(2)} % × 16 mA = <b>±${sc.allow.toFixed(3)} mA</b><br>
-      Test points: <b>${sc.pts.map(x => x.toFixed(1)).join(' · ')}</b></div>` : ''}`;
+function tutDateStr(){
+  const d = new Date();
+  return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}/${String(d.getFullYear()).slice(2)}`;
 }
-function checkCalc(){
-  const c = S.calc, sc = S.sc;
-  const t = (k, ok) => { c['_' + k] = ok; return ok; };
-  const n = k => parseFloat(c[k]);
-  const ok = [
-    t('lrv', Math.abs(n('lrv') - sc.lrv) <= 0.06),
-    t('urv', Math.abs(n('urv') - sc.urv) <= 0.06),
-    t('span', Math.abs(n('span') - sc.span) <= 0.11),
-    t('tol', Math.abs(n('tol') - sc.tolWC) <= 0.06 && (parseNum(c.tol) || {}).dec === 1),
-    t('pct', Math.abs(n('pct') - sc.tolPct) <= 0.03 || Math.abs(n('pct') - sc.tolWC1/sc.span*100) <= 0.03),
-    t('allow', Math.abs(n('allow') - sc.allow) <= 0.005 + sc.allow*0.04)
-  ].every(Boolean);
-  S.calcOK = ok;
-  toast(ok ? 'All correct! These numbers go on your calibration sheet.' : 'Some values are off (red). The tolerance needs one decimal place.', ok ? 'good' : 'bad');
-  renderGuide();
+function fmtSigned(v, dec=3){
+  const x = Math.abs(v) < 5e-5 ? 0 : v;
+  return (x >= 0 ? '+' : '-') + Math.abs(x).toFixed(dec);
 }
+function rvTriad(stage){
+  // stage: 0 none, 1 lrv, 2 urv, 3 span
+  const sc = S.sc;
+  const cls = k => k === stage ? 'hi' : k < stage ? '' : 'dim';
+  return `<div class="rvbox">
+    <div class="${cls(1)}"><small>LRV (4 mA)</small><b>${stage >= 1 ? sc.lrv.toFixed(1) : '?'}</b><span>"W.C.</span></div>
+    <div class="${cls(2)}"><small>URV (20 mA)</small><b>${stage >= 2 ? sc.urv.toFixed(1) : '?'}</b><span>"W.C.</span></div>
+    <div class="${cls(3)}"><small>Span</small><b>${stage >= 3 ? sc.span.toFixed(1) : '?'}</b><span>"W.C.</span></div>
+  </div>`;
+}
+function tutSweepTable(rows, col){
+  const showErr = col === 'al';
+  return `<table class="tut-tbl"><thead><tr><th>Row</th><th>Input "W.C.</th><th>Req mA</th><th>${col === 'af' ? 'As Found' : 'As Left'}</th>${showErr ? '<th>Error</th>' : ''}</tr></thead><tbody>
+    ${rows.map(i => {
+      const inp = rowInput(i).toFixed(1), req = rowReq(i);
+      const val = col === 'af' ? expectedAF(i) : expectedAL(i);
+      const err = val - req, out = Math.abs(err) > S.sc.allow;
+      return `<tr class="${out ? 'out' : 'inok'}"><td>${i+1}</td><td>${inp}</td><td>${req.toFixed(3)}</td><td>${val.toFixed(3)}</td>${showErr ? `<td>${fmtSigned(err, 3)}</td>` : ''}</tr>`;
+    }).join('')}
+  </tbody></table>`;
+}
+
+// ---- deterministic replay primitives for Tutorial Next / Back ----
+function tutAddLead(a, b, color){
+  S.leads.push({id: S.nid++, a, b, color});
+}
+function dwLoadExact(x){
+  S.dw.carrier = true;
+  S.dw.plates = {};
+  let r = Math.round(x) - DW_BASE;
+  for(const P of DW_PLATES){ if(P.v <= r){ S.dw.plates[P.id] = true; r -= P.v; } }
+}
+function tutApplyPressure(targetWC){
+  if(isDW()){
+    S.dw.outlet = 'off';
+    dwLoadExact(targetWC);
+    S.dw.outlet = 'open';
+    S.dw.pInt = dwLoad() / PSI;
+    S.dw.float = true;
+    solvePneu();
+  } else {
+    const psi = Math.max(0, targetWC / PSI - (S.p04.drift - S.p04.zc));
+    S.reg.R2 = clamp(Math.round(psi*1000)/1000, 0, REGS.R2.max);
+    S.regSel = 'R2';
+    solvePneu();
+  }
+}
+function tutZeroTrim(){
+  if(isDW()){
+    S.dw.outlet = 'vent';
+    S.valves = {HB:true, HV:false, EQ:false, LV:true, LB:false};
+  } else {
+    S.reg.R2 = 0;
+    S.valves = {HB:true, HV:false, EQ:true, LV:true, LB:false};
+  }
+  solvePneu();
+  const T = S.tx, dp = dpTrue(), pv = txPV(T, dp);
+  T.tc -= pv; markTrim();
+  S.log.zero.push({dp, ok:true, t:1001});
+  S.valves = {HB:true, HV:false, EQ:false, LV:true, LB:false};
+  if(isDW()) S.dw.outlet = 'off';
+  solvePneu();
+  S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 0; S.h.top = 0;
+}
+function tutSensorTrim(which){
+  const tgt = trimPt(which);
+  tutApplyPressure(tgt);
+  const T = S.tx, dp = dpTrue(), raw = txRaw(T, dp), pv = T.tk*raw + T.tc;
+  const val = dp + stdResidualWC();
+  if(which === 'lo'){
+    T.tc += val - pv; T.lo = {raw, val}; markTrim();
+    S.log.lo.push({dp, entered:val, ok:true, t:1002});
+  } else {
+    const anchor = T.lo || {raw: -T.tc/T.tk, val: 0};
+    const k = (val - anchor.val) / (raw - anchor.raw);
+    T.tk = k; T.tc = anchor.val - k*anchor.raw; markTrim();
+    S.log.hi.push({dp, entered:val, ok:true, t:1003});
+  }
+  S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = which === 'lo' ? 1 : 2; S.h.top = 0;
+}
+function tutAnalogTrim(){
+  const T = S.tx;
+  const x4 = txDAC(T, 4);
+  T.b -= (x4 - 4) / T.dg;
+  const x20 = txDAC(T, 20);
+  const s = (x20 - 4) / 16;
+  const a0 = T.a; T.a = a0/s; T.b = a0*(4 - 4/s) + T.b;
+  markTrim();
+  S.log.atrim.push({lo:{actual:x4, entered:x4}, hi:{actual:x20, entered:x20}, t:1004, dacErr: Math.max(Math.abs(txDAC(T, 4) - 4), Math.abs(txDAC(T, 20) - 20))});
+  S.h.stack = ['online','svc','mnt','acal']; S.h.sel = 0; S.h.top = 0;
+}
+
 const pneuOK = () => { const f = hoseNetwork(); return Object.keys(REGS).some(r => f(r) === f('P04H') && f(r) === f('MH')); };
-const manifoldOK = () => S.valves.HB && !S.valves.HV && !S.valves.EQ && sameAir('LC','ATM') && !sameAir('HC','ATM');
+const manifoldOK = () => S.valves.HB && !S.valves.HV && !S.valves.EQ && sameAir('LC','ATM') && (isDW() || !sameAir('HC','ATM'));
 const configOK = () => { const c = S.tx.cfg, sc = S.sc; return c.tag.toUpperCase() === sc.tag && c.units === 'inH2O' && Math.abs(c.lrv - sc.lrv) <= 0.051 && Math.abs(c.urv - sc.urv) <= 0.051 && Math.abs(c.damp - sc.damp) < 1e-6 && c.xfer === 'Linear'; };
-const sheetFlagsOK = keys => { const g = gradeSheet(); return keys.every(k => g.flags[k] === true); };
 const rowKeys = (col, rows) => rows.map(i => `r.${i}.${col}`);
 const R10 = [0,1,2,3,4,5,6,7,8,9];
-const PSTEPS = [
-  {t:'Calculate the input range', body: () => calcBody() + scenarioCard(true).replace('<div class="sec">', '<div>'), check: () => S.calcOK},
-  {t:'Prepare the calibration sheet', body: () => `<p class="small">Open the <b>Cal sheet</b> and fill in the header. Get the serial numbers from the <b>3051 nameplate</b> and the <b>P04 label</b> (hover over each device). The 754 serial is on its tooltip.</p>
-    <div class="spec"><ul><li>Manufacturer / Model / Serial / Type / Tag / Name / Date</li><li>Specified accuracy: <b>% of span</b>, and tolerance in "W.C. to <b>one decimal</b></li><li>Input range in "W.C. (tick <b>Suppression</b>), output 4.000–20.000 mA</li><li>Equipment: Input = P04 pressure module, Output = Fluke 754</li></ul></div>
-    <div class="row"><button class="btn sm primary" data-open-sheet>Open calibration sheet</button></div>`,
-    check: () => sheetFlagsOK(['h.mfr','h.model','h.serial','h.type','h.tag','h.name','h.date','h.tolPct','h.tolBasis','h.tolEU','h.lrv','h.urv','h.units','h.olrv','h.ourv','h.ounits','eq.ie','eq.im','eq.imo','eq.is','eq.ir','eq.ia','eq.oe','eq.om','eq.omo','eq.os']) && S.sheet.h.supp && !S.sheet.h.elev},
-  {t:'Wire the 4–20 mA loop', jacks:['f_ma','tx_p','tx_n','f_mcom'], body: () => `<p class="small">The 754 powers the loop (24 V) and measures the current at the same time. You have <b>2 red</b> and <b>2 black</b> leads.</p>
-    <div class="spec"><ol><li><b>Red</b>: 754 <b>mA</b> jack → 3051 <b>+</b></li><li><b>Black</b>: 3051 <b>−</b> → 754 <b>COM</b> (measure side)</li></ol></div><p class="hint">Pick a lead colour on the right, then click two jacks. Blue rings show where to plug in.</p>`, check: () => S.elec.fwd},
-  {t:'Connect the 475 in parallel', jacks:['h_p','h_n'], body: () => `<p class="small">The communicator goes <b>across</b> the transmitter terminals. Banana plugs stack, so you can plug onto the 3051 jacks that already have leads.</p>
-    <div class="spec"><ol><li><b>Red</b>: 475 + → 3051 +</li><li><b>Black</b>: 475 − → 3051 −</li></ol></div><p class="hint">The 754's internal 250 Ω HART resistor gives the loop enough resistance for HART.</p>`, check: () => S.elec.across},
-  {t:'Connect the P04 to the 754', body: () => `<p class="small">Plug the 700P04 module cable into the pressure-module port on the <b>right side</b> of the 754 (the <b>lower</b> of the two sockets near the top). Click the cable exit at the bottom right of the P04's handle end, the lower socket on the 754, or use the button under the 754 in the right panel.</p>`, check: () => S.p04.cable},
-  {t:'Pneumatic hook-up', ports:['REG','P04H','MH'], body: () => `<p class="small">Use a <b>3-ended hose</b> to tee one bench regulator to the P04 <b>H</b> port and the 3051 manifold <b>H</b> inlet.</p>
-    <div class="spec"><ul><li>Pick one of the smaller regulators, <b>R2 or R3</b> (about 0–415 "W.C.). The URV is only ${S.sc.urv.toFixed(1)} "W.C., so the smaller range gives finer control.</li><li>Choose the 3-ended hose on the right, then click the three ports.</li><li>Leave the P04 <b>L</b> port and the manifold <b>L</b> inlet open to atmosphere: unplugged, or on a hose whose other end is open.</li></ul></div>`, check: pneuOK},
-  {t:'Set the 5-valve manifold', body: () => `<p class="small">For a dry-leg calibration, pressure goes to the <b>high side</b> and the <b>low side is vented</b>.</p>
-    <div class="spec"><ul><li>H block: <b>open</b> · H vent: <b>closed</b></li><li>Equalizer: <b>closed</b></li><li>L side vented: open the <b>L vent</b>, or open the L block with the L inlet unplugged (or on an open-ended hose)</li></ul></div><p class="hint">Click the valve handles in 3D or the buttons on the right. The manifold came with the equalizer open and the blocks closed.</p>`, check: manifoldOK},
-  {t:'Power the 754 & enable loop power', body: () => `<div class="spec"><ol><li>Press <b>⏻</b>.</li><li>Press <b>SETUP</b>. Set <b>Loop Power → Enabled</b> (▲▼ then ENTER). Leave the HART resistor On.</li><li>Set <b>Pressure Units → inH2O</b>, then <b>F4 Done</b>.</li><li>Make sure the measure function is <b>mA</b>. The display should read about ${(txExpected(S.tx, 0, S.tx.cfg)).toFixed(1)} mA.</li></ol></div>`, check: () => S.f.on && S.f.loop && S.f.units === 'inH2O' && S.elec.powered},
-  {t:'Split screen & zero the P04', body: () => `<div class="spec"><ol><li>Press <b>MEAS/SOURCE</b> until you see SOURCE. Press <b>◎ P</b> (pressure).</li><li>Press <b>MEAS/SOURCE</b> again for the <b>MEASURE/SOURCE</b> split: mA on top, "H2O below.</li><li>With <b>no pressure applied</b> (regulator at 0), press <b>CLEAR (ZERO)</b>.</li></ol></div><p class="hint">If you zero the module with pressure on it, every reading after that will be off by that amount.</p>`, check: () => S.f.mode === 'measrc' && S.f.measFn === 'mA' && S.f.srcFn === 'P' && S.p04.zeroed && !S.p04.zeroBad},
-  {t:'Configure the 3051 with the 475', body: () => `<div class="spec"><ol><li>Open the 475 and press <b>⏻</b>, then <b>HART Application</b>. It goes online.</li><li><b>Configure → Manual Setup → Process Variable</b>: Units = <b>inH2O</b>, Damping = <b>${S.sc.damp}</b>, Transfer Function = <b>Linear</b></li><li><b>Analog Output</b>: LRV = <b>${S.sc.lrv.toFixed(1)}</b>, URV = <b>${S.sc.urv.toFixed(1)}</b></li><li><b>Device Information</b>: Tag = <b>${S.sc.tag}</b></li><li>Press <b>SEND</b>, then OK through the warnings.</li></ol></div><p class="hint">Edited values show in orange until you press SEND.</p>
-    <div class="row"><button class="btn sm primary" data-open-475>Show 475 in right panel</button></div>`, check: configOK},
-  {t:'Fill in the test points', body: () => `<p class="small">Columns 2–4 for all 10 rows. Rows 1–5 go upscale (0 → 100 %) and rows 6–10 go downscale.</p>
-    <div class="spec">Input: <b>${S.sc.pts.map(x => x.toFixed(1)).join(' · ')}</b> "W.C.<br>Output: <b>4.000 · 8.000 · 12.000 · 16.000 · 20.000</b> mA<br>Allowable: <b>±${S.sc.allow.toFixed(3)}</b> mA</div>
-    <div class="row"><button class="btn sm primary" data-open-sheet>Open calibration sheet</button></div>`,
-    check: () => sheetFlagsOK([...rowKeys('in', R10), ...rowKeys('req', R10), ...rowKeys('allow', R10)])},
-  {t:'As Found — upscale', dock:{col:'af', rows:[0,1,2,3,4]}, body: () => `<p class="small">Raise the regulator <b>slowly</b> to each point and <b>don't overshoot</b>; this also checks hysteresis. When the 754 shows the target "W.C. and the mA has settled, record it in <b>Col 5</b>.</p><p class="hint">Use the smallest regulator buttons (±0.001, about 0.03 "W.C. per click) or scroll on the knob. Hold Shift for finer steps. The helper below can write the reading into the sheet for you.</p>`,
-    check: () => [0,1,2,3,4].every(i => parseNum(S.sheet.r[i].af))},
-  {t:'As Found — downscale', dock:{col:'af', rows:[5,6,7,8,9]}, body: () => `<p class="small">From 100 %, come <b>down</b> through 75, 50, 25 and 0 % without going back up. Record rows 6–10 in Col 5.</p>`,
-    check: () => [5,6,7,8,9].every(i => parseNum(S.sheet.r[i].af))},
-  {t:'Errors & decision', body: () => {
-    const errs = S.sheet.r.map((r, i) => { const p = parseNum(r.af); return p ? p.v - rowReq(i) : null; });
-    const out = errs.filter(e => e != null && Math.abs(e) > S.sc.allow).length;
-    return `<p class="small">Col 6 = Col 5 − Col 3 (keep the sign, three decimals). Compare each error with ±${S.sc.allow.toFixed(3)} mA.</p>
-    <div class="spec">${out ? `<b>${out}</b> of your points are <b>out of tolerance</b>, so the transmitter needs calibrating.` : 'Fill in Col 6 first.'}</div>`; },
-    check: () => sheetFlagsOK(rowKeys('e1', R10))},
-  {t:'Zero trim', body: () => `<div class="spec"><ol><li>Make ΔP = 0: <b>open the equalizer</b> with the regulator at 0, or vent both sides.</li><li>475: <b>Service Tools → Maintenance → Pressure Calibration → Zero Trim</b>. OK through the prompts.</li><li>Put the manifold back: <b>equalizer closed</b>, L side vented, H block open.</li></ol></div>`,
-    check: () => S.log.zero.some(z => z.ok && Math.abs(z.dp) <= 0.05) && manifoldOK()},
-  {t:'Lower sensor trim (LRV)', body: () => `<div class="spec"><ol><li>Apply the LRV: set the 754 to <b>${S.sc.lrv.toFixed(1)} "W.C.</b></li><li>475: <b>Pressure Calibration → Lower Sensor Trim</b>.</li><li>When asked, enter the applied pressure <b>as read on the 754</b>.</li></ol></div>`,
-    check: () => S.log.lo.some(z => z.ok && Math.abs(z.dp + p04ResidualWC() - S.sc.lrv) <= 0.6 && Math.abs(z.entered - z.dp - p04ResidualWC()) <= 0.15)},
-  {t:'Upper sensor trim (URV)', body: () => `<div class="spec"><ol><li>Apply the URV: set the 754 to <b>${S.sc.urv.toFixed(1)} "W.C.</b></li><li>475: <b>Pressure Calibration → Upper Sensor Trim</b>, then enter the 754 reading.</li></ol></div>`,
-    check: () => S.log.hi.some(z => z.ok && Math.abs(z.dp + p04ResidualWC() - S.sc.urv) <= 0.6 && Math.abs(z.entered - z.dp - p04ResidualWC()) <= 0.15)},
-  {t:'Analog output trim', body: () => `<div class="spec"><ol><li>475: <b>Service Tools → Maintenance → Analog Calibration → Analog Trim</b></li><li>When the 3051 is set to 4 mA, enter what the <b>754 reads</b> (for example ${(txDAC(S.tx, 4)).toFixed(3)}).</li><li>Answer <b>Yes</b> when the output equals the meter, then repeat at 20 mA.</li></ol></div><p class="hint">This corrects the D/A converter, separate from the sensor trim.</p>`,
-    check: () => S.log.atrim.some(a => a.dacErr < 0.004)},
-  {t:'As Left — downscale & upscale', dock:{col:'al', rows:[5,6,7,8,9,0,1,2,3,4]}, body: () => `<p class="small">Start at 100 % and go <b>down</b> (rows 10 → 6), then back <b>up</b> (rows 1 → 5). Record Col 10 and work out Col 11. All points must be within ±${S.sc.allow.toFixed(3)} mA, or you go back to the calibration step.</p>`,
-    check: () => sheetFlagsOK([...rowKeys('al', R10), ...rowKeys('e3', R10)])},
-  {t:'Finish — call the instructor', end:true, body: () => `<p class="small">Finish the sheet and leave the signature blank. Then call the instructor to check your setup, configuration, calibration and sheet.</p>
-    <div class="row"><button class="btn sm primary" id="pGrade">Call instructor (check)</button></div>`, check: () => !!S.result && S.result.allPass}
+const dwPlatesFor = x => { let r = Math.round(x) - DW_BASE; const out = []; for(const P of DW_PLATES) if(P.v <= r){ out.push(P.v); r -= P.v; } return out; };
+const dwRecipe = x => `${x.toFixed(0)} = 4 (carrier)${dwPlatesFor(x).map(v => ' + ' + v).join('')}`;
+
+// ---- shared steps (Overview, Calculations 1-by-1, Sheet Header 1-by-1) ----
+const T_INTRO = [
+  {phase:'Overview', t:'How a 3051 calibration works', cam:'bench',
+    body: () => `<p class="small">Welcome! This step-by-step tutorial walks you through an entire <b>Rosemount 3051CD</b> dry-leg level calibration from start to finish.</p>
+      <div class="spec"><b>What we'll cover in order:</b>
+        <ol>
+          <li><b>Calculations (1 by 1):</b> LRV, URV, span, tolerance &amp; test points highlighted on the tank diagram.</li>
+          <li><b>Calibration sheet header (1 by 1):</b> Every box filled and highlighted as we go.</li>
+          <li><b>Bench hook-up (1 by 1):</b> 4–20 mA loop, HART 475, ${isDW() ? 'PK II deadweight tester' : '700P04 module &amp; regulator'}, 5-valve manifold &amp; 754 setup.</li>
+          <li><b>3051 configuration:</b> Program the transmitter over HART.</li>
+          <li><b>As Found &amp; Errors:</b> Record 5 points up + 5 down and check tolerance.</li>
+          <li><b>Trims (1 by 1):</b> Zero → Lower Sensor → Upper Sensor → Analog Output trim.</li>
+          <li><b>As Left &amp; Final Check:</b> Verify all 10 points pass and inspect a 50/50 sheet.</li>
+        </ol>
+      </div>
+      <div class="why"><b>How to follow along:</b> Just press <b>Next →</b> and <b>← Back</b>. The simulator automatically performs and highlights each step so you can focus on learning the exact procedure.</div>`},
+
+  {phase:'Calculations', t:'Step 1: Understand the dry-leg tank', cam:'bench',
+    body: () => { const sc = S.sc; return `${tankSVG(sc, 'dryleg')}
+      <div class="why"><b>Why does a dry leg simplify the math?</b> The tank's gas/blanket pressure enters the <b>DRY LEG</b> (L side) and pushes down on the liquid surface (H side) equally. Because the transmitter measures <b>ΔP = P<sub>H</sub> − P<sub>L</sub></b>, the gas pressure cancels out completely!</div>
+      <div class="calc-hi"><b>Core Hydrostatic Head Formula:</b><div class="f">P ("W.C.) = Liquid Height (inches) × RD</div>Here the process liquid has Relative Density <b>RD = ${sc.rd.toFixed(2)}</b>, so every 1" of liquid creates <b>${sc.rd.toFixed(2)} "W.C.</b> on the H port.</div>`; }},
+
+  {phase:'Calculations', t:'Calc 1 of 5 · Find LRV (4 mA)', cam:'bench',
+    body: () => { const sc = S.sc, h0 = r1(sc.d1 + sc.d2); return `${rvTriad(1)}${tankSVG(sc, 'lrv')}
+      <div class="calc-hi"><b>Lower Range Value (0 % level → 4.000 mA):</b>
+        <div>Even at 0 % level, liquid fills the pipe below LRV: <b>${sc.d1.toFixed(1)}"</b> (transmitter below tap) + <b>${sc.d2.toFixed(1)}"</b> (tap below LRV) = <b>${h0.toFixed(1)}"</b>.</div>
+        <div class="f">LRV = (${sc.d1.toFixed(1)} + ${sc.d2.toFixed(1)}) × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2)*sc.rd).toFixed(3)}</div>
+        <div>Rounded to 1 decimal: <span class="ans">LRV = ${sc.lrv.toFixed(1)} "W.C.</span></div>
+      </div>
+      <div class="why"><b>Suppressed Zero:</b> Because LRV (${sc.lrv.toFixed(1)}) is <b>greater than 0</b>, the transmitter's zero is suppressed — we will check <b>Suppression</b> on the calibration sheet.</div>`; }},
+
+  {phase:'Calculations', t:'Calc 2 of 5 · Find URV (20 mA)', cam:'bench',
+    body: () => { const sc = S.sc, h0 = r1(sc.d1 + sc.d2), h1 = r1(h0 + sc.lvl); return `${rvTriad(2)}${tankSVG(sc, 'urv')}
+      <div class="calc-hi"><b>Upper Range Value (100 % level → 20.000 mA):</b>
+        <div>At 100 % level, add the <b>${sc.lvl.toFixed(1)}"</b> level span on top of the ${h0.toFixed(1)}" leg: <b>${h0.toFixed(1)} + ${sc.lvl.toFixed(1)} = ${h1.toFixed(1)}"</b>.</div>
+        <div class="f">URV = ${h1.toFixed(1)} × ${sc.rd.toFixed(2)} = ${((sc.d1+sc.d2+sc.lvl)*sc.rd).toFixed(3)}</div>
+        <div>Rounded to 1 decimal: <span class="ans">URV = ${sc.urv.toFixed(1)} "W.C.</span></div>
+      </div>`; }},
+
+  {phase:'Calculations', t:'Calc 3 of 5 · Find the Span', cam:'bench',
+    body: () => { const sc = S.sc; return `${rvTriad(3)}${tankSVG(sc, 'span')}
+      <div class="calc-hi"><b>Calibrated Span (LRV to URV):</b>
+        <div class="f">Span = URV − LRV = ${sc.urv.toFixed(1)} − ${sc.lrv.toFixed(1)}</div>
+        <div>Result: <span class="ans">Span = ${sc.span.toFixed(1)} "W.C.</span></div>
+      </div>
+      <div class="why"><b>Quick check:</b> Level span × RD = ${sc.lvl.toFixed(1)} × ${sc.rd.toFixed(2)} = ${(sc.lvl*sc.rd).toFixed(2)} ≈ <b>${sc.span.toFixed(1)} "W.C.</b> — matches!</div>`; }},
+
+  {phase:'Calculations', t:'Calc 4 of 5 · Tolerance & Allowable Error', cam:'bench',
+    body: () => { const sc = S.sc; return `${tankSVG(sc, 'tol')}
+      <div class="calc-hi"><b>1) Tolerance in "W.C. (1 decimal):</b>
+        <div class="f">±${sc.tolIn}" × ${sc.rd.toFixed(2)} = ±${sc.tolWC.toFixed(3)} → <span class="ans">±${sc.tolWC1.toFixed(1)} "W.C.</span></div>
+      </div>
+      <div class="calc-hi"><b>2) Tolerance as % of Span:</b>
+        <div class="f">${sc.tolWC.toFixed(3)} ÷ ${sc.span.toFixed(1)} × 100 = <span class="ans">±${sc.tolPct.toFixed(2)} %</span></div>
+      </div>
+      <div class="calc-hi"><b>3) Allowable Error in mA (3 decimals):</b>
+        <div class="f">${sc.tolPct.toFixed(2)} % × 16 mA = <span class="ans">±${sc.allow.toFixed(3)} mA</span></div>
+      </div>
+      <div class="why"><b>Sig-fig rule:</b> "W.C. values take <b>1 decimal</b> (matching inputs), and mA values take <b>3 decimals</b> (matching the Fluke 754).</div>`; }},
+
+  {phase:'Calculations', t:'Calc 5 of 5 · The 5 Calibration Test Points', cam:'bench',
+    body: () => {
+      const sc = S.sc;
+      if(isDW()){
+        const sg = dwSuggest();
+        return `<div class="why"><b>Why whole numbers for the PK II?</b> The deadweight tester's 4" carrier + 10 stainless plates (0–300 "W.C. of plates) only make <b>whole numbers</b> from 4 to 304 "W.C. So we pick 5 whole numbers inside LRV–URV and calculate each point's exact mA output!</div>
+          <div class="calc-hi"><b>Required mA formula for each plate load:</b>
+            <div class="f">mA = 4 + 16 × (input − ${sc.lrv.toFixed(1)}) ÷ ${sc.span.toFixed(1)}</div>
+            ${sg.map((x, k) => `<div><b>Pt ${k+1}: ${x.toFixed(1)} "W.C.</b> → 4 + 16×(${x.toFixed(1)}−${sc.lrv.toFixed(1)})÷${sc.span.toFixed(1)} = <span class="ans">${reqFor(x).toFixed(3)} mA</span></div>`).join('')}
+          </div>`;
+      }
+      return `<div class="why"><b>Standard 5-point check:</b> We test at <b>0, 25, 50, 75 and 100 %</b> of span going up (rows 1–5), then repeat going down (rows 6–10) to check hysteresis.</div>
+        <div class="calc-hi"><b>Input = LRV + (% × Span):</b>
+          ${[0,25,50,75,100].map((p, k) => `<div><b>${p}%:</b> ${sc.lrv.toFixed(1)} + ${(p/100).toFixed(2)}×${sc.span.toFixed(1)} = <span class="ans">${sc.pts[k].toFixed(1)} "W.C.</span> → <b>${(4+4*k).toFixed(3)} mA</b></div>`).join('')}
+        </div>`;
+    }}
 ];
+
+// ---- Calibration sheet header filled 1 by 1 ----
+const T_SHEET_HDR = [
+  {phase:'Cal Sheet', t:'Sheet 1/9 · Transmitter Identification', sheet:true,
+    focus:['h.mfr','h.model','h.serial','h.type','h.tag'],
+    apply: () => Object.assign(S.sheet.h, {mfr:'Rosemount', model:S.ids.model, serial:S.ids.tx, type:'Diff. Pressure Transmitter', tag:S.sc.tag}),
+    sheetTip: () => `<b>Transmitter info filled &amp; highlighted:</b> Manufacturer = <b>Rosemount</b>, Model = <b>${S.ids.model}</b>, Serial = <b>${S.ids.tx}</b> (read off the 3051 nameplate), Type = <b>Diff. Pressure Transmitter</b>, Tag = <b>${S.sc.tag}</b>.`},
+
+  {phase:'Cal Sheet', t:'Sheet 2/9 · Student Name, Date & Blank Signature', sheet:true,
+    focus:['h.name','h.date','h.sig'],
+    apply: () => Object.assign(S.sheet.h, {name:'Tutorial Student', date:tutDateStr(), sig:''}),
+    sheetTip: () => `<b>Name &amp; Date filled:</b> Enter your name and today's date (<b>${tutDateStr()}</b>). Notice <b>Supervisors Signature</b> is highlighted <b>blank</b> — never sign it yourself; the instructor signs it after checking your work!`},
+
+  {phase:'Cal Sheet', t:'Sheet 3/9 · Specified Accuracy', sheet:true,
+    focus:['h.tolPct','h.tolBasis','h.tolEU'],
+    apply: () => Object.assign(S.sheet.h, {tolPct:S.sc.tolPct.toFixed(2), tolBasis:'Span', tolEU:S.sc.tolWC1.toFixed(1) + ' "W.C.'}),
+    sheetTip: () => `<b>Specified Accuracy filled:</b> ±<b>${S.sc.tolPct.toFixed(2)}</b> % of <b>Span</b>, and ±<b>${S.sc.tolWC1.toFixed(1)} "W.C.</b> (1 decimal place to match our input values). The ± sign is already printed in the cell.`},
+
+  {phase:'Cal Sheet', t:'Sheet 4/9 · Input Range & Suppression', sheet:true,
+    focus:['h.lrv','h.urv','h.units','h.supp'],
+    apply: () => Object.assign(S.sheet.h, {lrv:S.sc.lrv.toFixed(1), urv:S.sc.urv.toFixed(1), units:'"W.C.', supp:true, elev:false}),
+    sheetTip: () => `<b>Input Range filled:</b> LRV = <b>${S.sc.lrv.toFixed(1)}</b>, URV = <b>${S.sc.urv.toFixed(1)}</b>, Units = <b>"W.C.</b> — and <b>Suppression</b> is checked because LRV (${S.sc.lrv.toFixed(1)}) is greater than 0.`},
+
+  {phase:'Cal Sheet', t:'Sheet 5/9 · Output Range (4–20 mA)', sheet:true,
+    focus:['h.olrv','h.ourv','h.ounits'],
+    apply: () => Object.assign(S.sheet.h, {olrv:'4.000', ourv:'20.000', ounits:'mA'}),
+    sheetTip: () => `<b>Output Range filled:</b> LRV = <b>4.000</b>, URV = <b>20.000</b>, Units = <b>mA</b> — written to <b>3 decimals</b> to match the Fluke 754 display.`},
+
+  {phase:'Cal Sheet', t:'Sheet 6/9 · Calibration Equipment Used', sheet:true,
+    focus:['eq.ie','eq.im','eq.imo','eq.is','eq.ir','eq.ia','eq.oe','eq.om','eq.omo','eq.os','eq.or','eq.oa'],
+    apply: () => {
+      if(isDW()){
+        const dwAcc1 = r1(0.0005 * S.sc.urv);
+        Object.assign(S.sheet.eq, {ie:'Deadweight Tester', im:'Ametek', imo:'PK II', is:S.ids.dwt, ir:'0–300 "W.C.', ia:`${dwAcc1.toFixed(1)} "W.C.`});
+      } else {
+        Object.assign(S.sheet.eq, {ie:'Pressure Module', im:'Fluke', imo:'700P04', is:S.ids.p04, ir:'0–415.7 "W.C.', ia:'0.2 "W.C.'});
+      }
+      Object.assign(S.sheet.eq, {oe:'Process Calibrator', om:'Fluke', omo:'754', os:S.ids.f754, or:'4–20.000 mA', oa:'0.007 mA'});
+    },
+    sheetTip: () => {
+      const dwAcc = 0.0005 * S.sc.urv, dwAcc1 = r1(dwAcc);
+      return isDW()
+        ? `<b>Equipment Used filled:</b> Input = <b>Deadweight Tester · Ametek · PK II · S/N ${S.ids.dwt} · 0–300 "W.C. · ±${dwAcc1.toFixed(1)} "W.C.</b> (0.05 % of reading at URV: 0.05 % × ${S.sc.urv.toFixed(1)} = ${dwAcc.toFixed(3)} → ±${dwAcc1.toFixed(1)} "W.C.). Output = <b>Process Calibrator · Fluke · 754 · S/N ${S.ids.f754} · 4–20.000 mA · ±0.007 mA</b>.`
+        : `<b>Equipment Used filled:</b> Input = <b>Pressure Module · Fluke · 700P04 · S/N ${S.ids.p04} · 0–415.7 "W.C. · ±0.2 "W.C.</b> (0–15 psig = 0–415.7 "W.C.; 0.05 % FS = 0.208 → ±0.2 "W.C.). Output = <b>Process Calibrator · Fluke · 754 · S/N ${S.ids.f754} · 4–20.000 mA · ±0.007 mA</b>.`;
+    }},
+
+  {phase:'Cal Sheet', t:'Sheet 7/9 · Col 2: Input Values (Rows 1–10)', sheet:true,
+    focus: rowKeys('in', R10),
+    apply: () => { const pts = isDW() ? dwSuggest() : S.sc.pts; R10.forEach(i => S.sheet.r[i].in = pts[ROW_PCT[i]].toFixed(1)); },
+    sheetTip: () => isDW()
+      ? `<b>Col 2 filled (1 decimal):</b> Whole-number plate loads rising in rows 1–5 (<b>${dwSuggest().map(x => x.toFixed(1)).join(' → ')}</b>) and mirrored falling in rows 6–10.`
+      : `<b>Col 2 filled (1 decimal):</b> Our 0 / 25 / 50 / 75 / 100 % pressures rising in rows 1–5 (<b>${S.sc.pts.map(x => x.toFixed(1)).join(' → ')}</b>) and mirrored falling in rows 6–10.`},
+
+  {phase:'Cal Sheet', t:'Sheet 8/9 · Col 3: Output Values — As Required', sheet:true,
+    focus: rowKeys('req', R10),
+    apply: () => R10.forEach(i => S.sheet.r[i].req = rowReq(i).toFixed(3)),
+    sheetTip: () => isDW()
+      ? `<b>Col 3 filled (3 decimals):</b> Exact target mA for each whole-number plate load using <b>4 + 16×(input − ${S.sc.lrv.toFixed(1)}) ÷ ${S.sc.span.toFixed(1)}</b> → <b>${dwSuggest().map(x => reqFor(x).toFixed(3)).join(', ')} mA</b>.`
+      : `<b>Col 3 filled (3 decimals):</b> Standard 0 / 25 / 50 / 75 / 100 % outputs: <b>4.000, 8.000, 12.000, 16.000, 20.000 mA</b> ascending, then descending.`},
+
+  {phase:'Cal Sheet', t:'Sheet 9/9 · Col 4: Allowable Error (mA)', sheet:true,
+    focus: rowKeys('allow', R10),
+    apply: () => R10.forEach(i => S.sheet.r[i].allow = S.sc.allow.toFixed(3)),
+    sheetTip: () => `<b>Col 4 filled (3 decimals):</b> <b>±${S.sc.allow.toFixed(3)} mA</b> on every row. Notice Trial #2 (Cols 8–9) is crossed out <b>N/A</b> because it isn't used in this practical. Next, we move to the 3D bench to wire everything up!`}
+];
+
+// ---- Electrical wiring 1 by 1 ----
+const T_ELEC = [
+  {phase:'Connections', t:'Wire 1 of 3 · Red 4–20 mA Loop Lead', cam:'bench', panel:'leads', jacks:['f_ma','tx_p'],
+    apply: () => tutAddLead('f_ma', 'tx_p', 'red'),
+    body: () => `<div class="why"><b>2-wire transmitter power:</b> The Fluke 754 supplies 24 V DC loop power and measures mA in series. We always use <b>Red for positive (+)</b>.</div>
+      <div class="calc-hi"><b>Connection added:</b><div class="f">Red lead: 754 mA (+) → 3051 (+)</div></div>
+      <p class="hint">Tip: You can drag to orbit, scroll to zoom, use WASD, or click camera views at the top anytime between steps.</p>`},
+
+  {phase:'Connections', t:'Wire 2 of 3 · Black Loop Return Lead', cam:'bench', panel:'leads', jacks:['tx_n','f_mcom'],
+    apply: () => tutAddLead('tx_n', 'f_mcom', 'black'),
+    body: () => `<div class="why"><b>Completing the series loop:</b> Current leaves the 3051 (−) terminal and returns to the 754 <b>COM</b> jack (measure side) so the 754 measures the exact transmitter current.</div>
+      <div class="calc-hi"><b>Connection added:</b><div class="f">Black lead: 3051 (−) → 754 COM (−)</div></div>`},
+
+  {phase:'Connections', t:'Wire 3 of 3 · HART 475 in Parallel', cam:'h475', panel:'leads', jacks:['h_p','h_n'],
+    apply: () => { tutAddLead('h_p', 'tx_p', 'red'); tutAddLead('h_n', 'tx_n', 'black'); },
+    body: () => `<div class="why"><b>Why parallel?</b> HART superimposes a digital AC signal on top of the 4–20 mA DC loop. Connecting the 475 <b>across</b> the 3051 terminals (stacking banana plugs on + and −) lets it communicate without interrupting the loop.</div>
+      <div class="calc-hi"><b>Connections added:</b><div class="f">Red: 475 (+) → 3051 (+)<br>Black: 475 (−) → 3051 (−)</div></div>`}
+];
+
+// ---- Pneumatic connections + Fluke 754 DPC menu walkthrough: P04 vs PK II ----
+const T_PNEU_P04 = [
+  {phase:'Connections', t:'Plug the 700P04 Pressure Module into 754', cam:'f754', panel:'f754',
+    apply: () => { S.p04.cable = true; },
+    body: () => `<div class="why"><b>Pressure reference standard:</b> The Fluke 700P04 (0–415.7 "W.C., ±0.2 "W.C.) plugs into the lower right-side socket on the 754 so we can read exact applied "W.C. directly on the 754 screen.</div>
+      <div class="calc-hi"><b>Connection added:</b><div class="f">700P04 cable → 754 pressure-module port</div></div>`},
+
+  {phase:'Connections', t:'Connect 3-Ended Pneumatic Hose', cam:'bench', panel:'leads', ports:['R2','P04H','MH'],
+    apply: () => { S.hoses.h3a = ['R2', 'P04H', 'MH']; S.regSel = 'R2'; },
+    body: () => `<div class="why"><b>Why a 3-ended hose &amp; 0–15 psi regulator?</b> Teeing <b>Reg 2 (0–15 psi)</b> to both the <b>P04 H port</b> and the <b>3051 manifold H inlet</b> guarantees both devices see the exact same pressure. A 0–15 psi regulator gives much finer knob control than a 0–30 psi one.</div>
+      <div class="calc-hi"><b>Hose routed:</b><div class="f">Reg 2 → P04 H port → 3051 Manifold H inlet</div><div>Both <b>L</b> ports remain open to atmosphere (dry leg).</div></div>`},
+
+  {phase:'Connections', t:'Line Up the 5-Valve Manifold (Dry Leg)', cam:'tx', panel:'mani',
+    apply: () => { S.valves = {HB:true, HV:false, EQ:false, LV:true, LB:false}; },
+    body: () => `<div class="why"><b>Why these valve positions?</b> The manifold starts with Equalizer OPEN and blocks CLOSED to protect the capsule. For a dry-leg calibration, pressure goes to <b>H</b> while <b>L</b> vents to atmosphere:</div>
+      <div class="spec"><ul>
+        <li><b>H Block → OPEN</b> (lets test pressure enter the H chamber)</li>
+        <li><b>H Vent → CLOSED</b> (seals test pressure in)</li>
+        <li><b>Equalizer → CLOSED</b> (isolates H from L so ΔP can build)</li>
+        <li><b>L Vent → OPEN</b> (keeps the L chamber vented to atmosphere)</li>
+      </ul></div>`},
+
+  {phase:'754 DPC', t:'754 Step 1/7 · Power On (⏻)', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {on:true, bootT:0, setup:false, mode:'measure', measFn:'mA'}),
+    body: () => `<div class="why"><b>Watch the live Fluke 754 DPC screen (right panel &amp; 3D):</b> Pressing the green <b>⏻</b> power key boots the 754 in <b>MEASURE mA</b> mode.</div>
+      <div class="calc-hi"><b>Notice it reads 0.000 mA!</b><div class="f">Why? Loop Power is still Disabled — the 3051 has no 24 V power yet.</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 2/7 · SETUP → Enable Loop Power', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {loop:true, hartRes:true}),
+    view: () => Object.assign(S.f, {setup:true, sel:0}),
+    body: () => `<div class="why"><b>Driving the 754 SETUP menu:</b> Press <b>SETUP</b>, highlight <b>Loop Power</b>, and press <b>ENTER</b> to switch it to <b>Enabled</b>. Notice <b>LOOP</b> appears in the top right of the 754 screen!</div>
+      <div class="calc-hi"><b>754 Keys pressed:</b><div class="f">SETUP → Loop Power → ENTER (Enabled)</div><div>Keep <b>HART Resistor (250 Ω) = On</b> so the 475 communicator can talk to the 3051.</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 3/7 · SETUP → Pressure Units = inH2O', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {units:'inH2O'}),
+    view: () => Object.assign(S.f, {setup:true, sel:2}),
+    body: () => `<div class="why"><b>Matching our calibration units:</b> Press <b>▼</b> twice to highlight <b>Pressure Units</b>, then press <b>ENTER</b> until it reads <b>inH2O</b> (inches of water column).</div>
+      <div class="calc-hi"><b>754 Keys pressed:</b><div class="f">▼ ▼ → Pressure Units → ENTER → inH2O</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 4/7 · Press F4 Done → Live Loop mA', cam:'f754', panel:'f754',
+    apply: () => { S.f.setup = false; },
+    body: () => `<div class="why"><b>Exiting SETUP:</b> Press <b>F4 (Done)</b> to return to the measurement screen. Because Loop Power is now active, the 3051 powers up and drives live current in the loop!</div>
+      <div class="calc-hi"><b>754 Key pressed:</b><div class="f">F4 Done → MEASURE mA (live transmitter output)</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 5/7 · MEAS/SOURCE → Select ◎ P (Pressure)', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {srcFn:'P'}),
+    view: () => Object.assign(S.f, {mode:'source'}),
+    body: () => `<div class="why"><b>Reading the 700P04 module:</b> Press <b>MEAS/SOURCE</b> once to switch to the <b>SOURCE</b> display, then press <b>◎ P</b> to display pressure from the 700P04 in <b>inH2O</b>.</div>
+      <div class="calc-hi"><b>754 Keys pressed:</b><div class="f">MEAS/SOURCE → ◎ P (700P04 pressure)</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 6/7 · MEAS/SOURCE → Split Screen', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {mode:'measrc', measFn:'mA', srcFn:'P'}),
+    body: () => `<div class="why"><b>Watching Input &amp; Output together:</b> Press <b>MEAS/SOURCE</b> once more for the split screen — <b>MEASURE mA</b> on top and <b>SOURCE 700P04 (inH2O)</b> on the bottom!</div>
+      <div class="calc-hi"><b>Look closely at the bottom pressure readout:</b><div class="f">Even at 0.000 psi, the P04 shows a small startup offset (${p04Reading('inH2O')} inH2O)!</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 7/7 · Press CLEAR (ZERO) at 0 "W.C.', cam:'f754', panel:'f754',
+    apply: () => {
+      S.reg.R2 = 0; solvePneu();
+      S.p04.zc = (S.P.P04H - S.P.P04L) + S.p04.drift;
+      S.p04.zeroed = true; S.p04.zeroBad = false;
+    },
+    body: () => `<div class="why"><b>Zeroing the P04 at 0 applied pressure:</b> With Reg 2 at <b>0.000 psi</b>, press <b>CLEAR (ZERO)</b>. Look at the 754 screen — the pressure readout snaps to <b>0.00 inH2O</b>!</div>
+      <div class="calc-hi"><b>Never zero with pressure applied:</b><div class="f">CLEAR (ZERO) at 0 psi → 700P04 reads 0.00 inH2O</div></div>`}
+];
+
+const T_PNEU_DW = [
+  {phase:'Connections', t:'Place the Weight Carrier on the Ceramic Ball', cam:'dwt', panel:'dwt',
+    apply: () => { S.dw.carrier = true; },
+    body: () => `<div class="why"><b>Rule #1 of the Ametek PK II:</b> The stainless <b>weight carrier</b> (worth <b>4 "W.C.</b> on its own) must always be slipped over the ceramic ball <b>first</b> — its 4 inner fins rest on the ball's crown and carry every plate you stack on its lower flange.</div>
+      <div class="calc-hi"><b>Weight carrier loaded:</b><div class="f">Base load = 4 "W.C. (carrier on ceramic ball)</div></div>`},
+
+  {phase:'Connections', t:'Supply 30 psi Air to PK II INLET & Open Valve', cam:'dwt', panel:'dwt', ports:['R1','DWI'],
+    apply: () => { S.hoses.h2 = ['R1', 'DWI']; S.regSel = 'R1'; S.reg.R1 = 30; S.dw.inlet = true; },
+    body: () => `<div class="why"><b>How the PK II generates exact pressure:</b> Clean <b>30 psig</b> supply air feeds an internal flow regulator that floats the ceramic ball and stacked weights. Once floating, pressure underneath equals <b>weight ÷ area</b> (±0.05 % of reading).</div>
+      <div class="calc-hi"><b>Supply connected:</b><div class="f">Reg 1 (0–30 psi) → 2-ended hose → PK II INLET<br>Reg 1 = 30.000 psi · INLET valve = ON</div></div>`},
+
+  {phase:'Connections', t:'Connect PK II OUTLET to 3051 Manifold H Inlet', cam:'dwt', panel:'dwt', ports:['DWO','MH'],
+    apply: () => { S.hoses.h2b = ['DWO', 'MH']; S.dw.outlet = 'off'; },
+    body: () => `<div class="why"><b>No regulator on the transmitter line:</b> The PK II is our primary pressure standard, so its <b>OUTLET</b> connects straight to the 3051 manifold <b>H</b> inlet. Keep <b>OUTLET OFF</b> until we're ready to apply pressure.</div>
+      <div class="calc-hi"><b>Outlet hose routed:</b><div class="f">PK II OUTLET → 2-ended hose → 3051 Manifold H inlet</div></div>`},
+
+  {phase:'Connections', t:'Line Up the 5-Valve Manifold (Dry Leg)', cam:'tx', panel:'mani',
+    apply: () => { S.valves = {HB:true, HV:false, EQ:false, LV:true, LB:false}; },
+    body: T_PNEU_P04[2].body},
+
+  {phase:'754 DPC', t:'754 Step 1/4 · Power On (⏻)', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {on:true, bootT:0, setup:false, mode:'measure', measFn:'mA'}),
+    body: () => `<div class="why"><b>Role of the 754 on a deadweight bench:</b> Because the PK II provides our pressure standard, the Fluke 754 only supplies <b>24 V DC loop power</b>, the <b>250 Ω HART resistor</b>, and measures <b>mA</b>.</div>
+      <div class="calc-hi"><b>754 Key pressed:</b><div class="f">⏻ Power ON → MEASURE mA (0.000 mA until Loop Power is enabled)</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 2/4 · SETUP → Enable Loop Power', cam:'f754', panel:'f754',
+    apply: () => Object.assign(S.f, {loop:true, hartRes:true}),
+    view: () => Object.assign(S.f, {setup:true, sel:0}),
+    body: () => `<div class="why"><b>Driving the 754 SETUP menu:</b> Press <b>SETUP</b>, highlight <b>Loop Power</b>, and press <b>ENTER</b> to switch it to <b>Enabled</b> (watch <b>LOOP</b> appear at the top of the 754 display).</div>
+      <div class="calc-hi"><b>754 Keys pressed:</b><div class="f">SETUP → Loop Power → ENTER (Enabled)</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 3/4 · SETUP → Verify 250 Ω HART Resistor On', cam:'f754', panel:'f754',
+    view: () => Object.assign(S.f, {setup:true, sel:1}),
+    body: () => `<div class="why"><b>Why check the HART resistor?</b> The 475 communicator needs at least <b>250 Ω</b> of loop resistance to read the digital HART signal. Leave <b>HART Resistor (250 Ω) = On</b>.</div>
+      <div class="calc-hi"><b>754 Menu highlighted:</b><div class="f">HART Resistor (250 Ω) → On</div></div>`},
+
+  {phase:'754 DPC', t:'754 Step 4/4 · Press F4 Done → Live Loop mA', cam:'f754', panel:'f754',
+    apply: () => { S.f.setup = false; },
+    body: () => `<div class="why"><b>Ready to measure mA:</b> Press <b>F4 (Done)</b> to exit SETUP. The 3051 is now powered and the 754 is reading live loop current!</div>
+      <div class="calc-hi"><b>754 Key pressed:</b><div class="f">F4 Done → MEASURE mA</div></div>`}
+];
+
+// ---- Helper to generate 1-by-1 upscale & downscale sheet row steps ----
+function makeRowStep(col, idx, dirName, posInSweep, totalInSweep){
+  const isAF = col === 'af';
+  const pctLabel = ['0 %','25 %','50 %','75 %','100 %'][ROW_PCT[idx]];
+  return {
+    phase: isAF ? 'As Found' : 'As Left',
+    t: `${isAF ? 'As Found' : 'As Left'} · ${dirName} ${posInSweep}/${totalInSweep} (Row ${idx+1} · ${pctLabel})`,
+    sheet: true,
+    cam: 'autoP',
+    panel: 'f754',
+    focus: [`r.${idx}.${col}`],
+    apply: () => { S.sheet.r[idx][col] = (isAF ? expectedAF(idx) : expectedAL(idx)).toFixed(3); },
+    view: () => { tutApplyPressure(rowInput(idx)); },
+    sheetTip: () => {
+      const inp = rowInput(idx), req = rowReq(idx), val = parseFloat(S.sheet.r[idx][col]);
+      const how = isDW()
+        ? `PK II OUTLET OFF → load <b>${dwRecipe(inp)} "W.C.</b> → OUTLET OPEN → wait for float`
+        : `Dial Reg 2 smoothly (${dirName.toLowerCase()}, no ${dirName === 'Upscale' ? 'overshoot' : 'undershoot'}) to <b>${inp.toFixed(1)} "W.C.</b>`;
+      return `<b>Row ${idx+1} (${dirName} · ${pctLabel}):</b> ${how}. Look at the live Fluke 754 on the right — it reads <b>${val.toFixed(3)} mA</b> (required: ${req.toFixed(3)} mA) → written into <b>Col ${isAF ? 5 : 10}, Row ${idx+1}</b>.`;
+    }
+  };
+}
+
+const T_AF_ROWS = [
+  ...[0,1,2,3,4].map((idx, k) => makeRowStep('af', idx, 'Upscale', k+1, 5)),
+  ...[5,6,7,8,9].map((idx, k) => makeRowStep('af', idx, 'Downscale', k+1, 5))
+];
+const T_AL_ROWS = [
+  ...[5,6,7,8,9].map((idx, k) => makeRowStep('al', idx, 'Downscale', k+1, 5)),
+  ...[0,1,2,3,4].map((idx, k) => makeRowStep('al', idx, 'Upscale', k+1, 5))
+];
+
+// ---- Driving the Emerson 475 Communicator menus, As Found 1-by-1, Trims driving 475 menus, As Left 1-by-1, Finish ----
+const T_REST = [
+  // 475 Configuration (menu by menu!)
+  {phase:'HART 475', t:'475 Step 1/6 · Power On & Select HART Application', cam:'h475', panel:'h475',
+    apply: () => { Object.assign(S.h, {on:true, dlg:null, method:null, pending:{}, pollT:0}); },
+    view: () => { S.h.stack = ['main']; S.h.sel = 0; S.h.top = 0; },
+    body: () => `<div class="why"><b>Watch the live Emerson 475 screen (right panel &amp; 3D):</b> Press <b>⏻</b> to boot the 475. The main menu highlights <b>1 HART Application</b> — press <b>▶</b> or <b>ENTER</b> to poll the 3051 at address 0.</div>
+      <div class="calc-hi"><b>475 Path:</b><div class="f">⏻ → 1 HART Application (polls address 0)</div></div>`},
+
+  {phase:'HART 475', t:'475 Step 2/6 · Online → Inspect Existing Config', cam:'h475', panel:'h475',
+    view: () => { S.h.stack = ['online','ov']; S.h.sel = 0; S.h.top = 0; },
+    body: () => `<div class="why"><b>Why configure BEFORE taking As Found?</b> Look at the 475 <b>Overview</b> screen on the right: the 3051 still has a previous student's setup (<b>${PREV_CFGS[0].tag}</b>, <b>${PREV_CFGS[0].units}</b>, <b>${PREV_CFGS[0].xfer}</b>, wrong LRV/URV). We must enter our job's range first!</div>
+      <div class="calc-hi"><b>475 Path:</b><div class="f">Online → 1 Overview (check current settings)</div></div>`},
+
+  {phase:'HART 475', t:'475 Step 3/6 · Manual Setup → Process Variable', cam:'h475', panel:'h475',
+    view: () => {
+      S.h.stack = ['online','cfg','man','pv']; S.h.sel = 1; S.h.top = 0;
+      Object.assign(S.h.pending, {units:'inH2O', damp:S.sc.damp, xfer:'Linear'});
+    },
+    body: () => `<div class="why"><b>Why Linear?</b> Tank level is linear with ΔP (Square Root is only for orifice-plate flow). Look at the 475 screen: staged edits turn <b>orange</b> and the yellow <b>SEND</b> key lights up!</div>
+      <div class="calc-hi"><b>475 Path:</b><div class="f">Configure → Manual Setup → Process Variable</div><div>Units = <b>inH2O</b> · Damping = <b>${S.sc.damp} s</b> · Transfer Function = <b>Linear</b></div></div>`},
+
+  {phase:'HART 475', t:'475 Step 4/6 · Manual Setup → Analog Output (LRV & URV)', cam:'h475', panel:'h475',
+    view: () => {
+      S.h.stack = ['online','cfg','man','ao']; S.h.sel = 1; S.h.top = 0;
+      Object.assign(S.h.pending, {units:'inH2O', damp:S.sc.damp, xfer:'Linear', lrv:S.sc.lrv, urv:S.sc.urv});
+    },
+    body: () => `<div class="why"><b>Setting the 4–20 mA range:</b> Press <b>BACK</b>, open <b>2 Analog Output</b>, and enter our calculated <b>URV (${S.sc.urv.toFixed(1)})</b> and <b>LRV (${S.sc.lrv.toFixed(1)})</b> in inH2O.</div>
+      <div class="calc-hi"><b>475 Path:</b><div class="f">Manual Setup → Analog Output</div><div>URV = <b>${S.sc.urv.toFixed(1)} inH2O</b> · LRV = <b>${S.sc.lrv.toFixed(1)} inH2O</b> (orange = unsent)</div></div>`},
+
+  {phase:'HART 475', t:'475 Step 5/6 · Manual Setup → Device Info (Tag)', cam:'h475', panel:'h475',
+    view: () => {
+      S.h.stack = ['online','cfg','man','dev']; S.h.sel = 0; S.h.top = 0;
+      Object.assign(S.h.pending, {units:'inH2O', damp:S.sc.damp, xfer:'Linear', lrv:S.sc.lrv, urv:S.sc.urv, tag:S.sc.tag});
+    },
+    body: () => `<div class="why"><b>Updating the instrument tag:</b> Open <b>3 Device Information</b> and change <b>Tag</b> to <b>${S.sc.tag}</b>. All 6 parameters are now staged in orange — ready to send!</div>
+      <div class="calc-hi"><b>475 Path:</b><div class="f">Manual Setup → Device Information → Tag = ${S.sc.tag}</div></div>`},
+
+  {phase:'HART 475', t:'475 Step 6/6 · Press SEND & Verify Overview', cam:'h475', panel:'h475',
+    apply: () => {
+      const sc = S.sc;
+      Object.assign(S.tx.cfg, {tag:sc.tag, units:'inH2O', lrv:sc.lrv, urv:sc.urv, damp:sc.damp, xfer:'Linear'});
+      S.h.pending = {}; S.log.sends++;
+      S.h.stack = ['online','ov']; S.h.sel = 0; S.h.top = 0;
+    },
+    body: () => `<div class="why"><b>Committing configuration to the 3051:</b> Tap the yellow <b>SEND</b> softkey and OK through the loop-control warnings. The header bar now reads <b>3051: ${S.sc.tag}</b> and Overview confirms <b>${S.sc.lrv.toFixed(1)}–${S.sc.urv.toFixed(1)} inH2O</b>!</div>
+      <div class="calc-hi"><b>475 Action:</b><div class="f">SEND → OK → OK → Overview verified!</div></div>`},
+
+  // As Found intro + 10 individual rows (5 upscale, 5 downscale) + Col 6 errors
+  {phase:'As Found', t:'As Found · Ready to Test 5 Points Up & 5 Points Down', cam:'autoP', panel:'f754',
+    view: () => tutApplyPressure(rowInput(0)),
+    body: () => `<div class="why"><b>Why take As Found BEFORE any trim?</b> As Found records the transmitter's untouched accuracy. Over the next 10 steps, we'll step up from 0 % → 100 % (rows 1–5, no overshooting) and back down 100 % → 0 % (rows 6–10, no undershooting), filling <b>Col 5</b> row by row!</div>
+      <div class="calc-hi"><b>Starting at Row 1 (${rowInput(0).toFixed(1)} "W.C.):</b><div class="f">${isDW() ? `PK II: ${dwRecipe(rowInput(0))} "W.C.` : `Reg 2 set to ${rowInput(0).toFixed(1)} "W.C.`} → 754 reads ${expectedAF(0).toFixed(3)} mA</div></div>`},
+
+  ...T_AF_ROWS,
+
+  {phase:'Cal Sheet', t:'Sheet · Calculate Error #1 (Col 6) & Decide', sheet:true, panel:'f754',
+    focus: rowKeys('e1', R10),
+    apply: () => R10.forEach(i => S.sheet.r[i].e1 = fmtSigned(parseNum(S.sheet.r[i].af).v - rowReq(i), 3)),
+    sheetTip: () => {
+      const a0 = parseNum(S.sheet.r[0].af).v, e0 = a0 - rowReq(0);
+      const out = R10.filter(i => Math.abs(parseNum(S.sheet.r[i].af).v - rowReq(i)) > S.sc.allow).length;
+      return `<b>Col 6 = Col 5 − Col 3 (keep + / − sign, 3 dec):</b> Row 1: <b>${a0.toFixed(3)} − ${rowReq(0).toFixed(3)} = ${fmtSigned(e0, 3)} mA</b>. <b>${out} of 10 points</b> exceed ±<b>${S.sc.allow.toFixed(3)} mA</b> → <b>Calibration (trims) required!</b>`;
+    }},
+
+  // Trim 1: Zero Trim (driving 475 menu + dialog!)
+  {phase:'Trims', t:'Trim 1/4 · Zero Trim: Equalize to 0 & Open 475 Menu', cam:'tx', panel:'h475',
+    view: () => {
+      if(isDW()){ S.dw.outlet = 'vent'; S.valves = {HB:true, HV:false, EQ:false, LV:true, LB:false}; }
+      else { S.reg.R2 = 0; S.valves = {HB:true, HV:false, EQ:true, LV:true, LB:false}; }
+      solvePneu();
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 0; S.h.top = 0;
+    },
+    body: () => `<div class="why"><b>Step 1 — Make ΔP = 0 "W.C.:</b> ${isDW() ? 'Set PK II <b>OUTLET → VENT</b>' : 'Set Reg 2 to <b>0.000 psi</b> and open the <b>Equalizer</b>'}. Never zero-trim with pressure applied!</div>
+      <div class="calc-hi"><b>475 Path (watch right panel):</b><div class="f">Service Tools → Maintenance → Pressure Calibration → 1 Zero Trim</div></div>`},
+
+  {phase:'Trims', t:'Trim 1/4 · Zero Trim Complete & Restore Manifold', cam:'h475', panel:'h475',
+    apply: () => tutZeroTrim(),
+    view: () => {
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 0; S.h.top = 0;
+      S.h.dlg = {title:'Zero Trim', text:'Pressure appears stable.\n\nSensor zero succeeded.\n\nRestore manifold: Equalizer CLOSED, H Block OPEN, L Vent OPEN.', buttons:[['OK',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>Zero offset removed!</b> The 3051 now treats ΔP = 0 as true 0.000 inH2O. Immediately close the <b>Equalizer</b> (and return PK II OUTLET to OFF) so we're ready for sensor trim.</div>
+      <div class="calc-hi"><b>475 Dialog:</b><div class="f">OK warnings → Sensor zero succeeded → Manifold restored</div></div>`},
+
+  // Trim 2: Lower Sensor Trim (driving 475 menu + input dialog!)
+  {phase:'Trims', t:'Trim 2/4 · Lower Sensor Trim: Apply Low Pressure', cam:'autoT', panel:'h475',
+    view: () => {
+      const lo = trimPt('lo');
+      tutApplyPressure(lo);
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 1; S.h.top = 0;
+      const valStr = lo.toFixed(1);
+      $('hEdit').value = valStr;
+      S.h.dlg = {title:'Lower Sensor Trim', text:`Enter applied pressure in inH2O\n${isDW() ? '(the PK II load: carrier + plates)' : '(read it from the 754 / P04)'}:`, input:{value:valStr}, buttons:[['ABORT',()=>{}],['ENTER',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>Calibrating the sensor low anchor:</b> Apply <b>${isDW() ? dwRecipe(trimPt('lo')) : trimPt('lo').toFixed(1)} "W.C.</b>, then select <b>2 Lower Sensor Trim</b> on the 475 and enter the true applied pressure shown on the standard.</div>
+      <div class="calc-hi"><b>475 Path &amp; Entry (see 475 screen):</b><div class="f">Pressure Calibration → 2 Lower Sensor Trim → Enter <span class="ans">${trimPt('lo').toFixed(1)}</span></div></div>`},
+
+  {phase:'Trims', t:'Trim 2/4 · Lower Sensor Trim Complete', cam:'h475', panel:'h475',
+    apply: () => tutSensorTrim('lo'),
+    view: () => {
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 1; S.h.top = 0;
+      S.h.dlg = {title:'Lower Sensor Trim', text:`Lower sensor trim complete.\n\nLow anchor calibrated at ${trimPt('lo').toFixed(1)} inH2O.`, buttons:[['OK',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>Low sensor point locked in!</b> The 3051's internal digital PV now matches our reference standard at <b>${trimPt('lo').toFixed(1)} "W.C.</b>. Next we trim the upper end.</div>`},
+
+  // Trim 3: Upper Sensor Trim (driving 475 menu + input dialog!)
+  {phase:'Trims', t:'Trim 3/4 · Upper Sensor Trim: Apply High Pressure', cam:'autoT', panel:'h475',
+    view: () => {
+      const hi = trimPt('hi');
+      tutApplyPressure(hi);
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 2; S.h.top = 0;
+      const valStr = hi.toFixed(1);
+      $('hEdit').value = valStr;
+      S.h.dlg = {title:'Upper Sensor Trim', text:`Enter applied pressure in inH2O\n${isDW() ? '(the PK II load: carrier + plates)' : '(read it from the 754 / P04)'}:`, input:{value:valStr}, buttons:[['ABORT',()=>{}],['ENTER',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>Setting the sensor span (gain):</b> Apply <b>${isDW() ? dwRecipe(trimPt('hi')) : trimPt('hi').toFixed(1)} "W.C.</b>, select <b>3 Upper Sensor Trim</b> on the 475, and enter the exact applied pressure.</div>
+      <div class="calc-hi"><b>475 Path &amp; Entry (see 475 screen):</b><div class="f">Pressure Calibration → 3 Upper Sensor Trim → Enter <span class="ans">${trimPt('hi').toFixed(1)}</span></div></div>`},
+
+  {phase:'Trims', t:'Trim 3/4 · Upper Sensor Trim Complete', cam:'h475', panel:'h475',
+    apply: () => tutSensorTrim('hi'),
+    view: () => {
+      S.h.stack = ['online','svc','mnt','pcal']; S.h.sel = 2; S.h.top = 0;
+      S.h.dlg = {title:'Upper Sensor Trim', text:`Upper sensor trim complete.\n\nSensor gain & zero are now calibrated across the span!`, buttons:[['OK',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>Sensor stage calibrated!</b> Now the 3051 reads true pressure from ${trimPt('lo').toFixed(1)} to ${trimPt('hi').toFixed(1)} "W.C. Next, we calibrate the 4–20 mA D/A output stage separately.</div>`},
+
+  // Trim 4: Analog Output Trim (driving 475 4 mA → 20 mA → Complete!)
+  {phase:'Trims', t:'Trim 4/4 · Analog Trim: Fix Output at 4 mA', cam:'h475', panel:'h475',
+    view: () => {
+      S.tx.loopTest = 4;
+      const x4 = txDAC(S.tx, 4).toFixed(3);
+      S.h.stack = ['online','svc','mnt','acal']; S.h.sel = 0; S.h.top = 0;
+      $('hEdit').value = x4;
+      S.h.dlg = {title:'Analog Trim', text:`Output fixed at 4 mA.\nEnter meter value (mA)\n— read it from the 754:`, input:{value:x4}, buttons:[['ABORT',()=>{}],['ENTER',()=>{}]]};
+    },
+    body: () => { const x4 = txDAC(S.tx, 4).toFixed(3); return `<div class="why"><b>Trimming the 4 mA D/A output:</b> In <b>Maintenance → Analog Calibration → 1 Analog Trim</b>, the 3051 forces its output to 4 mA. Read the live Fluke 754 (<b>${x4} mA</b>) and enter that exact value into the 475!</div>
+      <div class="calc-hi"><b>475 Path &amp; Entry:</b><div class="f">Analog Calibration → 1 Analog Trim → Enter <span class="ans">${x4} mA</span> → Yes</div></div>`; }},
+
+  {phase:'Trims', t:'Trim 4/4 · Analog Trim: Fix Output at 20 mA', cam:'h475', panel:'h475',
+    apply: () => { const T = S.tx, x4 = txDAC(T, 4); T.b -= (x4 - 4) / T.dg; },
+    view: () => {
+      S.tx.loopTest = 20;
+      const x20 = txDAC(S.tx, 20).toFixed(3);
+      S.h.stack = ['online','svc','mnt','acal']; S.h.sel = 0; S.h.top = 0;
+      $('hEdit').value = x20;
+      S.h.dlg = {title:'Analog Trim', text:`4.000 mA confirmed!\nOutput fixed at 20 mA.\nEnter meter value (mA):`, input:{value:x20}, buttons:[['ABORT',()=>{}],['ENTER',()=>{}]]};
+    },
+    body: () => { const x20 = txDAC(S.tx, 20).toFixed(3); return `<div class="why"><b>Trimming the 20 mA D/A output:</b> After confirming 4.000 mA equals the 754, the 3051 forces output to 20 mA. Read the live 754 (<b>${x20} mA</b>) and type it into the 475!</div>
+      <div class="calc-hi"><b>475 Entry:</b><div class="f">20 mA step → Enter <span class="ans">${x20} mA</span> → Yes</div></div>`; }},
+
+  {phase:'Trims', t:'Trim 4/4 · Analog Trim Complete (Normal Output)', cam:'h475', panel:'f754',
+    apply: () => {
+      const T = S.tx, x20 = txDAC(T, 20), s = (x20 - 4) / 16, a0 = T.a;
+      T.a = a0/s; T.b = a0*(4 - 4/s) + T.b;
+      T.loopTest = null; markTrim();
+      S.log.atrim.push({lo:{actual:4, entered:4}, hi:{actual:x20, entered:x20}, t:1004, dacErr: Math.max(Math.abs(txDAC(T, 4) - 4), Math.abs(txDAC(T, 20) - 20))});
+    },
+    view: () => {
+      S.h.stack = ['online','svc','mnt','acal']; S.h.sel = 0; S.h.top = 0;
+      S.h.dlg = {title:'Analog Trim', text:'20.000 mA confirmed!\n\nReturning field device to original output.', buttons:[['OK',()=>{}]]};
+    },
+    body: () => `<div class="why"><b>All 4 trims complete!</b> Look at the live Fluke 754 on the right — at <b>${trimPt('hi').toFixed(1)} "W.C.</b> it now reads <b>${expectedAL(4).toFixed(3)} mA</b> (target: ${rowReq(4).toFixed(3)} mA). Next we record our 10 As Left points — downscale first (rows 6 → 10), then upscale (rows 1 → 5)!</div>`},
+
+  // As Left 10 individual rows (5 downscale, then 5 upscale) + Col 11 errors
+  ...T_AL_ROWS,
+
+  {phase:'Cal Sheet', t:'Sheet · Calculate As Left Errors in Col 11 (Rows 1–10)', sheet:true, panel:'f754',
+    focus: rowKeys('e3', R10),
+    apply: () => R10.forEach(i => S.sheet.r[i].e3 = fmtSigned(parseNum(S.sheet.r[i].al).v - rowReq(i), 3)),
+    sheetTip: () => `<b>Col 11 = Col 10 − Col 3 (3 decimals):</b> Every single As Left error is now well inside ±<b>${S.sc.allow.toFixed(3)} mA</b> — and Supervisor's Signature remains blank! Press <b>Next →</b> for the final 50/50 check.`},
+
+  {phase:'Finish', t:'Tutorial Complete — 50 / 50 Instructor Check', cam:'bench', panel:'f754', end:true,
+    body: () => `<div class="why"><b>You walked through the entire calibration from start to finish!</b> Review the itemized 50/50 score below to see every mark the instructor checks in Exam mode.</div>
+      <div class="spec">Ready to try it on your own? Start <b>Exam mode</b> for a brand-new tank with a 90-minute timer, or <b>Sandbox mode</b> to practice freely at your own pace.</div>`}
+];
+
+const PSTEPS = [...T_INTRO, ...T_SHEET_HDR, ...T_ELEC, ...T_PNEU_P04, ...T_REST];
+const PSTEPS_DW = [...T_INTRO, ...T_SHEET_HDR, ...T_ELEC, ...T_PNEU_DW, ...T_REST];
+const STEPS = () => isDW() ? PSTEPS_DW : PSTEPS;
+
+function tutFocusPanel(secKey){
+  if(!secKey) return;
+  const lbl = document.querySelector(`#inst .lbl.tog[data-sec="${secKey}"]`);
+  if(!lbl) return;
+  const sec = lbl.parentElement;
+  if(sec.hidden) return;
+  sec.classList.remove('collapsed');
+  lbl.setAttribute('aria-expanded', 'true');
+  sec.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function resetBenchForTutorial(){
+  const seed = S.tutSeed;
+  Object.assign(S, {
+    leads: [], nid: 1,
+    hoses: {h2:[null,null], h2b:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
+    undoStack: [], redoStack: [], pending: null,
+    reg: {R1:0, R2:0, R3:0, R4:0}, regSel: isDW() ? 'R1' : 'R2',
+    valves: {HB:false, HV:false, EQ:true, LV:false, LB:false},
+    P: {}, dg: {G2:'psi', G3:'psi'},
+    p04: {cable:false, drift: seed.drift0, zc:0, zeroed:false, zeroBad:false, over:false},
+    dw: newDw(),
+    f: new754(), h: new475(),
+    sheet: newSheet(),
+    elec: {powered:false, short:false, rev:false, hart:false, I:0, nets:{}},
+    log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
+    lastFb: null, fbTitle: '', result: null
+  });
+  S.tx = JSON.parse(JSON.stringify(seed.tx0));
+  S.txAF = JSON.parse(JSON.stringify(seed.tx0));
+  hEditShow(null);
+}
+
+function applyTutorialState(idx){
+  const list = STEPS();
+  S.step = clamp(idx, 0, list.length - 1);
+  resetBenchForTutorial();
+  for(let k = 0; k <= S.step; k++){
+    if(list[k].apply) list[k].apply();
+  }
+  const cur = list[S.step];
+  if(cur.view) cur.view();
+  // rebuild visuals & settle physics cleanly for this exact step
+  rebuildLeads(); rebuildHoses(); rebuildP04Cable();
+  if(isDW()) dwLayout();
+  evalElec(); solvePneu();
+  S.tx.pvF = txPV(S.tx, dpTrue());
+  S.tx.lastDP = dpTrue(); S.tx.dir = 0;
+  txTick(0.05);
+  if(cur.end){
+    S.result = gradeAll();
+    S.lastFb = S.result.secs.flatMap(s => s.items);
+    S.fbTitle = `Instructor check · ${fmtPts(S.result.score)}/50`;
+  }
+  update3D(); updateHud(); draw754(true); draw475();
+  if(isDW()) updateDwHud();
+
+  // open/close sheet automatically (respecting user's Hide sheet toggle across consecutive sheet steps)
+  if(!cur.sheet) S.tutSheetHidden = false;
+  S.sheetOpen = !!cur.sheet && !S.tutSheetHidden;
+  $('guide').hidden = S.sheetOpen;
+  $('dock').hidden = true;
+
+  // auto-frame camera for 3D steps (user remains free to orbit/WASD/click camera buttons afterwards)
+  if(!S.sheetOpen && cur.cam){
+    const cam = cur.cam === 'autoP' ? (isDW() ? 'dwt' : 'panel')
+      : cur.cam === 'autoT' ? (isDW() ? 'dwt' : 'h475')
+      : cur.cam;
+    goView(cam);
+  }
+  if(cur.panel) tutFocusPanel(cur.panel);
+  renderPills();
+  renderGuide();
+  renderSheet();
+  $('guide').scrollTop = 0;
+  if(S.sheetOpen && cur.focus && cur.focus.length){
+    const first = $('sheetPanel').querySelector(`[data-k="${cur.focus[0]}"]`);
+    if(first) first.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+}
+function tutToggleSheet(hide){
+  S.tutSheetHidden = !!hide;
+  const cur = STEPS()[S.step];
+  S.sheetOpen = !!cur.sheet && !S.tutSheetHidden;
+  $('guide').hidden = S.sheetOpen;
+  if(!S.sheetOpen && cur.cam){
+    const cam = cur.cam === 'autoP' ? (isDW() ? 'dwt' : 'panel')
+      : cur.cam === 'autoT' ? (isDW() ? 'dwt' : 'h475')
+      : cur.cam;
+    goView(cam);
+  }
+  renderGuide();
+  renderSheet();
+  if(S.sheetOpen && cur.focus && cur.focus.length){
+    const first = $('sheetPanel').querySelector(`[data-k="${cur.focus[0]}"]`);
+    if(first) first.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+}
 function updateStepState(){
-  if(S.mode !== 'practice') return;
-  const s = PSTEPS[S.step], el = $('stepState'), nb = $('nextBtn');
-  if(!s || !el) return;
-  const ok = !!s.check();
-  el.className = 'stepstate' + (ok ? ' ok' : '');
-  el.textContent = ok ? '✓ Step complete. Press Next.' : '○ Waiting…';
-  if(nb) nb.className = 'btn ' + (ok ? 'primary' : '');
-  const pills = document.querySelector('#pills .pill');
-  if(pills) pills.classList.toggle('done', ok);
+  // Tutorial steps advance strictly via Next / Back (no waiting gates)
 }
 function advancePractice(){
-  if(S.step < PSTEPS.length - 1){ S.step++; S.lastFb = null; renderAll(); }
+  if(S.step < STEPS().length - 1) applyTutorialState(S.step + 1);
 }
 
 // ================= guide / pills / dock rendering =================
@@ -2830,11 +3940,12 @@ function renderPills(){
   $('callBtn').hidden = S.mode !== 'exam';
   $('timer').hidden = S.mode !== 'exam';
   if(S.mode === 'practice'){
-    p.innerHTML = `<span class="pill cur">Step <b>${S.step+1}/${PSTEPS.length}</b></span>`;
-    $('modeChip').textContent = 'Practice';
+    const s = STEPS()[S.step];
+    p.innerHTML = `<span class="pill cur">Step <b>${S.step+1}/${STEPS().length}</b>${s && s.phase ? ' · ' + s.phase : ''}</span>`;
+    $('modeChip').textContent = isDW() ? 'Tutorial · PK II' : 'Tutorial';
   } else if(S.mode === 'exam'){
     p.innerHTML = `<span class="pill cur">${S.sc.tag} <b>call ${Math.min(S.attempts+1, 2)}/2</b></span>`;
-    $('modeChip').textContent = 'Exam';
+    $('modeChip').textContent = isDW() ? 'Exam · PK II' : 'Exam';
     $('callBtn').textContent = `Call instructor · ${Math.min(S.attempts+1, 2)}/2`;
   } else if(S.mode === 'free'){
     p.innerHTML = S.result ? `<span class="pill done">Final <b>${fmtPts(S.result.score)}/50</b></span>` : '';
@@ -2848,19 +3959,21 @@ function renderGuide(){
   const g = $('guide');
   let h = '';
   if(S.mode === 'practice'){
-    const s = PSTEPS[S.step];
+    const list = STEPS(), s = list[S.step], pct = Math.round(((S.step + 1) / list.length) * 100);
+    const bodyHtml = s.body ? s.body() : (s.sheetTip ? `<div class="calc-hi">${s.sheetTip()}</div>` : '');
     h += `<div class="sec stepcard">
-      <div class="stepno">STEP ${S.step+1} OF ${PSTEPS.length}</div>
+      <div class="tutprog"><span style="width:${pct}%"></span></div>
+      <div class="stepno">STEP ${S.step+1} OF ${list.length}${s.phase ? ' · ' + s.phase.toUpperCase() : ''}</div>
       <h2>${s.t}</h2>
-      ${s.body()}
-      <div class="stepstate" id="stepState">○ Waiting…</div>
+      <div id="stepBody" style="display:flex;flex-direction:column;gap:8px">${bodyHtml}</div>
       <div class="row">
-        ${!s.end ? '<button class="btn" id="nextBtn">Next</button>' : '<button class="btn primary" id="toExam">Start Exam mode</button>'}
-        ${S.step > 0 ? '<button class="btn sm" id="prevBtn">Back</button>' : ''}
+        ${s.sheet ? '<button class="btn sm" id="tutShowSheet">Show sheet</button>' : ''}
+        ${S.step > 0 ? '<button class="btn" id="prevBtn">← Back</button>' : ''}
+        ${!s.end ? '<button class="btn primary" id="nextBtn">Next →</button>' : '<button class="btn" id="tutRestart">Restart</button><button class="btn primary" id="toExam">Start Exam mode</button>'}
       </div>
     </div>`;
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle || 'Instructor check'}</div>${fbList(S.lastFb)}</div>`;
-    if(S.step > 0) h += scenarioCard(S.step < 2);
+    if(S.step >= 7 && !s.end) h += `<div class="sec"><div class="lbl">Calculated reference · ${S.sc.tag}</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} %) = ±<b>${S.sc.allow.toFixed(3)}</b> mA · Damp <b>${S.sc.damp} s</b></div></div>`;
   } else if(S.mode === 'exam'){
     h += `<div class="sec stepcard"><div class="stepno">FINAL PRACTICAL · 90 MIN · 2 CALLS</div><h2>Calibrate ${S.sc.tag}</h2>
       <p class="small">Calculate the range, set up the bench, configure the 3051, take As Found readings, calibrate if needed, take As Left readings and complete the sheet. Leave the signature blank. When you're done, <b>call the instructor</b>.</p>
@@ -2869,44 +3982,50 @@ function renderGuide(){
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${S.lastFb}</div>`;
   } else if(S.mode === 'sandbox' || S.mode === 'free'){
     h += `<div class="sec stepcard"><div class="stepno">${S.mode === 'free' ? 'EXAM FINISHED · FREE MODE' : 'SANDBOX · EVERYTHING UNLOCKED'}</div>
-      <h2>${S.mode === 'free' ? 'Explore your bench' : '3051 Calibration Bench'}</h2>
+      <h2>${S.mode === 'free' ? 'Explore your bench' : '3051 Calibration Bench'}${isDW() ? ' · PK II' : ''}</h2>
       <p class="small">${S.mode === 'free' ? 'Your score is locked. The bench stays live so you can see what went wrong.' : 'Every device works and nothing is timed. Run the instructor check whenever you like.'}</p>
       <div class="row"><button class="btn sm primary" id="sbCheck">Instructor check</button>
-      ${S.mode === 'sandbox' ? '<button class="btn sm" id="sbRand">Random scenario</button><button class="btn sm" id="sbPrac">Practice scenario</button>' : '<button class="btn sm" id="fRes">See result</button><button class="btn sm primary" id="fNew">New exam</button>'}</div></div>`;
+      ${S.mode === 'sandbox' ? '<button class="btn sm" id="sbRand">Random scenario</button><button class="btn sm" id="sbPrac">Tutorial scenario</button>' : '<button class="btn sm" id="fRes">See result</button><button class="btn sm primary" id="fNew">New exam</button>'}</div></div>`;
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${typeof S.lastFb === 'string' ? S.lastFb : fbList(S.lastFb)}</div>`;
     h += scenarioCard(true);
-    h += `<div class="sec"><div class="lbl">Answers</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. = <b>${S.sc.tolPct.toFixed(2)} %</b> = ±<b>${S.sc.allow.toFixed(3)}</b> mA</div></div>`;
+    h += `<div class="sec"><div class="lbl">Answers</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. = <b>${S.sc.tolPct.toFixed(2)} %</b> = ±<b>${S.sc.allow.toFixed(3)}</b> mA${isDW() ? `<br>PK II points (example): ${dwSuggest().map(x => `<b>${x.toFixed(1)}</b> → ${reqFor(x).toFixed(3)}`).join(' · ')}` : ''}</div></div>`;
   } else {
     h = '<div class="sec"><p class="muted small">Choose a mode to begin.</p></div>';
   }
   g.innerHTML = h;
   const bind = (id, fn) => { const el = $(id); if(el) el.onclick = fn; };
   bind('nextBtn', advancePractice);
-  bind('prevBtn', () => { S.step = Math.max(0, S.step-1); S.lastFb = null; renderAll(); });
+  bind('prevBtn', () => applyTutorialState(S.step - 1));
+  bind('tutShowSheet', () => tutToggleSheet(false));
+  bind('tutRestart', () => applyTutorialState(0));
   bind('toExam', () => start('exam'));
-  bind('calcCheck', checkCalc);
-  bind('calcShow', () => { S.calc._show = !S.calc._show; renderGuide(); });
-  bind('pGrade', () => { const r = gradeAll(); S.result = r; S.lastFb = r.secs.flatMap(s => s.items); S.fbTitle = `Instructor check · ${fmtPts(r.score)}/50`; renderGuide(); toast(r.allPass ? 'Everything checks out. Well done!' : `${fmtPts(r.score)}/50. See the feedback on the left.`, r.allPass ? 'good' : ''); });
   bind('sbCheck', () => { const r = gradeAll(); S.result = S.mode === 'free' ? S.result : r; S.lastFb = resultsHTML(r); S.fbTitle = `Instructor check · ${fmtPts(r.score)}/50`; renderGuide(); });
   bind('sbRand', () => start('sandbox', randomSc()));
   bind('sbPrac', () => start('sandbox', deriveSc(PRACTICE_SC)));
   bind('fRes', () => { $('resultOv').hidden = false; });
   bind('fNew', () => start('exam'));
-  g.querySelectorAll('[data-calc]').forEach(x => x.oninput = () => { S.calc[x.dataset.calc] = x.value; });
-  g.querySelectorAll('[data-open-sheet]').forEach(x => x.onclick = () => toggleSheet(true));
-  g.querySelectorAll('[data-open-475]').forEach(x => x.onclick = () => showHart());
-  updateStepState();
 }
 function renderDock(){
   const d = $('dock');
-  const s = S.mode === 'practice' ? PSTEPS[S.step] : null;
+  const s = S.mode === 'practice' ? STEPS()[S.step] : null;
   if(!s || !s.dock){ d.innerHTML = ''; return; }
   const {col, rows} = s.dock;
-  d.innerHTML = `<div class="sec"><div class="lbl">Recording helper · ${col === 'af' ? 'As Found (Col 5)' : 'As Left (Col 10)'} <span class="r" id="dkLive"></span></div>
-    <table class="rectbl"><thead><tr><th>Row</th><th>Target "W.C.</th><th>754 reads</th><th>Δ</th><th>mA now</th><th>Sheet</th><th></th></tr></thead><tbody>
-    ${rows.map(i => `<tr data-row="${i}"><td>${i+1}</td><td>${rowInput(i).toFixed(1)}</td><td data-f="p">—</td><td data-f="d">—</td><td data-f="m">—</td><td data-f="s">${S.sheet.r[i][col] || '—'}</td><td><button class="btn sm" data-rec="${i}">Record</button></td></tr>`).join('')}
+  if(isDW()){
+    d.innerHTML = `<div class="sec"><div class="lbl">Recording helper · ${col === 'af' ? 'As Found (Col 5)' : 'As Left (Col 10)'} <span class="r" id="dkLive"></span></div>
+    <table class="rectbl"><thead><tr><th>Row</th><th>Point "W.C.</th><th>Col 3 mA</th><th>PK II load</th><th>Float</th><th>mA now</th><th>Sheet</th><th></th></tr></thead><tbody>
+    ${rows.map(i => `<tr data-row="${i}"><td>${i+1}</td><td>${rowInput(i).toFixed(1)}</td><td>${rowReq(i).toFixed(3)}</td><td data-f="p">—</td><td data-f="d">—</td><td data-f="m">—</td><td data-f="s">${S.sheet.r[i][col] || '—'}</td><td style="white-space:nowrap"><button class="btn sm demo" data-set="${i}" title="Load plates for this point">Load</button> <button class="btn sm" data-rec="${i}">Record</button></td></tr>`).join('')}
     </tbody></table>
-    <p class="hint" style="margin-top:6px">Record is enabled when the 754 shows the target within ±0.05 "W.C. The error column (${col === 'af' ? 'Col 6' : 'Col 11'}) you work out yourself.</p></div>`;
+    <p class="hint" style="margin-top:6px">Stack plates manually (OUTLET OFF → plates → OUTLET OPEN) or click <b>Load</b> to apply that point's plates. <b>Record</b> enables once the weights float and OUTLET is open.</p></div>`;
+  } else d.innerHTML = `<div class="sec"><div class="lbl">Recording helper · ${col === 'af' ? 'As Found (Col 5)' : 'As Left (Col 10)'} <span class="r" id="dkLive"></span></div>
+    <table class="rectbl"><thead><tr><th>Row</th><th>Target "W.C.</th><th>754 reads</th><th>Δ</th><th>mA now</th><th>Sheet</th><th></th></tr></thead><tbody>
+    ${rows.map(i => `<tr data-row="${i}"><td>${i+1}</td><td>${rowInput(i).toFixed(1)}</td><td data-f="p">—</td><td data-f="d">—</td><td data-f="m">—</td><td data-f="s">${S.sheet.r[i][col] || '—'}</td><td style="white-space:nowrap"><button class="btn sm demo" data-set="${i}" title="Dial regulator to this target">Set</button> <button class="btn sm" data-rec="${i}">Record</button></td></tr>`).join('')}
+    </tbody></table>
+    <p class="hint" style="margin-top:6px">Dial the regulator manually or click <b>Set</b> to jump to that target "W.C. Wait for the mA to settle, then click <b>Record</b>.</p></div>`;
+  d.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.set, tgt = rowInput(i);
+    setBenchPressure(tgt, false);
+    toast(isDW() ? `Loaded ${dwRecipe(tgt)} "W.C. and opened OUTLET — wait for weights to float.` : `Regulator set to ${tgt.toFixed(1)} "W.C. — wait for mA to settle, then click Record.`);
+  });
   d.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => {
     const i = +b.dataset.rec;
     S.sheet.r[i][col] = maReading();
@@ -2918,7 +4037,25 @@ function renderDock(){
 function updateDockLive(){
   const d = $('dock');
   if(!d.firstChild) return;
-  const s = PSTEPS[S.step]; if(!s || !s.dock) return;
+  const s = STEPS()[S.step]; if(!s || !s.dock) return;
+  if(isDW()){
+    const D = S.dw, load = dwLoad(), dp = dpTrue();
+    const ma = S.f.on && S.elec.powered ? maReading() : null;
+    const live = $('dkLive'); if(live) live.textContent = ma == null ? 'power the loop: 754 measuring mA' : D.outlet !== 'open' ? 'PK II outlet ' + D.outlet.toUpperCase() : '';
+    d.querySelectorAll('tr[data-row]').forEach(tr => {
+      const i = +tr.dataset.row, tgt = rowInput(i);
+      const cell = f => tr.querySelector(`[data-f="${f}"]`);
+      cell('p').textContent = String(load);
+      cell('d').textContent = D.float ? 'yes' : 'no';
+      cell('m').textContent = ma == null ? '—' : ma;
+      cell('s').textContent = S.sheet.r[i][s.dock.col] || '—';
+      const near = load === Math.round(tgt) && D.float && D.outlet === 'open' && Math.abs(dp - tgt) <= 0.05 && ma != null;
+      tr.classList.toggle('cur', near);
+      tr.classList.toggle('got', !!S.sheet.r[i][s.dock.col]);
+      tr.querySelector('[data-rec]').disabled = !near;
+    });
+    return;
+  }
   const pr = S.f.on && S.p04.cable ? p04Psi()*PSI : null;
   const ma = S.f.on && S.elec.powered ? maReading() : null;
   const ready = S.f.on && S.f.mode === 'measrc' && S.f.srcFn === 'P' && S.f.measFn === 'mA' && S.f.units === 'inH2O';
@@ -2956,7 +4093,7 @@ function finishExam(){
   const tm = fmtTime(Date.now() - S.t0);
   const why = r.score >= 45 ? 'Excellent. Your setup, calibration and paperwork are exam-ready.'
     : r.score >= 35 ? 'Solid run. Go over the missed items below and try again.'
-    : 'Keep practising. Work through Guided Practice, then retry the exam.';
+    : 'Keep practising. Work through the Tutorial, then retry the exam.';
   $('resultSheet').innerHTML = `
     <div class="lbl">SAIT · INST-202 · Final Practical Practice 1 · ${S.sc.tag} <span class="r">time ${tm} · ${S.attempts} call${S.attempts === 1 ? '' : 's'}</span></div>
     <div class="row" style="align-items:baseline;gap:16px">
@@ -2967,10 +4104,10 @@ function finishExam(){
       ${r.secs.map(s => `<tr><td><b>${s.name}</b></td><td class="n">${fmtPts(r.tot(s))} / ${s.max}</td></tr>`).join('')}
     </tbody></table>
     ${resultsHTML(r)}
-    <div class="spec">Scenario answers: LRV <b>${S.sc.lrv.toFixed(1)}</b>, URV <b>${S.sc.urv.toFixed(1)}</b>, span <b>${S.sc.span.toFixed(1)}</b> "W.C.; tolerance ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} % span, ±${S.sc.allow.toFixed(3)} mA); damping ${S.sc.damp} s.</div>
+    <div class="spec">Scenario answers: LRV <b>${S.sc.lrv.toFixed(1)}</b>, URV <b>${S.sc.urv.toFixed(1)}</b>, span <b>${S.sc.span.toFixed(1)}</b> "W.C.; tolerance ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} % span, ±${S.sc.allow.toFixed(3)} mA); damping ${S.sc.damp} s.${isDW() ? ` Deadweight test points were your choice of whole numbers (e.g. ${dwSuggest().map(x => x.toFixed(1)).join(', ')}).` : ''}</div>
     <div class="row">
       <button class="btn primary" id="resRetry">New exam</button>
-      <button class="btn" id="resPrac">Guided practice</button>
+      <button class="btn" id="resPrac">Step-by-step tutorial</button>
       <button class="btn" id="resFree">Free mode on this bench</button>
     </div>`;
   $('resultOv').hidden = false;
@@ -3050,7 +4187,7 @@ function setReg(id, v){
   recompute();
 }
 function toggleP04(){
-  if(!S.mode) return;
+  if(!S.mode || isDW()) return;
   S.p04.cable = !S.p04.cable;
   rebuildP04Cable(); recompute();
   toast(S.p04.cable ? 'P04 module connected to the 754.' : 'P04 module disconnected.');
@@ -3069,7 +4206,8 @@ function pick(e){
   ray.setFromCamera(ndc, camera);
   const hits = ray.intersectObjects([...pickJacks, ...pickPorts, ...pickControls, ...leadGroup.children, ...hoseGroup.children, ...p04CableGroup.children], false);
   pick.hit = null;
-  for(const h of hits){ if(h.object.visible && (!h.object.parent || h.object.parent.visible)){ pick.hit = h; return h.object; } }
+  const shown = o => { for(; o; o = o.parent) if(!o.visible) return false; return true; };
+  for(const h of hits){ if(shown(h.object)){ pick.hit = h; return h.object; } }
   return null;
 }
 // translucent overlay that highlights the hovered physical key
@@ -3096,7 +4234,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   if(!down) return;
   const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
   down = null;
-  if(moved > 6 || !S.mode) return;
+  if(moved > 6 || !S.mode || S.mode === 'practice') return;
   const o = pick(e); if(!o) return;
   const u = o.userData;
   if(u.keys){ const q = keyAt(pick.hit); if(q) return pressFaceKey(u.keyDev, q); }
@@ -3109,16 +4247,23 @@ renderer.domElement.addEventListener('pointerup', e => {
   if(u.hose){ if(S.tool === 'remove') return returnHose(u.hose); toast('Choose Remove to unplug a hose end (click the port) or coil up the whole hose (click the hose).'); return; }
   if(u.hoseCoil){ S.tool = 'hose'; S.hoseSel = u.hoseCoil; updateHud(); toast(`${HOSES[u.hoseCoil].name} picked up. Click ports to plug in its ends.`); return; }
   if(u.p04cable) return toggleP04();
+  if(u.dwPlate) return dwTogglePlate(u.dwPlate);
+  if(u.dwCarrier) return dwToggleCarrier();
+  if(u.dwBall) return toast(S.dw.carrier ? 'The ceramic ball is under the weight carrier.' : 'Ceramic ball on its nozzle. Slip the weight carrier over it (click the carrier in its well or use the panel).');
+  if(u.dwValve === 'in') return dwSetInlet(!S.dw.inlet);
+  if(u.dwValve === 'out') return dwSetOutlet({off:'open', open:'vent', vent:'off'}[S.dw.outlet]);
   if(u.gauge){ if(GAUGES[u.gauge].kind === 'digital'){ S.dg[u.gauge] = DG_UNITS[(DG_UNITS.indexOf(S.dg[u.gauge]) + 1) % DG_UNITS.length]; recompute(); toast(`${GAUGES[u.gauge].name} → ${S.dg[u.gauge]}`); } return; }
   if(u.dev === 'f754') return goView('f754');
   if(u.dev === 'h475'){ showHart(); return; }
   if(u.dev === 'sheet') return toggleSheet(true);
   if(u.dev === 'nameplate' || u.dev === 'tx') return toast(`ROSEMOUNT ${S.ids.model} · S/N ${S.ids.tx} · −250 to 250 inH2O · 4–20 mA HART`);
   if(u.dev === 'p04') return toast(`Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04} · ±0.05 % FS`);
+  if(u.dev === 'dwt'){ toast(`Ametek PK II pneumatic deadweight tester · 0–300 "W.C. · S/N ${S.ids.dwt} · ±0.05 % of reading`); return; }
 });
 let hoverKnob = null;
 renderer.domElement.addEventListener('pointermove', e => {
   const tip = $('tip');
+  if(S.mode === 'practice'){ tip.hidden = true; keyHL.visible = false; hoverKnob = null; renderer.domElement.style.cursor = ''; return; }
   const o = pick(e);
   const r = host.getBoundingClientRect();
   let txt = '', cur = '', hl = null;
@@ -3143,6 +4288,11 @@ renderer.domElement.addEventListener('pointermove', e => {
     else if(u.dev === 'sheet'){ txt = 'Calibration sheet (click to open)'; cur = 'pointer'; }
     else if(u.dev === 'nameplate' || u.dev === 'tx'){ txt = `Rosemount ${S.ids.model} · S/N ${S.ids.tx}`; }
     else if(u.dev === 'p04'){ txt = `Fluke 700P04 · 0–15 psig · S/N ${S.ids.p04}`; }
+    else if(u.dwPlate){ const P = DW_PLATES.find(x => x.id === u.dwPlate); txt = `${P.v} "W.C. plate · ${S.dw.plates[P.id] ? 'on the carrier (click to remove)' : 'in storage (click to load)'}`; cur = 'pointer'; }
+    else if(u.dwValve){ txt = u.dwValve === 'in' ? `PK II INLET valve: ${S.dw.inlet ? 'ON' : 'OFF'} (click to toggle)` : `PK II OUTLET valve: ${S.dw.outlet.toUpperCase()} (click: OFF → OPEN → VENT)`; cur = 'pointer'; }
+    else if(u.dwCarrier){ txt = S.dw.carrier ? `Weight carrier on the ball · load ${dwLoad()} "W.C. · ${S.dw.float ? 'floating' : 'not floating'}${DW_PLATES.some(P => S.dw.plates[P.id]) ? '' : ' · click to lift off'}` : 'Weight carrier, 4 "W.C. (click to slip it over the ceramic ball)'; cur = 'pointer'; }
+    else if(u.dwBall){ txt = 'Ceramic ball and nozzle'; }
+    else if(u.dev === 'dwt'){ txt = `Ametek PK II deadweight tester · 0–300 "W.C. · S/N ${S.ids.dwt}`; }
   }
   controls.enableZoom = !hoverKnob;
   if(JSON.stringify(hl) !== JSON.stringify(cableHL)) setCableHL(hl);
@@ -3152,7 +4302,7 @@ renderer.domElement.addEventListener('pointermove', e => {
 });
 renderer.domElement.addEventListener('pointerleave', () => { $('tip').hidden = true; keyHL.visible = false; controls.enableZoom = true; if(cableHL) setCableHL(null); });
 renderer.domElement.addEventListener('wheel', e => {
-  if(!hoverKnob || !S.mode) return;
+  if(!hoverKnob || !S.mode || S.mode === 'practice') return;
   e.preventDefault();
   const step = e.shiftKey ? 0.001 : e.altKey ? 0.1 : 0.01;
   setReg(hoverKnob, S.reg[hoverKnob] + (e.deltaY < 0 ? step : -step));
@@ -3206,6 +4356,18 @@ $('c475').addEventListener('click', e => {
   const hit = S.h.hits.find(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
   if(hit) hit.fn();
 });
+[...$('dwIn').children].forEach(b => b.onclick = () => dwSetInlet(b.dataset.o === '1'));
+[...$('dwOut').children].forEach(b => b.onclick = () => dwSetOutlet(b.dataset.o));
+$('dwClear').onclick = () => { if(!S.mode || !isDW()) return; S.dw.plates = {}; dwLayout(); updateDwHud(); updateStepState(); toast(S.dw.carrier ? 'All plates back in storage: load 4 "W.C. (carrier only).' : 'All plates back in storage.'); };
+function renderStdPick(){
+  [...$('stdSeg').children].forEach(b => b.classList.toggle('on', b.dataset.std === stdChoice));
+  $('stdNote').innerHTML = stdChoice === 'dwt'
+    ? 'Supply 30 psi to the PK II INLET and run its OUTLET to the 3051 high side. The plates only make whole numbers of "W.C., so you pick whole-number test points between the LRV and URV and work out the mA each one should give. There is no 700P04 module on this bench.'
+    : 'A bench regulator is teed to the 700P04 module and the 3051 high side. The 754 reads the applied pressure.';
+  $('stepCountTxt').textContent = String((stdChoice === 'dwt' ? PSTEPS_DW : PSTEPS).length);
+}
+[...$('stdSeg').children].forEach(b => b.onclick = () => { stdChoice = b.dataset.std; try { localStorage.setItem('inst202.std', stdChoice); } catch(e){} renderStdPick(); });
+renderStdPick();
 $('goPractice').onclick = () => start('practice');
 $('goExam').onclick = () => start('exam');
 $('goSandbox').onclick = () => start('sandbox');
@@ -3213,6 +4375,7 @@ $('goSandbox').onclick = () => start('sandbox');
 // camera presets
 const CAM_VIEWS = {
   bench: {pos:[0, 19, 31],     tgt:[0, 4.5, -1.5]},
+  dwt:   {pos:[-6.4, 9.4, 15.2], tgt:[-10.2, 1.6, 6.6]},
   panel: {pos:[0, 18, 22],     tgt:[0, 7.5, -8.6]},
   tx:    {pos:[-4.6, 8.6, 13.5], tgt:[-7.2, 2.4, 1.4]},
   f754:  {pos:[2.4, 11, 15.5],  tgt:[1.2, 4.4, 2.4]},
@@ -3245,14 +4408,15 @@ function start(mode, sc){
     hoses: {h2:[null,null], h2b:[null,null], h3a:[null,null,null], h3b:[null,null,null]},
     undoStack: [], redoStack: [],
     tool: 'lead', color: 'red', hoseSel: 'h3a', pending: null,
-    reg: {R1:0, R2:0, R3:0, R4:0}, regSel: 'R2',
+    reg: {R1:0, R2:0, R3:0, R4:0}, regSel: stdChoice === 'dwt' ? 'R1' : 'R2',
     valves: {HB:false, HV:false, EQ:true, LV:false, LB:false},
     P: {}, dg: {G2:'psi', G3:'psi'},
     p04: {cable:false, drift: (Math.random() < 0.5 ? -1 : 1) * rnd(0.012, 0.026, 4), zc:0, zeroed:false, zeroBad:false, over:false},
     f: new754(), h: new475(),
     sheet: newSheet(),
     elec: {powered:false, short:false, rev:false, hart:false, I:0, nets:{}},
-    ids: {tx: mode === 'practice' ? '1449458' : rndSerial(7), p04: mode === 'practice' ? '9555040' : rndSerial(7), f754: mode === 'practice' ? '3435006' : rndSerial(7), model: '3051CD2A22A1AB4M5'},
+    std: stdChoice, dw: newDw(),
+    ids: {tx: mode === 'practice' ? '1449458' : rndSerial(7), p04: mode === 'practice' ? '9555040' : rndSerial(7), f754: mode === 'practice' ? '3435006' : rndSerial(7), dwt: mode === 'practice' ? '220741' : rndSerial(6), model: '3051CD'},
     log: {firstTrimAt:null, zero:[], lo:[], hi:[], atrim:[], sends:0},
     step: 0, calc: {}, calcOK: false,
     attempts: 0, lastFb: null, fbTitle: '', result: null,
@@ -3260,12 +4424,20 @@ function start(mode, sc){
   });
   S.tx = makeTx(S.sc, prev);
   S.txAF = JSON.parse(JSON.stringify(S.tx));
+  S.tutSeed = { tx0: JSON.parse(JSON.stringify(S.tx)), drift0: S.p04.drift };
+  document.body.classList.toggle('tut-mode', mode === 'practice');
+  controls.enabled = true;
   $('startOv').hidden = true;
   $('resultOv').hidden = true;
   $('guide').hidden = false;
-  $('dock').hidden = false;
+  $('dock').hidden = mode === 'practice';
   hEditShow(null);
-  drawNameplate(); drawP04Label();
+  drawNameplate(); drawP04Label(); drawDwPlate();
+  applyStd();
+  if(mode === 'practice'){
+    applyTutorialState(0);
+    return;
+  }
   rebuildLeads(); rebuildHoses(); rebuildP04Cable();
   goView('bench');
   recompute();
@@ -3280,6 +4452,7 @@ setInterval(() => {
   const now = performance.now(), dt = Math.min(0.5, (now - lastTick)/1000);
   lastTick = now;
   if(!S.mode || !S.tx) return;
+  if(isDW() && dwTick(dt)) solvePneu();
   txTick(dt);
   draw754(false);
   const F = S.f;
@@ -3294,6 +4467,7 @@ setInterval(() => {
     if(S.h.on && !S.h.dlg && ['ov','pv','pcal','dev','ao'].includes(top)) draw475();
     updateDockLive();
     updateStepState();
+    if(isDW()) updateDwHud();
     if(S.mode === 'exam'){
       const left = S.examEnd - Date.now();
       $('timer').textContent = fmtTime(left);
@@ -3316,10 +4490,12 @@ const held = new Set();
 const typing = e => ['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName);
 window.addEventListener('keydown', e => {
   if(typing(e)) return;
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y'){ e.preventDefault(); redo(); return; }
+  if(S.mode !== 'practice'){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y'){ e.preventDefault(); redo(); return; }
+    if(e.key === 'Escape'){ S.pending = null; updateHighlights(); return; }
+  }
   if(e.ctrlKey || e.metaKey || e.altKey) return;
-  if(e.key === 'Escape'){ S.pending = null; updateHighlights(); return; }
   const k = e.key.toLowerCase();
   if('wasdqe'.includes(k) && k.length === 1){ held.add(k); e.preventDefault(); }
   if(e.key === 'Shift') held.add('shift');
@@ -3353,14 +4529,14 @@ function moveCamera(dt){
 // initial paint behind the start overlay
 S.f = new754(); S.h = new475(); S.sheet = newSheet();
 S.tx = makeTx(S.sc, PREV_CFGS[0]); S.txAF = JSON.parse(JSON.stringify(S.tx));
-S.ids = {tx:'1449458', p04:'9555040', f754:'3435006', model:'3051CD2A22A1AB4M5'};
-drawNameplate(); drawP04Label(); rebuildP04Cable();
+S.ids = {tx:'1449458', p04:'9555040', f754:'3435006', dwt:'220741', model:'3051CD'};
+drawNameplate(); drawP04Label(); drawDwPlate(); applyStd(); rebuildP04Cable();
 recompute(); renderPills(); renderGuide(); draw475();
 if(document.fonts && document.fonts.ready){
   document.fonts.ready.then(() => {
     drawPanelFace(panelTex.A.ctx, 1200, 560, 'A'); panelTex.A.t.needsUpdate = true;
     drawPanelFace(panelTex.B.ctx, 1200, 560, 'B'); panelTex.B.t.needsUpdate = true;
-    drawNameplate(); drawP04Label(); draw754(true); draw475();
+    drawNameplate(); drawP04Label(); drawDwPlate(); draw754(true); draw475();
     for(const id in dgVis) dgVis[id].last = '';
   });
 }
@@ -3381,6 +4557,18 @@ const clock = new THREE.Clock();
   const s = 1 + 0.18*Math.sin(clock.getElapsedTime()*5);
   for(const j of JACKS) if(j.ring.visible) j.ring.scale.set(s, s, s);
   for(const p of PORTS) if(p.ring.visible) p.ring.scale.set(s, s, s);
+  if(DWG.visible && dwCarrier){
+    // weights lift a little and turn slowly while the ball floats
+    const D = S.dw, ty = D.float ? 0.06 : 0;
+    D.carY += (ty - D.carY) * Math.min(1, dt*4);
+    if(D.float) D.rot += dt*0.45;
+    if(D.carrier){
+      const lift = D.carY + (D.float ? 0.008*Math.sin(clock.getElapsedTime()*3) : 0);
+      dwCarrier.position.y = DW_TOP + DW_CAR_ON + lift;
+      dwBallMesh.position.y = DW_TOP + DW_BALL_TOP - 0.24 + lift;   // the ball floats up with the load under the fins
+      dwCarrier.rotation.y = D.rot;
+    }
+  }
   moveCamera(dt);
   controls.update();
   renderer.render(scene, camera);
