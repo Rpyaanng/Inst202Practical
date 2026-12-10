@@ -574,6 +574,7 @@ function deriveSc(b){
   return Object.assign({}, b, {
     lrv, urv, span, tolWC, tolWC1: r1(tolWC),
     tolPct: tolWC / span * 100,
+    tolPct1: r1(tolWC / span * 100),
     allow: tolWC / span * 16,
     pts: [0,25,50,75,100].map(p => r1(lrv + span*p/100))
   });
@@ -3022,14 +3023,16 @@ function gradeSheet(){
   items.push(item('Header information', hp, 2, hnote));
   // specified accuracy
   const tp = parseNum(H.tolPct), te = parseNum(H.tolEU);
-  const tpOk = tp && (Math.abs(tp.v - sc.tolPct) <= 0.03 || Math.abs(tp.v - sc.tolWC1/sc.span*100) <= 0.03);
+  const tpVal = tp && (Math.abs(tp.v - sc.tolPct) <= 0.06 || Math.abs(tp.v - sc.tolWC1/sc.span*100) <= 0.06);
+  const tpDec = tp && tp.dec === 1;
+  const tpOk = !!(tpVal && tpDec);
   const basisOk = okStr(H.tolBasis, /span/i);
   const teVal = te && Math.abs(te.v - sc.tolWC) <= 0.06;
   const teDec = te && te.dec === 1;
-  flags['h.tolPct'] = !!tpOk; flags['h.tolBasis'] = basisOk; flags['h.tolEU'] = !!(teVal && teDec);
+  flags['h.tolPct'] = tpOk; flags['h.tolBasis'] = basisOk; flags['h.tolEU'] = !!(teVal && teDec);
   let ap = (tpOk ? 0.5 : 0) + (basisOk ? 0.5 : 0) + (teVal ? (teDec ? 1 : 0.5) : 0);
   items.push(item('Specified accuracy', ap, 2,
-    `Expected ${sc.tolPct.toFixed(2)} % of span and ±${sc.tolWC1.toFixed(1)} "W.C. (${sc.tolIn}" level × RD ${sc.rd.toFixed(2)} = ${sc.tolWC.toFixed(3)} → one decimal).` + (teVal && !teDec ? ' Your tolerance has the right value but the wrong number of decimals. Use one decimal place to match your input values.' : '')));
+    `Expected ${sc.tolPct1.toFixed(1)} % of span and ±${sc.tolWC1.toFixed(1)} "W.C. (${sc.tolIn}" level × RD ${sc.rd.toFixed(2)} = ${sc.tolWC.toFixed(3)} → one decimal).` + ((teVal && !teDec) || (tpVal && !tpDec) ? ' Use one decimal place to match your input values.' : '')));
   // ranges
   const lr = parseNum(H.lrv), ur = parseNum(H.urv);
   const rOk = lr && ur && Math.abs(lr.v - sc.lrv) <= 0.06 && Math.abs(ur.v - sc.urv) <= 0.06;
@@ -3065,8 +3068,9 @@ function gradeSheet(){
     const c3 = colCheck('req', (s, i) => { const p = parseNum(s); return !!p && Math.abs(p.v - rowReq(i)) < 1e-6 && p.dec === 3; });
     items.push(item('Col 3 · output as required', c3 === 10 ? 1 : c3 >= 7 ? 0.5 : 0, 1, `${c3}/10 correct. Write them as 4.000, 8.000, 12.000, 16.000 and 20.000 mA (three decimals).`));
   }
-  const c4 = colCheck('allow', s => { const p = parseNum(s); return !!p && Math.abs(Math.abs(p.v) - sc.allow) <= 0.005 + sc.allow*0.04 && p.dec === 3; });
-  items.push(item('Col 4 · allowable error', c4 === 10 ? 1 : c4 >= 7 ? 0.5 : 0, 1, `±${sc.allow.toFixed(3)} mA (${sc.tolPct.toFixed(2)} % × 16 mA) on every row. ${c4}/10 correct.`));
+  const allowFrom1 = sc.tolPct1 / 100 * 16;
+  const c4 = colCheck('allow', s => { const p = parseNum(s); return !!p && p.dec === 3 && (Math.abs(Math.abs(p.v) - sc.allow) <= 0.005 + sc.allow*0.04 || Math.abs(Math.abs(p.v) - allowFrom1) <= 0.002); });
+  items.push(item('Col 4 · allowable error', c4 === 10 ? 1 : c4 >= 7 ? 0.5 : 0, 1, `±${sc.allow.toFixed(3)} mA (${sc.tolPct1.toFixed(1)} % × 16 mA) on every row. ${c4}/10 correct.`));
   const c5 = colCheck('af', (s, i) => { const p = parseNum(s); return !!p && p.dec === 3 && Math.abs(p.v - expectedAF(i)) <= 0.02; });
   items.push(item('Col 5 · As Found readings', scaled(2, c5, 10), 2, `${c5}/10 readings match the transmitter's as-found output (3 decimals).`));
   const c6 = colCheck('e1', (s, i, r) => { const p = parseNum(s), a = parseNum(r.af); return !!p && !!a && p.dec === 3 && Math.abs(p.v - (a.v - rowReq(i))) <= 0.0015; });
@@ -3406,13 +3410,13 @@ const T_INTRO = [
       <div class="calc-hi"><b>1) Tolerance in "W.C. (1 decimal):</b>
         <div class="f">±${sc.tolIn}" × ${sc.rd.toFixed(2)} = ±${sc.tolWC.toFixed(3)} → <span class="ans">±${sc.tolWC1.toFixed(1)} "W.C.</span></div>
       </div>
-      <div class="calc-hi"><b>2) Tolerance as % of Span:</b>
-        <div class="f">${sc.tolWC.toFixed(3)} ÷ ${sc.span.toFixed(1)} × 100 = <span class="ans">±${sc.tolPct.toFixed(2)} %</span></div>
+      <div class="calc-hi"><b>2) Tolerance as % of Span (1 decimal):</b>
+        <div class="f">${sc.tolWC.toFixed(3)} ÷ ${sc.span.toFixed(1)} × 100 = ${sc.tolPct.toFixed(2)} % → <span class="ans">±${sc.tolPct1.toFixed(1)} %</span></div>
       </div>
       <div class="calc-hi"><b>3) Allowable Error in mA (3 decimals):</b>
-        <div class="f">${sc.tolPct.toFixed(2)} % × 16 mA = <span class="ans">±${sc.allow.toFixed(3)} mA</span></div>
+        <div class="f">${sc.tolPct1.toFixed(1)} % × 16 mA = <span class="ans">±${sc.allow.toFixed(3)} mA</span></div>
       </div>
-      <div class="why"><b>Sig-fig rule:</b> "W.C. values take <b>1 decimal</b> (matching inputs), and mA values take <b>3 decimals</b> (matching the Fluke 754).</div>`; }},
+      <div class="why"><b>Sig-fig rule:</b> "W.C. and tolerance % take <b>1 decimal</b> (matching inputs), and mA values take <b>3 decimals</b> (matching the Fluke 754).</div>`; }},
 
   {phase:'Calculations', t:'Calc 5 of 5 · The 5 Calibration Test Points', cam:'bench',
     body: () => {
@@ -3446,8 +3450,8 @@ const T_SHEET_HDR = [
 
   {phase:'Cal Sheet', t:'Sheet 3/9 · Specified Accuracy', sheet:true,
     focus:['h.tolPct','h.tolBasis','h.tolEU'],
-    apply: () => Object.assign(S.sheet.h, {tolPct:S.sc.tolPct.toFixed(2), tolBasis:'Span', tolEU:S.sc.tolWC1.toFixed(1) + ' "W.C.'}),
-    sheetTip: () => `<b>Specified Accuracy filled:</b> ±<b>${S.sc.tolPct.toFixed(2)}</b> % of <b>Span</b>, and ±<b>${S.sc.tolWC1.toFixed(1)} "W.C.</b> (1 decimal place to match our input values). The ± sign is already printed in the cell.`},
+    apply: () => Object.assign(S.sheet.h, {tolPct:S.sc.tolPct1.toFixed(1), tolBasis:'Span', tolEU:S.sc.tolWC1.toFixed(1) + ' "W.C.'}),
+    sheetTip: () => `<b>Specified Accuracy filled:</b> ±<b>${S.sc.tolPct1.toFixed(1)}</b> % of <b>Span</b>, and ±<b>${S.sc.tolWC1.toFixed(1)} "W.C.</b> (both to 1 decimal place to match our input values). The ± sign is already printed in the cell.`},
 
   {phase:'Cal Sheet', t:'Sheet 4/9 · Input Range & Suppression', sheet:true,
     focus:['h.lrv','h.urv','h.units','h.supp'],
@@ -4009,7 +4013,7 @@ function expectedValuesHTML(wide=false){
   if(wide){
     return `<div class="exp-grid">
       <div class="exp-box"><b>Range &amp; Suppression</b><br>LRV: <b>${sc.lrv.toFixed(1)} "W.C.</b> (${h0.toFixed(1)}×${sc.rd.toFixed(2)}) · <b>Suppression ✓</b><br>URV: <b>${sc.urv.toFixed(1)} "W.C.</b> (${h1.toFixed(1)}×${sc.rd.toFixed(2)})<br>Span: <b>${sc.span.toFixed(1)} "W.C.</b> · Out: <b>4.000–20.000 mA</b></div>
-      <div class="exp-box"><b>Accuracy &amp; 3051 Config</b><br>Tol: ±<b>${sc.tolWC1.toFixed(1)} "W.C.</b> (${sc.tolIn}×${sc.rd.toFixed(2)}=${sc.tolWC.toFixed(3)})<br>Tol %: <b>${sc.tolPct.toFixed(2)} %</b> of <b>Span</b> · Col 4: ±<b>${sc.allow.toFixed(3)} mA</b><br>Tag <b>${sc.tag}</b> · <b>inH2O</b> · Damp <b>${sc.damp} s</b> · <b>Linear</b></div>
+      <div class="exp-box"><b>Accuracy &amp; 3051 Config</b><br>Tol: ±<b>${sc.tolWC1.toFixed(1)} "W.C.</b> (${sc.tolIn}×${sc.rd.toFixed(2)}=${sc.tolWC.toFixed(3)})<br>Tol %: <b>${sc.tolPct1.toFixed(1)} %</b> of <b>Span</b> · Col 4: ±<b>${sc.allow.toFixed(3)} mA</b><br>Tag <b>${sc.tag}</b> · <b>inH2O</b> · Damp <b>${sc.damp} s</b> · <b>Linear</b></div>
       <div class="exp-box"><b>Equipment &amp; Serials</b><br>3051CD S/N: <b>${S.ids.tx}</b> · Signature: <b>blank</b><br>In: ${eqIn}<br>Out: Fluke <b>754</b> · S/N <b>${S.ids.f754}</b> · <b>4–20.000 mA</b> · ±<b>0.007 mA</b></div>
     </div>
     <div class="exp-wrap"><table class="exp-tbl"><thead><tr><th>Row</th><th>Col 2 ("W.C.)</th><th>Col 3 (Req mA)</th><th>Col 4 (Allow)</th><th>Col 5 (As Found)</th><th>Col 6 (Err #1)</th><th>Col 10 (As Left)</th><th>Col 11 (AL Err)</th></tr></thead><tbody>${rowsHTML}</tbody></table></div>
@@ -4017,7 +4021,7 @@ function expectedValuesHTML(wide=false){
   }
   return `<div class="spec" style="display:flex;flex-direction:column;gap:4px">
     <div>LRV <b>${sc.lrv.toFixed(1)}</b> · URV <b>${sc.urv.toFixed(1)}</b> · Span <b>${sc.span.toFixed(1)}</b> "W.C. <span class="muted">(Suppression ✓)</span></div>
-    <div>Tol ±<b>${sc.tolWC1.toFixed(1)}</b> "W.C. (<b>${sc.tolPct.toFixed(2)} %</b> of Span) · Col 4 ±<b>${sc.allow.toFixed(3)} mA</b></div>
+    <div>Tol ±<b>${sc.tolWC1.toFixed(1)}</b> "W.C. (<b>${sc.tolPct1.toFixed(1)} %</b> of Span) · Col 4 ±<b>${sc.allow.toFixed(3)} mA</b></div>
     <div>3051CD S/N <b>${S.ids.tx}</b> · Tag <b>${sc.tag}</b> · Damp <b>${sc.damp} s</b> · <b>Linear</b></div>
     <div>In: ${eqIn}</div>
     <div>Out: Fluke <b>754</b> · S/N <b>${S.ids.f754}</b> · <b>4–20.000 mA</b> · ±<b>0.007 mA</b></div>
@@ -4043,7 +4047,7 @@ function renderGuide(){
       </div>
     </div>`;
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle || 'Instructor check'}</div>${fbList(S.lastFb)}</div>`;
-    if(S.step >= 7 && !s.end) h += `<div class="sec"><div class="lbl">Calculated reference · ${S.sc.tag}</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} %) = ±<b>${S.sc.allow.toFixed(3)}</b> mA · Damp <b>${S.sc.damp} s</b></div></div>`;
+    if(S.step >= 7 && !s.end) h += `<div class="sec"><div class="lbl">Calculated reference · ${S.sc.tag}</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct1.toFixed(1)} %) = ±<b>${S.sc.allow.toFixed(3)}</b> mA · Damp <b>${S.sc.damp} s</b></div></div>`;
   } else if(S.mode === 'exam'){
     h += `<div class="sec stepcard"><div class="stepno">FINAL PRACTICAL · 90 MIN · 2 CALLS</div><h2>Calibrate ${S.sc.tag}</h2>
       <p class="small">Calculate the range, set up the bench, configure the 3051, take As Found readings, calibrate if needed, take As Left readings and complete the sheet. Leave the signature blank. When you're done, <b>call the instructor</b>.</p>
@@ -4060,7 +4064,7 @@ function renderGuide(){
       ${S.mode === 'sandbox' ? '<button class="btn sm" id="sbRand">Random scenario</button><button class="btn sm" id="sbPrac">Tutorial scenario</button>' : '<button class="btn sm" id="fRes">See result</button><button class="btn sm primary" id="fNew">New exam</button>'}</div></div>`;
     if(S.lastFb) h += `<div class="sec"><div class="lbl">${S.fbTitle}</div>${typeof S.lastFb === 'string' ? S.lastFb : fbList(S.lastFb)}</div>`;
     h += scenarioCard(true);
-    h += `<div class="sec"><div class="lbl">Answers</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. = <b>${S.sc.tolPct.toFixed(2)} %</b> = ±<b>${S.sc.allow.toFixed(3)}</b> mA${isDW() ? `<br>PK II points (example): ${dwSuggest().map(x => `<b>${x.toFixed(1)}</b> → ${reqFor(x).toFixed(3)}`).join(' · ')}` : ''}</div></div>`;
+    h += `<div class="sec"><div class="lbl">Answers</div><div class="spec">LRV <b>${S.sc.lrv.toFixed(1)}</b> · URV <b>${S.sc.urv.toFixed(1)}</b> · Span <b>${S.sc.span.toFixed(1)}</b> "W.C.<br>Tol ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. = <b>${S.sc.tolPct1.toFixed(1)} %</b> = ±<b>${S.sc.allow.toFixed(3)}</b> mA${isDW() ? `<br>PK II points (example): ${dwSuggest().map(x => `<b>${x.toFixed(1)}</b> → ${reqFor(x).toFixed(3)}`).join(' · ')}` : ''}</div></div>`;
   } else {
     h = '<div class="sec"><p class="muted small">Choose a mode to begin.</p></div>';
   }
@@ -4177,7 +4181,7 @@ function finishExam(){
       ${r.secs.map(s => `<tr><td><b>${s.name}</b></td><td class="n">${fmtPts(r.tot(s))} / ${s.max}</td></tr>`).join('')}
     </tbody></table>
     ${resultsHTML(r)}
-    <div class="spec">Scenario answers: LRV <b>${S.sc.lrv.toFixed(1)}</b>, URV <b>${S.sc.urv.toFixed(1)}</b>, span <b>${S.sc.span.toFixed(1)}</b> "W.C.; tolerance ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct.toFixed(2)} % span, ±${S.sc.allow.toFixed(3)} mA); damping ${S.sc.damp} s.${isDW() ? ` Deadweight test points were your choice of whole numbers (e.g. ${dwSuggest().map(x => x.toFixed(1)).join(', ')}).` : ''}</div>
+    <div class="spec">Scenario answers: LRV <b>${S.sc.lrv.toFixed(1)}</b>, URV <b>${S.sc.urv.toFixed(1)}</b>, span <b>${S.sc.span.toFixed(1)}</b> "W.C.; tolerance ±<b>${S.sc.tolWC1.toFixed(1)}</b> "W.C. (${S.sc.tolPct1.toFixed(1)} % span, ±${S.sc.allow.toFixed(3)} mA); damping ${S.sc.damp} s.${isDW() ? ` Deadweight test points were your choice of whole numbers (e.g. ${dwSuggest().map(x => x.toFixed(1)).join(', ')}).` : ''}</div>
     <div class="row">
       <button class="btn primary" id="resRetry">New exam</button>
       <button class="btn" id="resPrac">Step-by-step tutorial</button>
